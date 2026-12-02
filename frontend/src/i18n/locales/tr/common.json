@@ -56,6 +56,7 @@
   "home": {
     "hero": {
       "badge": "Türkiye'nin Teknoloji Etkinlik Radarı",
+      "title": "Tüm Etkinlikleri Tek Platformda Keşfet",
       "titleLine1": "Tüm Etkinlikleri",
       "titleLine2": "Tek Platformda",
       "titleSuffix": "Keşfet",
@@ -83,6 +84,7 @@
     "defaultTitle": "Etkinlikler",
     "defaultEmptyStateText": "Arama kriterlerinizi değiştirerek tekrar deneyin.",
     "loadError": "Etkinlikler yüklenirken bir sorun oluştu.",
+    "searchPlaceholder": "Etkinlik ara...",
     "selectPlatform": "Platform seçin",
     "allPlatforms": "Tüm Platformlar",
     "selectLocation": "Konum seçin",
@@ -378,5 +380,43 @@
       "desc": "Feed okuyucuyla takip et",
       "action": "Feed'i Aç"
     }
+  },
+  "accessibility": {
+    "buttonLabel": "Erişilebilirlik ayarları",
+    "title": "Erişilebilirlik",
+    "close": "Kapat",
+    "presets": {
+      "heading": "Hazır Profiller",
+      "lowVision": "Az Görme",
+      "dyslexia": "Disleksi",
+      "focus": "Odak Modu",
+      "motionSensitive": "Hassasiyet"
+    },
+    "typography": {
+      "heading": "Tipografi",
+      "textSize": "Yazı Boyutu",
+      "lineHeight": "Satır Yüksekliği",
+      "letterSpacing": "Harf Aralığı",
+      "dyslexiaFont": "Disleksi Dostu Yazı Tipi"
+    },
+    "contrast": {
+      "heading": "Kontrast & Renk",
+      "mode": "Kontrast Modu",
+      "normal": "Normal",
+      "invert": "Ters",
+      "dark": "Koyu",
+      "light": "Açık",
+      "highContrast": "Yüksek",
+      "saturation": "Doygunluk",
+      "low": "Düşük",
+      "grayscale": "Gri"
+    },
+    "highlights": {
+      "heading": "Görsel Vurgular",
+      "headings": "Başlıkları Vurgula",
+      "links": "Bağlantıları Vurgula",
+      "buttons": "Düğmeleri Vurgula"
+    },
+    "reset": "Tümünü Sıfırla"
   }
 }

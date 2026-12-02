@@ -49,26 +49,26 @@ const BlogPage = () => {
 
   return (
     <div className="container py-5" style={{ maxWidth: 900 }}>
-      <h1 style={{ color: 'var(--text-primary)', fontWeight: 800 }}>{t('blog.title')}</h1>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+      <h1 style={{ color: 'var(--color-ink)', fontWeight: 800 }}>{t('blog.title')}</h1>
+      <p style={{ color: 'var(--color-ink-2)', marginBottom: '2rem' }}>
         {t('blog.subtitle')}
       </p>
-      {error && <p style={{ color: 'var(--danger)' }}>{t('blog.loadError')}</p>}
-      {!error && posts.length === 0 && <p style={{ color: 'var(--text-muted)' }}>{t('blog.comingSoon')}</p>}
+      {error && <p style={{ color: 'var(--color-error)' }}>{t('blog.loadError')}</p>}
+      {!error && posts.length === 0 && <p style={{ color: 'var(--color-muted)' }}>{t('blog.comingSoon')}</p>}
       <div style={{ display: 'grid', gap: '1rem' }}>
         {posts.map(post => (
           <Link
             key={post.id}
             to={`/blog/${post.slug}`}
-            style={{ display: 'block', background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 14, padding: '1.5rem', color: 'inherit', textDecoration: 'none' }}
+            style={{ display: 'block', background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: 14, padding: '1.5rem', color: 'inherit', textDecoration: 'none' }}
           >
-            <time style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+            <time style={{ color: 'var(--color-muted)', fontSize: '0.8rem' }}>
               {format(new Date(post.published_at), 'dd MMMM yyyy', { locale: dateLocale })}
             </time>
-            <h2 style={{ fontSize: '1.25rem', margin: '0.5rem 0', color: 'var(--text-primary)' }}>
+            <h2 style={{ fontSize: '1.25rem', margin: '0.5rem 0', color: 'var(--color-ink)' }}>
               {post.title}
             </h2>
-            <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{post.summary}</p>
+            <p style={{ color: 'var(--color-ink-2)', margin: 0 }}>{post.summary}</p>
           </Link>
         ))}
       </div>

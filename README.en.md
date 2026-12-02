@@ -6,9 +6,9 @@
 
 **Turkey's tech event radar** — bootcamps, hackathons, seminars, and career events in one place.
 
-[![Release](https://img.shields.io/github/v/release/Metrohan/eventradar.dev?style=flat-square&color=38BDF8&label=release)](https://github.com/Metrohan/eventradar.dev/releases/latest)
-[![Tests](https://github.com/Metrohan/eventradar.dev/actions/workflows/test.yml/badge.svg)](https://github.com/Metrohan/eventradar.dev/actions/workflows/test.yml)
-[![Deploy](https://github.com/Metrohan/eventradar.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/Metrohan/eventradar.dev/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/farukerdem34/eventradar.dev?style=flat-square&color=38BDF8&label=release)](https://github.com/farukerdem34/eventradar.dev/releases/latest)
+[![Tests](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml)
+[![Deploy](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg?style=flat-square)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
@@ -79,7 +79,7 @@ The source catalog provides canonical source definitions and lazy runner adapter
 ## Quick Start With Docker
 
 ```bash
-git clone https://github.com/Metrohan/eventradar.dev.git
+git clone https://github.com/farukerdem34/eventradar.dev.git
 cd eventradar.dev
 cp .env.example .env
 # Edit SECRET_KEY, ADMIN_USERNAME, and ADMIN_PASSWORD in .env
@@ -315,8 +315,8 @@ TechEventRadar is completely free and open source. We rely on community support 
 
 > If you find this project useful, consider buying us a coffee to help keep it running.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/metrohan)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/Metrohan)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/farukerdem34)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/farukerdem34)
 
 **Where does it go?**
 - `eventradar.dev` domain renewal (~1,000 TL/year)
@@ -333,10 +333,10 @@ Thanks to everyone who contributed to this project! This list is auto-updated on
 	<tbody>
 		<tr>
             <td align="center">
-                <a href="https://github.com/Metrohan">
-                    <img src="https://avatars.githubusercontent.com/u/54481595?v=4" width="64;" alt="Metrohan"/>
+                <a href="https://github.com/farukerdem34">
+                    <img src="https://avatars.githubusercontent.com/u/54481595?v=4" width="64;" alt="farukerdem34"/>
                     <br />
-                    <sub><b>Metrohan</b></sub>
+                    <sub><b>farukerdem34</b></sub>
                 </a>
             </td>
             <td align="center">

@@ -10,9 +10,9 @@
 
 **Türkiye'nin teknoloji etkinlik radarı** — bootcamp, hackathon, seminer ve kariyer etkinliklerini tek ekranda topla.
 
-[![Release](https://img.shields.io/github/v/release/Metrohan/eventradar.dev?style=flat-square&color=38BDF8&label=release)](https://github.com/Metrohan/eventradar.dev/releases/latest)
-[![Tests](https://github.com/Metrohan/eventradar.dev/actions/workflows/test.yml/badge.svg)](https://github.com/Metrohan/eventradar.dev/actions/workflows/test.yml)
-[![Deploy](https://github.com/Metrohan/eventradar.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/Metrohan/eventradar.dev/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/farukerdem34/eventradar.dev?style=flat-square&color=38BDF8&label=release)](https://github.com/farukerdem34/eventradar.dev/releases/latest)
+[![Tests](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml)
+[![Deploy](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg?style=flat-square)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
@@ -22,7 +22,7 @@
 <p>
   <a href="https://eventradar.dev"><img src="https://img.shields.io/badge/🌐_Canlı_Siteyi_Ziyaret_Et-eventradar.dev-38BDF8?style=for-the-badge" alt="Canlı Site"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/🤝_Katkı_Sağla-Rehberi_Oku-22C55E?style=for-the-badge" alt="Katkı Sağla"></a>
-  <a href="https://github.com/Metrohan/eventradar.dev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/Metrohan/eventradar.dev/good%20first%20issue?style=for-the-badge&label=Good%20First%20Issue&color=A855F7" alt="Good First Issue"></a>
+  <a href="https://github.com/farukerdem34/eventradar.dev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/farukerdem34/eventradar.dev/good%20first%20issue?style=for-the-badge&label=Good%20First%20Issue&color=A855F7" alt="Good First Issue"></a>
 </p>
 
 ![TechEventRadar ana sayfa ekran görüntüsü](docs/assets/eventradar-homepage.png)
@@ -119,7 +119,7 @@ Event Ingestion ── tarih ve konum normalizasyonu / tag / transaction
 ## Hızlı Başlangıç (Docker)
 
 ```bash
-git clone https://github.com/Metrohan/eventradar.dev.git
+git clone https://github.com/farukerdem34/eventradar.dev.git
 cd eventradar.dev
 cp .env.example .env
 # .env içinde SECRET_KEY, ADMIN_USERNAME, ADMIN_PASSWORD değerlerini düzenle
@@ -208,13 +208,13 @@ Katkıların proje için çok değerli. Küçük düzeltmeler bile büyük etki 
 
 `good first issue` etiketli, kolay başlangıç için hazırlanmış açık işler:
 
-- [#46 Event detail page retries 404 responses unnecessarily](https://github.com/Metrohan/eventradar.dev/issues/46)
-- [#42 Login error message hardcoded in English while rest of app is Turkish](https://github.com/Metrohan/eventradar.dev/issues/42)
-- [#37 Expand AnalyticsService test coverage for get_stats edge cases](https://github.com/Metrohan/eventradar.dev/issues/37)
-- [#36 Fix redundant alt text on GitHub icon in Header](https://github.com/Metrohan/eventradar.dev/issues/36)
-- [#34 Add aria-label to theme toggle button](https://github.com/Metrohan/eventradar.dev/issues/34)
+- [#46 Event detail page retries 404 responses unnecessarily](https://github.com/farukerdem34/eventradar.dev/issues/46)
+- [#42 Login error message hardcoded in English while rest of app is Turkish](https://github.com/farukerdem34/eventradar.dev/issues/42)
+- [#37 Expand AnalyticsService test coverage for get_stats edge cases](https://github.com/farukerdem34/eventradar.dev/issues/37)
+- [#36 Fix redundant alt text on GitHub icon in Header](https://github.com/farukerdem34/eventradar.dev/issues/36)
+- [#34 Add aria-label to theme toggle button](https://github.com/farukerdem34/eventradar.dev/issues/34)
 
-Daha fazlası için: [tüm `good first issue` etiketli işler](https://github.com/Metrohan/eventradar.dev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+Daha fazlası için: [tüm `good first issue` etiketli işler](https://github.com/farukerdem34/eventradar.dev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ### Adım adım katkı akışı
 
@@ -369,8 +369,8 @@ TechEventRadar tamamen ücretsiz ve açık kaynak. Domain ve sunucu maliyetlerin
 
 > Bu projeyi faydalı buluyorsan, bir kahve ısmarlayarak sürdürülebilirliğine katkıda bulunabilirsin.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/metrohan)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/Metrohan)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/farukerdem34)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/farukerdem34)
 
 **Nereye gidiyor?**
 - `eventradar.dev` domain yenileme (~1.000 TL/yıl)
@@ -387,10 +387,10 @@ Projeye katkıda bulunan herkese teşekkürler! Bu liste her main push'unda [con
 	<tbody>
 		<tr>
             <td align="center">
-                <a href="https://github.com/Metrohan">
-                    <img src="https://avatars.githubusercontent.com/u/54481595?v=4" width="64;" alt="Metrohan"/>
+                <a href="https://github.com/farukerdem34">
+                    <img src="https://avatars.githubusercontent.com/u/54481595?v=4" width="64;" alt="farukerdem34"/>
                     <br />
-                    <sub><b>Metrohan</b></sub>
+                    <sub><b>farukerdem34</b></sub>
                 </a>
             </td>
             <td align="center">

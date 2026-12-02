@@ -177,7 +177,7 @@ const ScraperControlPage = () => {
             </div>
 
             <style jsx>{`
-                .bg-card { background-color: var(--bg-card); }
+                .bg-card { background-color: var(--color-paper-2); }
                 .border-secondary { border-color: rgba(148, 163, 184, 0.1) !important; }
             `}</style>
         </div>

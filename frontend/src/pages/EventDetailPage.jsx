@@ -15,6 +15,7 @@ import { isPastEvent } from '../utils/eventDates'
 
 const DEFAULT_TITLE = 'TechEventRadar | Bootcamp, Hackathon & Kariyer Etkinlikleri'
 const DEFAULT_DESC = 'Türkiye\'deki bootcamp, hackathon ve kariyer etkinliklerini tek yerden ücretsiz takip et. 8 kaynaktan günlük güncellenen etkinlik platformu.'
+const SITE_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://eventradar.dev'
 
 function setMeta(name, content, property = false) {
   const attr = property ? `[property="${name}"]` : `[name="${name}"]`
@@ -84,12 +85,12 @@ const EventDetailPage = () => {
     if (event.location) parts.push(event.location)
     const description = parts.join(' — ') + '. Teknoloji ve kariyer etkinliği.'
 
-    const canonicalUrl = `https://eventradar.dev${event.slug ? `/events/${event.slug}` : `/etkinlik/${id}`}`
+    const canonicalUrl = `${SITE_ORIGIN}/etkinlik/${id}`
     // Generated event card only; source-site images are never shown or linked.
     const cardUrl = event.thumbnail_url?.startsWith('/')
-      ? `https://eventradar.dev${event.thumbnail_url}`
+      ? `${SITE_ORIGIN}${event.thumbnail_url}`
       : null
-    const ogImage = cardUrl || 'https://eventradar.dev/banner.png'
+    const ogImage = cardUrl || `${SITE_ORIGIN}/banner.png`
 
     document.title = `${event.title} | TechEventRadar`
     setMeta('description', description)
@@ -130,7 +131,7 @@ const EventDetailPage = () => {
       startDate: event.date,
       ...(event.description && { description: event.description }),
       ...(cardUrl && { image: cardUrl }),
-      url: `https://eventradar.dev${event.slug ? `/events/${event.slug}` : `/etkinlik/${id}`}`,
+      url: `${SITE_ORIGIN}/etkinlik/${id}`,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: attendanceMode,
       location: eventLocation,
@@ -153,8 +154,8 @@ const EventDetailPage = () => {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://eventradar.dev' },
-        { '@type': 'ListItem', position: 2, name: event.title, item: `https://eventradar.dev${event.slug ? `/events/${event.slug}` : `/etkinlik/${id}`}` },
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: SITE_ORIGIN },
+        { '@type': 'ListItem', position: 2, name: event.title, item: `${SITE_ORIGIN}/etkinlik/${id}` },
       ],
     }
     document.getElementById('breadcrumb-jsonld')?.remove()
@@ -174,12 +175,12 @@ const EventDetailPage = () => {
       setMeta('description', DEFAULT_DESC)
       setMeta('og:title', 'TechEventRadar', true)
       setMeta('og:description', DEFAULT_DESC, true)
-      setMeta('og:image', 'https://eventradar.dev/banner.png', true)
-      setMeta('og:url', 'https://eventradar.dev', true)
+      setMeta('og:image', `${SITE_ORIGIN}/banner.png`, true)
+      setMeta('og:url', SITE_ORIGIN, true)
       setMeta('twitter:title', 'TechEventRadar')
       setMeta('twitter:description', DEFAULT_DESC)
-      setMeta('twitter:image', 'https://eventradar.dev/banner.png')
-      document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://eventradar.dev')
+      setMeta('twitter:image', `${SITE_ORIGIN}/banner.png`)
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_ORIGIN)
       document.getElementById('event-jsonld')?.remove()
       document.getElementById('breadcrumb-jsonld')?.remove()
     }
@@ -218,7 +219,7 @@ const EventDetailPage = () => {
   }
 
   const deadlineText = formatDeadline(event.application_deadline)
-  const canonicalUrl = `https://eventradar.dev${event.slug ? `/events/${event.slug}` : `/etkinlik/${id}`}`
+  const canonicalUrl = `${SITE_ORIGIN}/etkinlik/${id}`
 
   return (
     <div className="container py-5">
@@ -229,29 +230,29 @@ const EventDetailPage = () => {
           <Link
             to="/"
             className="d-inline-flex align-items-center gap-2 mb-4"
-            style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.9rem' }}
+            style={{ color: 'var(--color-muted)', textDecoration: 'none', fontSize: '0.9rem' }}
           >
             <i className="fas fa-arrow-left" style={{ fontSize: '0.75rem' }}></i>
             {t('nav.discoverLinks.all')}
           </Link>
 
           {/* Başlık */}
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: '1rem' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--color-ink)', lineHeight: 1.3, marginBottom: '1rem' }}>
             {event.title}
           </h1>
 
           {/* Meta bilgiler */}
-          <div className="d-flex flex-wrap gap-3 mb-4" style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+          <div className="d-flex flex-wrap gap-3 mb-4" style={{ fontSize: '0.9rem', color: 'var(--color-muted)' }}>
             <span>
-              <i className="fas fa-calendar-alt me-2" style={{ color: 'var(--action-primary)' }}></i>
+              <i className="fas fa-calendar-alt me-2" style={{ color: 'var(--color-accent)' }}></i>
               {formatDate(event.date)}
             </span>
             <span>
-              <i className="fas fa-map-marker-alt me-2" style={{ color: 'var(--action-primary)' }}></i>
+              <i className="fas fa-map-marker-alt me-2" style={{ color: 'var(--color-accent)' }}></i>
               {event.location || t('eventCard.noLocation')}
             </span>
             <span>
-              <i className="fas fa-globe me-2" style={{ color: 'var(--action-primary)' }}></i>
+              <i className="fas fa-globe me-2" style={{ color: 'var(--color-accent)' }}></i>
               {event.source}
             </span>
             {deadlineText && (
@@ -276,12 +277,12 @@ const EventDetailPage = () => {
             <div
               className="mb-5"
               style={{
-                color: 'var(--text-secondary)',
+                color: 'var(--color-ink-2)',
                 lineHeight: 1.7,
                 padding: '1.25rem',
-                background: 'var(--bg-card)',
+                background: 'var(--color-paper-2)',
                 borderRadius: '10px',
-                border: '1px solid var(--border-color)',
+                border: '1px solid var(--color-rule)',
               }}
             >
               <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{event.description}</p>

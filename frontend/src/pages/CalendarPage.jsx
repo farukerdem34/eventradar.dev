@@ -131,8 +131,8 @@ const CalendarPage = () => {
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
           gap: '1px',
-          background: 'var(--border-subtle)',
-          border: '1px solid var(--border-subtle)',
+          background: 'var(--color-rule)',
+          border: '1px solid var(--color-rule)',
           borderRadius: '12px',
           overflow: 'hidden',
         }}
@@ -141,11 +141,11 @@ const CalendarPage = () => {
           <div
             key={label}
             style={{
-              background: 'var(--bg-card)',
+              background: 'var(--color-paper-2)',
               padding: '8px 6px',
               fontSize: '0.72rem',
               fontWeight: 700,
-              color: 'var(--text-muted)',
+              color: 'var(--color-muted)',
               textAlign: 'center',
               letterSpacing: '0.05em',
             }}
@@ -163,7 +163,7 @@ const CalendarPage = () => {
             <div
               key={day.toISOString()}
               style={{
-                background: 'var(--bg-primary)',
+                background: 'var(--color-paper)',
                 minHeight: '96px',
                 padding: '6px',
                 opacity: inMonth ? 1 : 0.35,
@@ -173,7 +173,7 @@ const CalendarPage = () => {
                 style={{
                   fontSize: '0.75rem',
                   fontWeight: isToday ? 800 : 600,
-                  color: isToday ? 'var(--action-primary)' : 'var(--text-secondary)',
+                  color: isToday ? 'var(--color-accent)' : 'var(--color-ink-2)',
                   marginBottom: '4px',
                 }}
               >
@@ -186,7 +186,7 @@ const CalendarPage = () => {
                   return (
                     <Link
                       key={event.id}
-                      to={event.slug ? `/events/${event.slug}` : `/etkinlik/${event.id}`} reloadDocument
+                      to={`/etkinlik/${event.id}${!event.is_active ? '?history=1' : ''}`}
                       title={event.title}
                       style={{
                         display: 'block',
@@ -207,7 +207,7 @@ const CalendarPage = () => {
                   )
                 })}
                 {dayEvents.length > 3 && (
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.65rem', color: 'var(--color-muted)' }}>
                     {t('calendar.moreEvents', { count: dayEvents.length - 3 })}
                   </span>
                 )}

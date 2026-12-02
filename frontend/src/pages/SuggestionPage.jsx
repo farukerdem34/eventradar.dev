@@ -94,7 +94,7 @@ const SuggestionPage = () => {
 
       <div className="form-two-col">
         {/* Left: form */}
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '16px', padding: '28px' }}>
+        <div style={{ background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: '16px', padding: '28px' }}>
           <form onSubmit={handleSubmit(onSubmit)}>
             {/* Hidden field bound to react-hook-form */}
             <input type="hidden" {...register('suggestion_type', { required: t('suggestion.typeRequired') })} />
@@ -102,7 +102,7 @@ const SuggestionPage = () => {
             {/* Type selector */}
             <div style={{ marginBottom: '20px' }}>
               <label id="type-label" className="form-label-dark">
-                {t('suggestion.typeLabel')} <span style={{ color: 'var(--danger)' }}>*</span>
+                {t('suggestion.typeLabel')} <span style={{ color: 'var(--color-error)' }}>*</span>
               </label>
               <div
                 role="group"
@@ -127,7 +127,7 @@ const SuggestionPage = () => {
                 })}
               </div>
               {selectedType === 'kaldirma_talebi' && (
-                <p role="note" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: '10px 0 0' }}>
+                <p role="note" style={{ color: 'var(--color-muted)', fontSize: '0.85rem', margin: '10px 0 0' }}>
                   {t('suggestion.takedownHint')}
                 </p>
               )}
@@ -139,7 +139,7 @@ const SuggestionPage = () => {
             {/* Title */}
             <div style={{ marginBottom: '16px' }}>
               <label className="form-label-dark" htmlFor="suggestion_title">
-                {t('suggestion.titleLabel')} <span style={{ color: 'var(--danger)' }}>*</span>
+                {t('suggestion.titleLabel')} <span style={{ color: 'var(--color-error)' }}>*</span>
               </label>
               <input
                 id="suggestion_title"
@@ -158,7 +158,7 @@ const SuggestionPage = () => {
             {/* Description */}
             <div style={{ marginBottom: '24px' }}>
               <label className="form-label-dark" htmlFor="suggestion_text">
-                {t('suggestion.descLabel')} <span style={{ color: 'var(--danger)' }}>*</span>
+                {t('suggestion.descLabel')} <span style={{ color: 'var(--color-error)' }}>*</span>
               </label>
               <textarea
                 id="suggestion_text"
@@ -198,7 +198,7 @@ const SuggestionPage = () => {
             >
               <div style={{ fontSize: '1.5rem', marginBottom: '8px' }} aria-hidden="true">{card.emoji}</div>
               <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '4px' }}>{t(card.titleKey)}</h4>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: card.link ? '0 0 10px' : 0 }}>
+              <p style={{ color: 'var(--color-muted)', fontSize: '0.85rem', margin: card.link ? '0 0 10px' : 0 }}>
                 {t(card.descKey)}
               </p>
               {card.link && (

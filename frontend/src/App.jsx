@@ -115,8 +115,8 @@ function App() {
                 position="top-right"
                 toastOptions={{
                   style: {
-                    background: 'var(--bg-card)',
-                    color: 'var(--text-primary)',
+                    background: 'var(--color-paper-2)',
+                    color: 'var(--color-ink)',
                   },
                 }}
               />

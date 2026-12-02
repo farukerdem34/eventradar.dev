@@ -84,8 +84,8 @@ const SubscribeWidget = () => {
   return (
     <div
       style={{
-        background: 'var(--bg-card)',
-        border: '1px solid var(--border-subtle)',
+        background: 'var(--color-paper-2)',
+        border: '1px solid var(--color-rule)',
         borderRadius: '16px',
         padding: '1.5rem',
       }}

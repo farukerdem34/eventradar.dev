@@ -1,12 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 import { useAccessibility, PRESETS } from '../contexts/AccessibilityContext'
 import '../styles/AccessibilityWidget.css'
 
 export default function AccessibilityWidget() {
+  const { t } = useTranslation()
   const { state, updateState, applyPreset, resetAll } = useAccessibility()
   const [isOpen, setIsOpen] = useState(false)
   const drawerRef = useRef(null)
   const buttonRef = useRef(null)
+  const [portalContainer, setPortalContainer] = useState(null)
+
+  useEffect(() => {
+    const container = document.createElement('div')
+    container.id = 'a11y-widget-portal'
+    container.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:10000;'
+    document.body.appendChild(container)
+    setPortalContainer(container)
+    return () => { container.remove() }
+  }, [])
 
   useEffect(() => {
     if (isOpen && drawerRef.current) {
@@ -41,14 +54,15 @@ export default function AccessibilityWidget() {
     }
   }
 
-  return (
+  const widget = (
     <>
       <button
         ref={buttonRef}
         className="accessibility-button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Erişilebilirlik ayarları"
+        aria-label={t('accessibility.buttonLabel')}
         aria-expanded={isOpen}
+        style={{ pointerEvents: 'auto' }}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6c-1 0-2 .5-2.5 1.5L7 14h2l1.5-3 1.5 3v6h2v-6l1.5-3 1.5 3h2l-2.5-4.5C16 9.5 15 9 14 9h-2z"/>
@@ -63,22 +77,22 @@ export default function AccessibilityWidget() {
           aria-modal="true"
           aria-labelledby="accessibility-title"
           onKeyDown={handleTabKey}
+          style={{ pointerEvents: 'auto' }}
         >
           <div className="drawer-header">
-            <h2 id="accessibility-title">Erişilebilirlik</h2>
+            <h2 id="accessibility-title">{t('accessibility.title')}</h2>
             <button
               className="close-button"
               onClick={() => setIsOpen(false)}
-              aria-label="Kapat"
+              aria-label={t('accessibility.close')}
             >
               ×
             </button>
           </div>
 
           <div className="drawer-content">
-            {/* Presets Section */}
             <section className="setting-section">
-              <h3>Hazır Profiller</h3>
+              <h3>{t('accessibility.presets.heading')}</h3>
               <div className="preset-grid">
                 {Object.keys(PRESETS).map(key => (
                   <button
@@ -86,21 +100,20 @@ export default function AccessibilityWidget() {
                     className={`preset-button ${state.activePreset === key ? 'active' : ''}`}
                     onClick={() => applyPreset(key)}
                   >
-                    {key === 'low-vision' && 'Az Görme'}
-                    {key === 'dyslexia' && 'Disleksi'}
-                    {key === 'focus' && 'Odak Modu'}
-                    {key === 'motion-sensitive' && 'Hassasiyet'}
+                    {key === 'low-vision' && t('accessibility.presets.lowVision')}
+                    {key === 'dyslexia' && t('accessibility.presets.dyslexia')}
+                    {key === 'focus' && t('accessibility.presets.focus')}
+                    {key === 'motion-sensitive' && t('accessibility.presets.motionSensitive')}
                   </button>
                 ))}
               </div>
             </section>
 
-            {/* Typography Section */}
             <section className="setting-section">
-              <h3>Tipografi</h3>
+              <h3>{t('accessibility.typography.heading')}</h3>
 
               <label className="setting-control">
-                <span>Yazı Boyutu: {state.textScale}%</span>
+                <span>{t('accessibility.typography.textSize')}: {state.textScale}%</span>
                 <input
                   type="range"
                   min="100"
@@ -112,7 +125,7 @@ export default function AccessibilityWidget() {
               </label>
 
               <label className="setting-control">
-                <span>Satır Yüksekliği: {state.lineHeight}</span>
+                <span>{t('accessibility.typography.lineHeight')}: {state.lineHeight}</span>
                 <input
                   type="range"
                   min="1.4"
@@ -124,7 +137,7 @@ export default function AccessibilityWidget() {
               </label>
 
               <label className="setting-control">
-                <span>Harf Aralığı: {state.textSpacing}</span>
+                <span>{t('accessibility.typography.letterSpacing')}: {state.textSpacing}</span>
                 <input
                   type="range"
                   min="1.0"
@@ -141,16 +154,15 @@ export default function AccessibilityWidget() {
                   checked={state.dyslexiaFont}
                   onChange={(e) => updateState({ dyslexiaFont: e.target.checked })}
                 />
-                <span>Disleksi Dostu Yazı Tipi</span>
+                <span>{t('accessibility.typography.dyslexiaFont')}</span>
               </label>
             </section>
 
-            {/* Color & Contrast Section */}
             <section className="setting-section">
-              <h3>Kontrast & Renk</h3>
+              <h3>{t('accessibility.contrast.heading')}</h3>
 
               <div className="setting-control">
-                <span>Kontrast Modu</span>
+                <span>{t('accessibility.contrast.mode')}</span>
                 <div className="button-group">
                   {['normal', 'invert', 'dark', 'light', 'high-contrast'].map(mode => (
                     <button
@@ -158,18 +170,18 @@ export default function AccessibilityWidget() {
                       className={state.contrastMode === mode ? 'active' : ''}
                       onClick={() => updateState({ contrastMode: mode })}
                     >
-                      {mode === 'normal' && 'Normal'}
-                      {mode === 'invert' && 'Ters'}
-                      {mode === 'dark' && 'Koyu'}
-                      {mode === 'light' && 'Açık'}
-                      {mode === 'high-contrast' && 'Yüksek'}
+                      {mode === 'normal' && t('accessibility.contrast.normal')}
+                      {mode === 'invert' && t('accessibility.contrast.invert')}
+                      {mode === 'dark' && t('accessibility.contrast.dark')}
+                      {mode === 'light' && t('accessibility.contrast.light')}
+                      {mode === 'high-contrast' && t('accessibility.contrast.highContrast')}
                     </button>
                   ))}
                 </div>
               </div>
 
               <div className="setting-control">
-                <span>Doygunluk</span>
+                <span>{t('accessibility.contrast.saturation')}</span>
                 <div className="button-group">
                   {['normal', 'low', 'grayscale'].map(level => (
                     <button
@@ -177,18 +189,17 @@ export default function AccessibilityWidget() {
                       className={state.saturation === level ? 'active' : ''}
                       onClick={() => updateState({ saturation: level })}
                     >
-                      {level === 'normal' && 'Normal'}
-                      {level === 'low' && 'Düşük'}
-                      {level === 'grayscale' && 'Gri'}
+                      {level === 'normal' && t('accessibility.contrast.normal')}
+                      {level === 'low' && t('accessibility.contrast.low')}
+                      {level === 'grayscale' && t('accessibility.contrast.grayscale')}
                     </button>
                   ))}
                 </div>
               </div>
             </section>
 
-            {/* Visual Highlights Section */}
             <section className="setting-section">
-              <h3>Görsel Vurgular</h3>
+              <h3>{t('accessibility.highlights.heading')}</h3>
 
               <label className="setting-toggle">
                 <input
@@ -196,7 +207,7 @@ export default function AccessibilityWidget() {
                   checked={state.highlightHeadings}
                   onChange={(e) => updateState({ highlightHeadings: e.target.checked })}
                 />
-                <span>Başlıkları Vurgula</span>
+                <span>{t('accessibility.highlights.headings')}</span>
               </label>
 
               <label className="setting-toggle">
@@ -205,7 +216,7 @@ export default function AccessibilityWidget() {
                   checked={state.highlightLinks}
                   onChange={(e) => updateState({ highlightLinks: e.target.checked })}
                 />
-                <span>Bağlantıları Vurgula</span>
+                <span>{t('accessibility.highlights.links')}</span>
               </label>
 
               <label className="setting-toggle">
@@ -214,17 +225,19 @@ export default function AccessibilityWidget() {
                   checked={state.highlightButtons}
                   onChange={(e) => updateState({ highlightButtons: e.target.checked })}
                 />
-                <span>Düğmeleri Vurgula</span>
+                <span>{t('accessibility.highlights.buttons')}</span>
               </label>
             </section>
 
-            {/* Reset Button */}
             <button className="reset-button" onClick={resetAll}>
-              Tümünü Sıfırla
+              {t('accessibility.reset')}
             </button>
           </div>
         </div>
       )}
     </>
   )
+
+  if (!portalContainer) return null
+  return createPortal(widget, portalContainer)
 }

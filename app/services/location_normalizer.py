@@ -30,8 +30,18 @@ def normalize_location(value: str | None) -> str | None:
 
     cleaned = re.sub(r"\s+", " ", value).strip()
     key = _search_key(cleaned)
-    if key in {_search_key(item) for item in ONLINE_VALUES}:
+
+    # Check if location contains an online keyword (e.g., "Online (Zoom)", "Çevrimiçi - Teams")
+    online_keys = {_search_key(item) for item in ONLINE_VALUES}
+    if key in online_keys:
         return "Online"
+    # Check if the location starts with an online keyword followed by separator
+    for online_key in online_keys:
+        if key.startswith(online_key) and len(key) > len(online_key):
+            remainder = key[len(online_key):].lstrip()
+            if remainder and remainder[0] in "(-/–—":
+                return "Online"
+
     if key in CITY_NAMES:
         return CITY_NAMES[key]
     return cleaned

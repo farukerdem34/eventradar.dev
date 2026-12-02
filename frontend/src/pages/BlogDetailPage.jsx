@@ -52,10 +52,10 @@ const BlogDetailPage = () => {
 
   return (
     <article className="container py-5" style={{ maxWidth: 820 }}>
-      <Link to="/blog" style={{ color: 'var(--action-primary)', textDecoration: 'none' }}>← {t('blog.allPosts')}</Link>
-      <h1 style={{ color: 'var(--text-primary)', fontWeight: 800, marginTop: '1rem' }}>{post.title}</h1>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem' }}>{post.summary}</p>
-      <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '1.5rem', paddingTop: '1.5rem', color: 'var(--text-primary)', lineHeight: 1.75 }}>
+      <Link to="/blog" style={{ color: 'var(--color-accent)', textDecoration: 'none' }}>← {t('blog.allPosts')}</Link>
+      <h1 style={{ color: 'var(--color-ink)', fontWeight: 800, marginTop: '1rem' }}>{post.title}</h1>
+      <p style={{ color: 'var(--color-ink-2)', fontSize: '1.05rem' }}>{post.summary}</p>
+      <div style={{ borderTop: '1px solid var(--color-rule)', marginTop: '1.5rem', paddingTop: '1.5rem', color: 'var(--color-ink)', lineHeight: 1.75 }}>
         <ReactMarkdown components={{ a: props => <a {...props} target="_blank" rel="noopener noreferrer" /> }}>{post.content}</ReactMarkdown>
       </div>
     </article>

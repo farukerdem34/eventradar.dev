@@ -11,7 +11,7 @@ from ..models.push_subscription import PushSubscription
 
 logger = logging.getLogger(__name__)
 
-VAPID_CLAIMS_SUB = "mailto:metehangnn@outlook.com"
+VAPID_CLAIMS_SUB = "mailto:faruk.omer.erdem@proton.me"
 
 # Push endpoint'i tarayıcı tarafından belirlenir ve sunucuya gönderilir; bunu
 # doğrulamadan webpush() ile isteğe bağlı bir URL'ye HTTP isteği yapmak SSRF

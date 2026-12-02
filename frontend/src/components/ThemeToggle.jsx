@@ -10,22 +10,14 @@ const ThemeToggle = () => {
     return (
         <button
             onClick={toggleTheme}
-            className="btn btn-link text-decoration-none p-2"
+            className="theme-toggle-btn"
             title={label}
             aria-label={label}
-            style={{ color: 'var(--text-primary)' }}
-            // The prerender PoC snapshots the browser-serialized DOM (see
-            // docs/adr/0006-prerender-poc.md), which normalizes this inline
-            // style string ("color:var(--text-primary)") slightly
-            // differently than React's own serialization on hydrate
-            // ("color: var(--text-primary);"). Same value, cosmetic-only
-            // diff — suppress rather than let it force a client remount.
-            suppressHydrationWarning
         >
             {theme === 'dark' ? (
-                <i className="fas fa-sun fa-lg text-warning"></i>
+                <i className="fas fa-sun fa-lg" aria-hidden="true" />
             ) : (
-                <i className="fas fa-moon fa-lg text-primary"></i>
+                <i className="fas fa-moon fa-lg" aria-hidden="true" />
             )}
         </button>
     );

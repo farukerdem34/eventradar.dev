@@ -12,15 +12,9 @@ const LanguageToggle = () => {
   return (
     <button
       onClick={toggle}
-      className="btn btn-link text-decoration-none p-2"
+      className="lang-toggle-btn"
       title={isTurkish ? 'Switch to English' : "Türkçe'ye geç"}
-      style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.85rem' }}
-      // The prerender PoC snapshots the browser-serialized DOM (see
-      // docs/adr/0006-prerender-poc.md), which normalizes this inline
-      // style string slightly differently than React's own serialization on
-      // hydrate. Same values, cosmetic-only diff — suppress rather than let
-      // it force a client remount.
-      suppressHydrationWarning
+      aria-label={isTurkish ? 'Switch to English' : "Türkçe'ye geç"}
     >
       {isTurkish ? 'EN' : 'TR'}
     </button>
