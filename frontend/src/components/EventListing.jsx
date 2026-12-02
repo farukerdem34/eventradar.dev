@@ -1,21 +1,20 @@
 import React from 'react'
 import { useQuery } from 'react-query'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { publicAPI } from '../services/api'
-import EventCard from './EventCard'
 import LoadingSpinner from './LoadingSpinner'
 import ErrorMessage from './ErrorMessage'
 import TagBadge, { TAG_STYLES } from './TagBadge'
 import { readSavedFilters, saveFilters, useFavorites } from '../hooks/useBrowserPreferences'
 import { isPastEvent } from '../utils/eventDates'
 
-/**
- * Etkinlik filtreleme + listeleme mantığı. HomePage ve kategori/zaman bazlı
- * SEO landing sayfaları (frontend/src/pages/landing/) bu bileşeni paylaşır;
- * her sayfa sadece hangi filtrenin önceden seçili geleceğini ve (varsa) ek bir
- * tarih bazlı süzgeci (extraFilter) belirler.
- */
+const formatDate = (dateStr, locale = 'tr-TR') => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  return new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'long', year: 'numeric' }).format(date)
+}
+
 const EventListing = ({
   title,
   intro = null,
@@ -27,12 +26,7 @@ const EventListing = ({
   onSearchTermChange,
 }) => {
   const { t } = useTranslation()
-  // title/emptyStateText can't default via destructuring (`= '...'`) if the
-  // default needs t() — hooks can't run before the component body starts.
-  // HomePage passes neither prop, so these translated defaults are what it
-  // shows; landing pages override both with their own translated values.
-  const effectiveTitle = title ?? t('eventListing.defaultTitle')
-  const effectiveEmptyStateText = emptyStateText ?? t('eventListing.defaultEmptyStateText')
+  const params = new URLSearchParams(window.location.search)
   const [searchParams, setSearchParams] = useSearchParams()
   const usesPresetFilters = initialTags.length > 0 || Boolean(initialLocation) || Boolean(extraFilter)
   const savedFilters = React.useMemo(
@@ -53,13 +47,10 @@ const EventListing = ({
   })
   const [freeOnly, setFreeOnly] = React.useState(() => searchParams.has('free') ? searchParams.get('free') === '1' : Boolean(savedFilters.freeOnly))
   const [favoritesOnly, setFavoritesOnly] = React.useState(() => searchParams.get('favorites') === '1')
-  // Nothing is hidden for being off-topic; a visitor can narrow the list to tech-related events.
   const [techOnly, setTechOnly] = React.useState(() => searchParams.get('tech') === '1')
   const [dateFrom, setDateFrom] = React.useState(() => searchParams.get('from') || '')
   const [dateTo, setDateTo] = React.useState(() => searchParams.get('to') || '')
 
-  // Filtreleri URL parametrelerine yansıtır, böylece filtrelenmiş görünüm
-  // paylaşılabilir bir link olur (bkz. issue #25 kabul kriteri).
   React.useEffect(() => {
     const params = {}
     if (searchTerm) params.q = searchTerm
@@ -112,9 +103,6 @@ const EventListing = ({
       if (!selectedTags.some(t => eventTags.includes(t))) return false
     }
     if (freeOnly) {
-      // Events have no structured price field; this is a best-effort keyword
-      // match on title/description, not a reliable "is free" signal. Many
-      // genuinely free events won't mention price at all and still won't match.
       const text = `${event.title || ''} ${event.description || ''}`.toLocaleLowerCase('tr-TR')
       const freeKeywords = ['ücretsiz', 'bedava', 'ücret yok', 'ücret alınmamaktadır', 'katılım ücretsiz']
       if (!freeKeywords.some(k => text.includes(k))) return false
@@ -125,7 +113,6 @@ const EventListing = ({
       if (!event.date || new Date(event.date) < new Date(dateFrom)) return false
     }
     if (dateTo) {
-      // dateTo günün tamamını kapsasın diye gün sonuna kadar dahil ediyoruz
       const endOfDay = new Date(dateTo)
       endOfDay.setHours(23, 59, 59, 999)
       if (!event.date || new Date(event.date) > endOfDay) return false
@@ -133,7 +120,6 @@ const EventListing = ({
     if (extraFilter && !extraFilter(event)) return false
     return true
   }).sort((a, b) => {
-    // Hand-added events (source "Admin") that haven't passed yet come first.
     const pinnedA = a.source === 'Admin' && !isPastEvent(a)
     const pinnedB = b.source === 'Admin' && !isPastEvent(b)
     if (pinnedA !== pinnedB) return pinnedA ? -1 : 1
@@ -165,12 +151,22 @@ const EventListing = ({
     selectedTags.length > 0 || freeOnly || favoritesOnly || techOnly || dateFrom || dateTo
 
   return (
-    <div className="container py-4">
-      {intro && <div className="mb-4">{intro}</div>}
+    <section className="events-section">
+      <div className="container">
+        {intro && <div className="mb-4">{intro}</div>}
 
-      {/* Filters */}
-      <div className="filters-section mb-4">
+        {/* Filters */}
         <div className="filter-row">
+          <div className="filter-search-wrap">
+            <input
+              type="text"
+              className="filter-input"
+              placeholder={t('eventListing.searchPlaceholder')}
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+            />
+          </div>
+
           <div className="filter-select-wrap">
             <select
               className="filter-select"
@@ -183,7 +179,6 @@ const EventListing = ({
                 <option key={src} value={src}>{src}</option>
               ))}
             </select>
-            <i className="fas fa-chevron-down filter-select-arrow"></i>
           </div>
 
           {filterOptions.locations.length > 0 && (
@@ -199,169 +194,103 @@ const EventListing = ({
                   <option key={loc} value={loc}>{loc}</option>
                 ))}
               </select>
-              <i className="fas fa-chevron-down filter-select-arrow"></i>
             </div>
           )}
 
           <label className={`filter-toggle ${showPastEvents ? 'active' : ''}`}>
-            <input
-              type="checkbox"
-              checked={showPastEvents}
-              onChange={e => setShowPastEvents(e.target.checked)}
-            />
-            <i className="fas fa-history"></i>
+            <input type="checkbox" checked={showPastEvents} onChange={e => setShowPastEvents(e.target.checked)} />
             {t('eventListing.showPast')}
           </label>
 
           <label className={`filter-toggle ${freeOnly ? 'active' : ''}`}>
-            <input
-              type="checkbox"
-              checked={freeOnly}
-              onChange={e => setFreeOnly(e.target.checked)}
-            />
-            <i className="fas fa-tag"></i>
+            <input type="checkbox" checked={freeOnly} onChange={e => setFreeOnly(e.target.checked)} />
             {t('eventListing.freeOnly')}
           </label>
 
           <label className={`filter-toggle ${favoritesOnly ? 'active' : ''}`}>
-            <input
-              type="checkbox"
-              checked={favoritesOnly}
-              onChange={e => setFavoritesOnly(e.target.checked)}
-            />
-            <i className="fas fa-bookmark"></i>
+            <input type="checkbox" checked={favoritesOnly} onChange={e => setFavoritesOnly(e.target.checked)} />
             {t('eventListing.favoritesOnly')}
           </label>
 
           <label className={`filter-toggle ${techOnly ? 'active' : ''}`}>
-            <input
-              type="checkbox"
-              checked={techOnly}
-              onChange={e => setTechOnly(e.target.checked)}
-            />
-            <i className="fas fa-microchip"></i>
+            <input type="checkbox" checked={techOnly} onChange={e => setTechOnly(e.target.checked)} />
             {t('eventListing.techOnly')}
           </label>
-          <div className="filter-date-range" style={{ marginLeft: 'auto' }}>
-            <input
-              type="date"
-              className="filter-select filter-date-input"
-              value={dateFrom}
-              onChange={e => setDateFrom(e.target.value)}
-              aria-label={t('eventListing.dateFrom')}
-            />
-            <span style={{ color: 'var(--text-muted)' }}>–</span>
-            <input
-              type="date"
-              className="filter-select filter-date-input"
-              value={dateTo}
-              onChange={e => setDateTo(e.target.value)}
-              aria-label={t('eventListing.dateTo')}
-            />
+
+          <div className="filter-date-range">
+            <input type="date" className="filter-select filter-date-input" value={dateFrom} onChange={e => setDateFrom(e.target.value)} aria-label={t('eventListing.dateFrom')} />
+            <span style={{ color: 'var(--color-muted)' }}>–</span>
+            <input type="date" className="filter-select filter-date-input" value={dateTo} onChange={e => setDateTo(e.target.value)} aria-label={t('eventListing.dateTo')} />
           </div>
 
           {hasFilters && (
-            <button
-              className="filter-toggle"
-              onClick={clearFilters}
-              style={{ color: 'var(--danger)', borderColor: 'rgba(239,68,68,0.3)' }}
-            >
-              <i className="fas fa-times"></i>
+            <button className="filter-toggle" onClick={clearFilters} style={{ color: 'var(--color-error)', borderColor: 'var(--color-error)' }}>
               {t('eventListing.clear')}
             </button>
           )}
         </div>
 
-        <div className="filter-row" style={{ marginTop: '10px', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em', flexShrink: 0 }}>
+        <div className="filter-row" style={{ marginTop: 'var(--space-md)', gap: 'var(--space-xs)', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="meta" style={{ color: 'var(--color-muted)', flexShrink: 0 }}>
             {t('eventListing.categoryLabel')}
           </span>
           {Object.keys(TAG_STYLES).map(name => (
-            <TagBadge
-              key={name}
-              name={name}
-              selected={selectedTags.includes(name)}
-              clickable
-              onClick={() => toggleTag(name)}
-            />
+            <TagBadge key={name} name={name} selected={selectedTags.includes(name)} clickable onClick={() => toggleTag(name)} />
           ))}
         </div>
-      </div>
 
-      {/* Section header */}
-      <div className="section-header">
-        <div className="section-title">
-          <span className="section-title-icon">
-            <i className="fas fa-calendar-alt"></i>
-          </span>
-          {effectiveTitle}
-        </div>
-        <span className="results-count">
-          {t('eventListing.resultsCount', { count: filteredEvents.length })}
-        </span>
-      </div>
-
-      {/* Events grid */}
-      {filteredEvents.length === 0 ? (
-        <div className="empty-state">
-          <div className="empty-state-icon">
-            <i className="fas fa-search"></i>
+        {/* Event rows */}
+        {filteredEvents.length === 0 ? (
+          <div style={{ padding: 'var(--space-3xl) 0', textAlign: 'center' }}>
+            <p className="lead" style={{ color: 'var(--color-muted)' }}>
+              {emptyStateText || t('eventListing.defaultEmptyStateText')}
+            </p>
+            {hasFilters && (
+              <button className="btn btn--secondary" onClick={clearFilters} style={{ marginTop: 'var(--space-md)' }}>
+                {t('eventListing.clearFilters')}
+              </button>
+            )}
           </div>
-          <h4>{t('eventListing.noEventsFound')}</h4>
-          <p>{effectiveEmptyStateText}</p>
-          {hasFilters && (
-            <button className="btn-outline-primary" onClick={clearFilters}>
-              <i className="fas fa-times me-1"></i>
-              {t('eventListing.clearFilters')}
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="row g-4">
-          {filteredEvents.map(event => (
-            <div key={event.id} className="col-lg-6 col-xl-4">
-              <EventCard event={event} />
-            </div>
-          ))}
-        </div>
-      )}
+        ) : (
+          <div>
+            {filteredEvents.map(event => (
+              <div key={event.id} className="event-row">
+                <div className="event-row-title">
+                  <Link to={`/etkinlik/${event.id}`}>{event.title}</Link>
+                  {event.tags && event.tags[0] && (
+                    <span className="event-row-tag" style={{ marginLeft: 'var(--space-sm)' }}>
+                      {event.tags[0]}
+                    </span>
+                  )}
+                </div>
+                <div className="event-row-meta">
+                  {event.date && (
+                    <span className="event-row-date num">
+                      {formatDate(event.date)}
+                    </span>
+                  )}
+                  {event.location && (
+                    <span className="event-row-location" title={event.location}>
+                      {event.location.length > 20 ? event.location.slice(0, 20) + '…' : event.location}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
-      {/* Etkinlik ekleme CTA */}
-      <div
-        className="text-center cta-block"
-        style={{
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: '20px',
-          marginTop: '3rem',
-          padding: '3rem 2rem',
-        }}
-      >
-        <div
-          style={{
-            width: 56, height: 56,
-            borderRadius: '14px',
-            background: 'rgba(56,189,248,0.1)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 1rem',
-            fontSize: '1.4rem',
-            color: 'var(--action-primary)',
-          }}
-        >
-          <i className="fas fa-plus"></i>
+        {/* CTA */}
+        <div style={{ marginTop: 'var(--space-2xl)', paddingTop: 'var(--space-xl)', borderTop: 'var(--rule-hair) solid var(--color-rule)', textAlign: 'center' }}>
+          <p className="lead" style={{ marginBottom: 'var(--space-md)' }}>
+            {t('eventListing.ctaText')}
+          </p>
+          <Link to="/etkinlik-talep" className="btn btn--primary">
+            {t('footer.quickLinks.addEvent')}
+          </Link>
         </div>
-        <h4 style={{ fontWeight: 700, marginBottom: '0.5rem' }}>
-          {t('eventListing.ctaHeading')}
-        </h4>
-        <p className="text-muted" style={{ fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-          {t('eventListing.ctaText')}
-        </p>
-        <a href="/etkinlik-talep" className="btn-primary">
-          {t('footer.quickLinks.addEvent')}
-          <i className="fas fa-arrow-right" style={{ fontSize: '0.8rem' }}></i>
-        </a>
       </div>
-    </div>
+    </section>
   )
 }
 

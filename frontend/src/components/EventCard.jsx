@@ -92,7 +92,7 @@ const EventCard = ({ event }) => {
               <TagBadge key={name} name={name} />
             ))}
             {event.tags.length > 2 && (
-              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, alignSelf: 'center' }}>
+              <span style={{ fontSize: '0.65rem', color: 'var(--color-muted)', fontWeight: 700, alignSelf: 'center' }}>
                 +{event.tags.length - 2}
               </span>
             )}

@@ -1,0 +1,141 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "TechEventRadar home" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - text: TechEventRadar
+        - navigation "Main menu" [ref=e7]:
+          - link "All Events" [ref=e8] [cursor=pointer]:
+            - /url: /
+          - link "Event Calendar" [ref=e9] [cursor=pointer]:
+            - /url: /takvim
+          - link "Hackathons" [ref=e10] [cursor=pointer]:
+            - /url: /hackathonlar
+          - link "Bootcamps" [ref=e11] [cursor=pointer]:
+            - /url: /bootcamplar
+          - link "Weekly Guide" [ref=e12] [cursor=pointer]:
+            - /url: /blog
+          - generic [ref=e13]:
+            - button "TR" [ref=e14] [cursor=pointer]
+            - button "Switch to Light Mode" [ref=e15] [cursor=pointer]:
+              - generic [ref=e16]: 
+            - link "Add Event" [ref=e17] [cursor=pointer]:
+              - /url: /etkinlik-talep
+        - button "Open or close menu" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: 
+    - main [ref=e20]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - heading "Discover All Events In One Platform" [level=1] [ref=e24]
+          - paragraph [ref=e25]: Discover hackathon, seminar, and workshop announcements published across the web, all in one place.
+        - textbox "Search events, platforms, or topics..." [ref=e27]
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - generic [ref=e30]: "0"
+            - generic [ref=e31]: Active Events
+          - generic [ref=e32]:
+            - generic [ref=e33]: "10"
+            - generic [ref=e34]: Platforms
+          - generic [ref=e35]:
+            - generic [ref=e36]: Daily
+            - generic [ref=e37]: Updates
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - textbox "Search events..." [ref=e42]
+          - combobox "Select platform" [ref=e44]:
+            - option "All Platforms" [selected]
+          - generic [ref=e45]:
+            - checkbox "Show Past Events" [ref=e46]
+            - text: Show Past Events
+          - generic [ref=e47]:
+            - checkbox "Free" [ref=e48]
+            - text: Free
+          - generic [ref=e49]:
+            - checkbox "My Favorites" [ref=e50]
+            - text: My Favorites
+          - generic [ref=e51]:
+            - checkbox "Tech related" [ref=e52]
+            - text: Tech related
+          - generic [ref=e53]:
+            - textbox "Start date" [ref=e54]
+            - text: –
+            - textbox "End date" [ref=e55]
+        - generic [ref=e56]:
+          - generic [ref=e57]: "CATEGORY:"
+          - button "Hackathon" [ref=e58] [cursor=pointer]
+          - button "Seminar / Webinar" [ref=e59] [cursor=pointer]
+          - button "Workshop" [ref=e60] [cursor=pointer]
+          - button "Conference" [ref=e61] [cursor=pointer]
+          - button "Bootcamp" [ref=e62] [cursor=pointer]
+          - button "Other" [ref=e63] [cursor=pointer]
+        - paragraph [ref=e65]: Try changing your search criteria.
+        - generic [ref=e66]:
+          - paragraph [ref=e67]: Let us know if there's an event you'd like added.
+          - link "Add Event" [ref=e68] [cursor=pointer]:
+            - /url: /etkinlik-talep
+    - contentinfo [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - generic [ref=e73]: TechEventRadar
+            - paragraph [ref=e74]: Follow Turkey's tech events, hackathons, and free trainings in one place.
+            - generic [ref=e75]:
+              - textbox "Your email" [ref=e76]
+              - button "Subscribe" [ref=e77] [cursor=pointer]
+            - button " Turn on browser notifications" [ref=e79] [cursor=pointer]:
+              - generic [ref=e80]: 
+              - text: Turn on browser notifications
+          - generic [ref=e81]:
+            - generic [ref=e82]: Pages
+            - link "Home" [ref=e83] [cursor=pointer]:
+              - /url: /
+            - link "Free Trainings" [ref=e84] [cursor=pointer]:
+              - /url: /egitim-kaynaklari
+            - link "Feedback" [ref=e85] [cursor=pointer]:
+              - /url: /oneri-sikayet
+            - link "Add Event" [ref=e86] [cursor=pointer]:
+              - /url: /etkinlik-talep
+            - link "Content Takedown Request" [ref=e87] [cursor=pointer]:
+              - /url: /oneri-sikayet?tip=kaldirma
+          - generic [ref=e88]:
+            - generic [ref=e89]: Sources
+            - link "Kodluyoruz" [ref=e90] [cursor=pointer]:
+              - /url: https://www.kodluyoruz.org
+            - link "Anbean" [ref=e91] [cursor=pointer]:
+              - /url: https://anbeankampus.co
+            - link "Akbank Gençlik Akademisi" [ref=e92] [cursor=pointer]:
+              - /url: https://www.akbanklab.com/tr/genc-akbanklilar
+            - link "Pupilica" [ref=e93] [cursor=pointer]:
+              - /url: https://pupilica.com
+            - link "Tech Istanbul" [ref=e94] [cursor=pointer]:
+              - /url: https://tech.istanbul/etkinlikler
+            - link "Patika.dev" [ref=e95] [cursor=pointer]:
+              - /url: https://www.patika.dev/bootcamp
+            - link "Komünite" [ref=e96] [cursor=pointer]:
+              - /url: https://komunite.com.tr/etkinlikler
+            - link "Youthall" [ref=e97] [cursor=pointer]:
+              - /url: https://www.youthall.com/tr/etkinlikler/
+            - link "TechCareer.net" [ref=e98] [cursor=pointer]:
+              - /url: https://www.techcareer.net/events
+            - link "Coderspace" [ref=e99] [cursor=pointer]:
+              - /url: https://coderspace.io/etkinlikler
+          - generic [ref=e100]:
+            - generic [ref=e101]: footer.followHeading
+            - link "GitHub" [ref=e102] [cursor=pointer]:
+              - /url: https://github.com/Metrohan/eventradar.dev
+            - link "Email" [ref=e103] [cursor=pointer]:
+              - /url: mailto:metehangnn@outlook.com
+            - link "Telegram Channel" [ref=e104] [cursor=pointer]:
+              - /url: https://t.me/eventradar_tr
+              - text: Telegram
+            - link "RSS Feed" [ref=e105] [cursor=pointer]:
+              - /url: /api/events/rss
+              - text: RSS
+        - paragraph [ref=e107]: © 2026 TechEventRadar — an open-source community project
+        - paragraph [ref=e109]:
+          - text: "Photographs:"
+          - link "Colin" [ref=e110] [cursor=pointer]:
+            - /url: https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg
+          - text: (CC BY-SA 4.0, Wikimedia Commons)
+  - button "Erişilebilirlik ayarları" [ref=e111] [cursor=pointer]

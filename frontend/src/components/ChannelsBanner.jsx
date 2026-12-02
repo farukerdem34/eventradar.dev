@@ -12,7 +12,7 @@ const focusFooterEmail = (e) => {
 const CHANNELS = (t) => [
   {
     icon: 'fas fa-envelope',
-    color: 'var(--action-primary)',
+    color: 'var(--color-accent)',
     colorHex: '#38BDF8',
     label: t('channelsBanner.email.label'),
     desc: t('channelsBanner.email.desc'),
@@ -54,7 +54,7 @@ const ChannelsBanner = () => {
           fontSize: '0.75rem',
           textTransform: 'uppercase',
           letterSpacing: '0.8px',
-          color: 'var(--text-muted)',
+          color: 'var(--color-muted)',
           marginBottom: '0.75rem',
         }}>
           {t('channelsBanner.heading')}
@@ -86,8 +86,8 @@ const ChannelCard = ({ icon, color, colorHex, label, desc, action, href, externa
         gap: '0.875rem',
         padding: '1rem 1.125rem',
         borderRadius: '12px',
-        border: `1px solid ${hovered ? colorHex : 'var(--border-subtle)'}`,
-        background: 'var(--bg-card)',
+        border: `1px solid ${hovered ? colorHex : 'var(--color-rule)'}`,
+        background: 'var(--color-paper-2)',
         textDecoration: 'none',
         transition: 'border-color 0.2s, box-shadow 0.2s',
         boxShadow: hovered ? `0 4px 16px ${colorHex}22` : 'none',
@@ -109,10 +109,10 @@ const ChannelCard = ({ icon, color, colorHex, label, desc, action, href, externa
       </div>
 
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--text-primary)', marginBottom: '0.1rem' }}>
+        <div style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--color-ink)', marginBottom: '0.1rem' }}>
           {label}
         </div>
-        <div style={{ fontSize: '0.775rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '0.775rem', color: 'var(--color-muted)', lineHeight: 1.4 }}>
           {desc}
         </div>
       </div>

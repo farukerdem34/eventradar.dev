@@ -92,12 +92,12 @@ const EventRequestPage = () => {
               <h2 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '6px' }}>
                 {t('eventRequest.step1Heading')}
               </h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '20px' }}>
+              <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem', marginBottom: '20px' }}>
                 {t('eventRequest.step1Subtitle')}
               </p>
               <div style={{ marginBottom: '24px' }}>
                 <label className="form-label-dark" htmlFor="event_link">
-                  {t('eventRequest.linkLabel')} <span style={{ color: 'var(--danger)' }}>*</span>
+                  {t('eventRequest.linkLabel')} <span style={{ color: 'var(--color-error)' }}>*</span>
                 </label>
                 <input
                   id="event_link"
@@ -125,13 +125,13 @@ const EventRequestPage = () => {
               <h2 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '6px' }}>
                 {t('eventRequest.step2Heading')}
               </h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '20px' }}>
+              <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem', marginBottom: '20px' }}>
                 {t('eventRequest.step2Subtitle')}
               </p>
 
               <div style={{ marginBottom: '16px' }}>
                 <label className="form-label-dark" htmlFor="event_title">
-                  {t('eventRequest.titleLabel')} <span style={{ color: 'var(--danger)' }}>*</span>
+                  {t('eventRequest.titleLabel')} <span style={{ color: 'var(--color-error)' }}>*</span>
                 </label>
                 <input
                   id="event_title"
@@ -171,7 +171,7 @@ const EventRequestPage = () => {
               <div style={{ marginBottom: '24px' }}>
                 <label className="form-label-dark" htmlFor="contact_email">
                   {t('eventRequest.emailLabel')}{' '}
-                  <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>({t('eventRequest.emailOptional')})</span>
+                  <span style={{ color: 'var(--color-muted)', fontWeight: 400 }}>({t('eventRequest.emailOptional')})</span>
                 </label>
                 <input
                   id="contact_email"

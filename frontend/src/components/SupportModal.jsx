@@ -44,14 +44,14 @@ const SupportModal = ({ show, handleClose }) => {
                             </p>
                             <div
                                 className="d-flex justify-content-center gap-4 mt-3 pt-3"
-                                style={{ borderTop: '1px solid var(--border-subtle)' }}
+                                style={{ borderTop: '1px solid var(--color-rule)' }}
                             >
                                 <div className="text-center">
-                                    <div className="fw-bold" style={{ fontSize: '1.1rem', color: 'var(--action-primary)' }}>~180₺</div>
+                                    <div className="fw-bold" style={{ fontSize: '1.1rem', color: 'var(--color-accent)' }}>~180₺</div>
                                     <div className="text-muted" style={{ fontSize: '0.72rem' }}>{t('supportModal.serverCost')}</div>
                                 </div>
                                 <div className="text-center">
-                                    <div className="fw-bold" style={{ fontSize: '1.1rem', color: 'var(--action-primary)' }}>~1.700₺</div>
+                                    <div className="fw-bold" style={{ fontSize: '1.1rem', color: 'var(--color-accent)' }}>~1.700₺</div>
                                     <div className="text-muted" style={{ fontSize: '0.72rem' }}>{t('supportModal.domainCost')}</div>
                                 </div>
                             </div>
@@ -59,7 +59,7 @@ const SupportModal = ({ show, handleClose }) => {
 
                         <div className="d-grid gap-3">
                             <a
-                                href="https://buymeacoffee.com/metrohan"
+                                href="https://buymeacoffee.com/farukerdem34"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn btn-lg fw-bold d-flex align-items-center justify-content-center gap-2 transition-all hover-scale"

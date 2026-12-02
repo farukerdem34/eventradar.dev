@@ -56,6 +56,7 @@
   "home": {
     "hero": {
       "badge": "Turkey's Tech Event Radar",
+      "title": "Discover All Events In One Platform",
       "titleLine1": "Discover All Events",
       "titleLine2": "In One Platform",
       "titleSuffix": "",
@@ -84,6 +85,7 @@
     "defaultTitle": "Events",
     "defaultEmptyStateText": "Try changing your search criteria.",
     "loadError": "There was a problem loading events.",
+    "searchPlaceholder": "Search events...",
     "selectPlatform": "Select platform",
     "allPlatforms": "All Platforms",
     "selectLocation": "Select location",
@@ -383,5 +385,43 @@
       "desc": "Follow with your favourite feed reader",
       "action": "Open Feed"
     }
+  },
+  "accessibility": {
+    "buttonLabel": "Accessibility settings",
+    "title": "Accessibility",
+    "close": "Close",
+    "presets": {
+      "heading": "Presets",
+      "lowVision": "Low Vision",
+      "dyslexia": "Dyslexia",
+      "focus": "Focus Mode",
+      "motionSensitive": "Motion Sensitive"
+    },
+    "typography": {
+      "heading": "Typography",
+      "textSize": "Text Size",
+      "lineHeight": "Line Height",
+      "letterSpacing": "Letter Spacing",
+      "dyslexiaFont": "Dyslexia-Friendly Font"
+    },
+    "contrast": {
+      "heading": "Contrast & Color",
+      "mode": "Contrast Mode",
+      "normal": "Normal",
+      "invert": "Invert",
+      "dark": "Dark",
+      "light": "Light",
+      "highContrast": "High Contrast",
+      "saturation": "Saturation",
+      "low": "Low",
+      "grayscale": "Grayscale"
+    },
+    "highlights": {
+      "heading": "Visual Highlights",
+      "headings": "Highlight Headings",
+      "links": "Highlight Links",
+      "buttons": "Highlight Buttons"
+    },
+    "reset": "Reset All"
   }
 }

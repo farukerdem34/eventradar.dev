@@ -7,7 +7,7 @@ const LoadingSpinner = ({ message }) => {
     <div className="loading-spinner">
       <div style={{ textAlign: 'center' }}>
         <div className="spinner-ring" style={{ margin: '0 auto 1rem' }} />
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>{effectiveMessage}</p>
+        <p style={{ color: 'var(--color-ink-2)', fontSize: '0.9rem', margin: 0 }}>{effectiveMessage}</p>
       </div>
     </div>
   )

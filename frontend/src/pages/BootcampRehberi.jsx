@@ -103,17 +103,17 @@ const BootcampRehberi = () => {
         <div className="col-lg-8">
 
           {/* Breadcrumb */}
-          <nav style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '2rem' }}>
-            <Link to="/" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{t('footer.quickLinks.home')}</Link>
+          <nav style={{ fontSize: '0.85rem', color: 'var(--color-muted)', marginBottom: '2rem' }}>
+            <Link to="/" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}>{t('footer.quickLinks.home')}</Link>
             <span className="mx-2">/</span>
             <span>{t('nav.contentLinks.bootcampGuide')}</span>
           </nav>
 
           {/* H1 */}
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.25, marginBottom: '0.5rem' }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-ink)', lineHeight: 1.25, marginBottom: '0.5rem' }}>
             Türkiye'de Ücretsiz Bootcamp'lar — 2026 Rehberi
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '3rem' }}>
+          <p style={{ color: 'var(--color-muted)', fontSize: '0.95rem', marginBottom: '3rem' }}>
             Son güncelleme: Temmuz 2026 · 9 kaynak · Ücretsiz
           </p>
 
@@ -147,19 +147,19 @@ const BootcampRehberi = () => {
                     style={{
                       display: 'block',
                       padding: '1rem 1.25rem',
-                      background: 'var(--bg-card)',
-                      border: '1px solid var(--border-color)',
+                      background: 'var(--color-paper-2)',
+                      border: '1px solid var(--color-rule)',
                       borderRadius: '10px',
                       textDecoration: 'none',
                       transition: 'border-color 0.2s',
                     }}
-                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--action-primary)'}
-                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-color)'}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--color-accent)'}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--color-rule)'}
                   >
-                    <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.3rem' }}>
+                    <strong style={{ color: 'var(--color-ink)', display: 'block', marginBottom: '0.3rem' }}>
                       {s.name}
                     </strong>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{s.desc}</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>{s.desc}</span>
                   </a>
                 </div>
               ))}
@@ -178,8 +178,8 @@ const BootcampRehberi = () => {
                 <div key={i} className="col-md-6">
                   <div style={{
                     padding: '1rem 1.25rem',
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-color)',
+                    background: 'var(--color-paper-2)',
+                    border: '1px solid var(--color-rule)',
                     borderRadius: '10px',
                     display: 'flex',
                     gap: '0.875rem',
@@ -189,13 +189,13 @@ const BootcampRehberi = () => {
                       width: '36px', height: '36px', borderRadius: '8px', flexShrink: 0,
                       background: 'rgba(56,189,248,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
-                      <i className={`fas ${step.icon}`} style={{ color: 'var(--action-primary)', fontSize: '0.9rem' }}></i>
+                      <i className={`fas ${step.icon}`} style={{ color: 'var(--color-accent)', fontSize: '0.9rem' }}></i>
                     </div>
                     <div>
-                      <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem', display: 'block', marginBottom: '0.2rem' }}>
+                      <strong style={{ color: 'var(--color-ink)', fontSize: '0.9rem', display: 'block', marginBottom: '0.2rem' }}>
                         {i + 1}. {step.title}
                       </strong>
-                      <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{step.desc}</span>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--color-muted)' }}>{step.desc}</span>
                     </div>
                   </div>
                 </div>
@@ -211,7 +211,7 @@ const BootcampRehberi = () => {
               ilgilidir. Kariyer etkinlikleri işverenlerle doğrudan tanışma, portfolyo sunma ve referans edinme
               fırsatı sunar.
             </p>
-            <ul style={{ color: 'var(--text-secondary)', lineHeight: 2, paddingLeft: '1.25rem', margin: 0 }}>
+            <ul style={{ color: 'var(--color-ink-2)', lineHeight: 2, paddingLeft: '1.25rem', margin: 0 }}>
               <li>İşverenler etkinliklerdeki adayları daha fazla hatırlar.</li>
               <li>Bootcamp sertifikaları CV'de somut bir referans oluşturur.</li>
               <li>Hackathon projeleri GitHub portfolyonu güçlendirir.</li>
@@ -236,9 +236,9 @@ const BootcampRehberi = () => {
                 ))}
               </div>
             ) : (
-              <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <p style={{ color: 'var(--color-muted)', fontStyle: 'italic' }}>
                 {t('bootcampGuide.noEventsMatch')}{' '}
-                <Link to="/" style={{ color: 'var(--action-primary)' }}>{t('bootcampGuide.browseAllEvents')}</Link>
+                <Link to="/" style={{ color: 'var(--color-accent)' }}>{t('bootcampGuide.browseAllEvents')}</Link>
               </p>
             )}
             <div className="text-center mt-4">
@@ -258,14 +258,14 @@ const BootcampRehberi = () => {
 const h2Style = {
   fontSize: '1.35rem',
   fontWeight: 700,
-  color: 'var(--text-primary)',
+  color: 'var(--color-ink)',
   marginBottom: '0.875rem',
   paddingBottom: '0.5rem',
-  borderBottom: '1px solid var(--border-subtle)',
+  borderBottom: '1px solid var(--color-rule)',
 }
 
 const pStyle = {
-  color: 'var(--text-secondary)',
+  color: 'var(--color-ink-2)',
   lineHeight: 1.75,
   margin: 0,
 }

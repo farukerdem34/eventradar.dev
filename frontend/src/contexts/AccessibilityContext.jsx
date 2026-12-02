@@ -80,7 +80,10 @@ export function AccessibilityProvider({ children }) {
   }
 
   const applyPreset = (presetName) => {
-    if (presetName === null) {
+    if (presetName === state.activePreset) {
+      // Toggle off: reset to defaults
+      setState(DEFAULT_STATE)
+    } else if (presetName === null) {
       setState(DEFAULT_STATE)
     } else {
       const presetValues = PRESETS[presetName]

@@ -23,7 +23,7 @@ const StatusPage = () => {
         <div className="col-lg-8">
 
           <div className="d-flex align-items-center gap-3 mb-4">
-            <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+            <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}>
               {t('status.title')}
             </h1>
             {!isLoading && !error && (
@@ -72,7 +72,7 @@ const StatusPage = () => {
               </div>
 
               {/* Scraper tablosu */}
-              <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
+              <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-ink-2)', marginBottom: '0.75rem' }}>
                 {t('status.dataSources')}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -82,7 +82,7 @@ const StatusPage = () => {
               </div>
 
               {dataUpdatedAt > 0 && (
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '1.5rem', textAlign: 'right' }}>
+                <p style={{ fontSize: '0.75rem', color: 'var(--color-muted)', marginTop: '1.5rem', textAlign: 'right' }}>
                   {t('status.lastUpdate')}{' '}
                   {formatDistanceToNow(new Date(dataUpdatedAt), { addSuffix: true, locale: dateLocale })}
                 </p>
@@ -97,14 +97,14 @@ const StatusPage = () => {
 
 const StatCard = ({ label, value }) => (
   <div style={{
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border-color)',
+    background: 'var(--color-paper-2)',
+    border: '1px solid var(--color-rule)',
     borderRadius: '10px',
     padding: '1rem',
     textAlign: 'center',
   }}>
-    <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--action-primary)' }}>{value}</div>
-    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>{label}</div>
+    <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--color-accent)' }}>{value}</div>
+    <div style={{ fontSize: '0.8rem', color: 'var(--color-muted)', marginTop: '2px' }}>{label}</div>
   </div>
 )
 
@@ -118,8 +118,8 @@ const ScraperRow = ({ scraper }) => {
 
   return (
     <div style={{
-      background: 'var(--bg-card)',
-      border: '1px solid var(--border-color)',
+      background: 'var(--color-paper-2)',
+      border: '1px solid var(--color-rule)',
       borderRadius: '10px',
       padding: '0.875rem 1rem',
       display: 'flex',
@@ -132,16 +132,16 @@ const ScraperRow = ({ scraper }) => {
         background: ok ? '#22c55e' : '#ef4444',
         boxShadow: ok ? '0 0 6px #22c55e88' : '0 0 6px #ef444488',
       }} />
-      <span style={{ fontWeight: 600, color: 'var(--text-primary)', minWidth: '140px', fontSize: '0.9rem' }}>
+      <span style={{ fontWeight: 600, color: 'var(--color-ink)', minWidth: '140px', fontSize: '0.9rem' }}>
         {scraper.source}
       </span>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginRight: 'auto' }}>
+      <span style={{ fontSize: '0.8rem', color: 'var(--color-muted)', marginRight: 'auto' }}>
         {lastRun}
       </span>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+      <span style={{ fontSize: '0.8rem', color: 'var(--color-ink-2)' }}>
         {t('status.scraperStats', { newCount: scraper.new_events, foundCount: scraper.events_found })}
       </span>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <span style={{ fontSize: '0.8rem', color: 'var(--color-muted)' }}>
         {scraper.duration_seconds}s
       </span>
       {scraper.error && (

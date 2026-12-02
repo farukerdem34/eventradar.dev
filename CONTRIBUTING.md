@@ -104,7 +104,7 @@ docker compose down && docker compose up -d --build
 
 ### Bug Reports & Feature Requests
 
-Open an issue on [GitHub Issues](https://github.com/Metrohan/eventradar.dev/issues).
+Open an issue on [GitHub Issues](https://github.com/farukerdem34/eventradar.dev/issues).
 
 ---
 

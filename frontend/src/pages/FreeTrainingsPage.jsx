@@ -206,7 +206,7 @@ const FreeTrainingsPage = () => {
 
       {/* Category badges */}
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {t('eventListing.categoryLabel')}
         </span>
         {CATEGORIES.map(cat => {
@@ -239,7 +239,7 @@ const FreeTrainingsPage = () => {
       <div className="row g-3">
         {filtered.length === 0 && (
           <div className="col-12 text-center py-5">
-            <p style={{ color: 'var(--text-muted)' }}>{t('freeTrainings.noResults')}</p>
+            <p style={{ color: 'var(--color-muted)' }}>{t('freeTrainings.noResults')}</p>
           </div>
         )}
         {filtered.map(training => {
@@ -276,7 +276,7 @@ const FreeTrainingsPage = () => {
                     </h3>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.6, flex: 1, marginBottom: '16px' }}>
+                <p style={{ fontSize: '0.875rem', color: 'var(--color-muted)', lineHeight: 1.6, flex: 1, marginBottom: '16px' }}>
                   {training.description}
                 </p>
                 <a
@@ -295,12 +295,12 @@ const FreeTrainingsPage = () => {
       </div>
 
       {/* Info footer */}
-      <div style={{ marginTop: '2.5rem', padding: '20px', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+      <div style={{ marginTop: '2.5rem', padding: '20px', background: 'var(--color-paper-2)', borderRadius: '12px', border: '1px solid var(--color-rule)' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-          <i className="fas fa-info-circle" style={{ color: 'var(--action-primary)', fontSize: '1.25rem', marginTop: '2px', flexShrink: 0 }} />
+          <i className="fas fa-info-circle" style={{ color: 'var(--color-accent)', fontSize: '1.25rem', marginTop: '2px', flexShrink: 0 }} />
           <div>
             <h5 style={{ fontWeight: 700, marginBottom: '6px', fontSize: '0.95rem' }}>{t('freeTrainings.infoHeading')}</h5>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', margin: 0 }}>
+            <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem', margin: 0 }}>
               Listelenen eğitim platformları, ilgili teknoloji devlerinin resmi ve ücretsiz öğrenme merkezleridir.
               Sertifikasyon sınavları genellikle ücretli olsa da, eğitim içeriklerinin büyük kısmı ücretsizdir.
             </p>
