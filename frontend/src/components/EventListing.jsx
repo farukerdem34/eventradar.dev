@@ -42,7 +42,6 @@ const EventListing = ({
   const [internalSearchTerm, setInternalSearchTerm] = React.useState(() => searchParams.get('q') || '')
   const searchTerm = controlledSearchTerm !== undefined ? controlledSearchTerm : internalSearchTerm
   const setSearchTerm = onSearchTermChange || setInternalSearchTerm
-  const [searchError, setSearchError] = React.useState('')
   const [selectedSource, setSelectedSource] = React.useState(() => searchParams.get('source') || savedFilters.source || '')
   const [selectedLocation, setSelectedLocation] = React.useState(() => searchParams.get('location') || initialLocation || savedFilters.location || '')
   const [showPastEvents, setShowPastEvents] = React.useState(() => searchParams.get('past') === '1')
@@ -90,25 +89,24 @@ const EventListing = ({
     return { locations, sources }
   }, [eventsData])
 
+  // Parse KQL query
+  const { kqlAST, searchError } = React.useMemo(() => {
+    if (!searchTerm) {
+      return { kqlAST: null, searchError: '' }
+    }
+    try {
+      const tokens = tokenize(searchTerm)
+      const ast = buildAST(tokens)
+      return { kqlAST: ast, searchError: '' }
+    } catch (err) {
+      return { kqlAST: null, searchError: err.message }
+    }
+  }, [searchTerm])
+
   if (isLoading) return <LoadingSpinner />
   if (error) return <ErrorMessage message={t('eventListing.loadError')} />
 
   const allEvents = eventsData?.data?.events || []
-
-  // Parse KQL query
-  let kqlAST = null
-  if (searchTerm) {
-    try {
-      const tokens = tokenize(searchTerm)
-      kqlAST = buildAST(tokens)
-      setSearchError('')
-    } catch (err) {
-      setSearchError(err.message)
-      kqlAST = null
-    }
-  } else {
-    setSearchError('')
-  }
 
   const filteredEvents = allEvents.filter(event => {
     if (!showPastEvents && isPastEvent(event)) return false
