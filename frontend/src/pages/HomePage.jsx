@@ -5,14 +5,22 @@ import { publicAPI } from '../services/api'
 import AnnouncementModal from '../components/AnnouncementModal'
 import ChannelsBanner from '../components/ChannelsBanner'
 import EventListing from '../components/EventListing'
+import AutocompleteDropdown from '../components/AutocompleteDropdown'
 import useSources from '../hooks/useSources'
+import { getSuggestions } from '../utils/kql/autocomplete'
 
 const HomePage = () => {
   const { t } = useTranslation()
   const params = new URLSearchParams(window.location.search)
   const [searchTerm, setSearchTerm] = React.useState(params.get('q') || '')
+  const [suggestions, setSuggestions] = React.useState([])
+  const [selectedIndex, setSelectedIndex] = React.useState(-1)
+  const [showDropdown, setShowDropdown] = React.useState(false)
+  const searchInputRef = React.useRef(null)
   const { sources, isSuccess: sourcesLoaded } = useSources()
   const isPrerenderPass = params.get('__prerender') === '1'
+
+  const availableFields = ['title', 'description', 'location', 'source', 'tags', 'date', 'free', 'tech']
 
   const { data: eventsData } = useQuery(
     'events',
@@ -31,6 +39,31 @@ const HomePage = () => {
   const totalCountLabel = typeof totalCount === 'number' ? String(totalCount) : '—'
   const sourcesLabel = sourcesLoaded ? sources.length : '—'
   const announcement = announcementData?.data
+
+  const handleSelectSuggestion = (suggestion) => {
+    const input = searchInputRef.current
+    if (!input) return
+
+    const cursorPos = input.selectionStart
+    const beforeCursor = searchTerm.slice(0, cursorPos)
+    const afterCursor = searchTerm.slice(cursorPos)
+
+    // Find the start of the current word
+    const lastSpace = beforeCursor.lastIndexOf(' ')
+    const lastParen = beforeCursor.lastIndexOf('(')
+    const wordStart = Math.max(lastSpace, lastParen) + 1
+
+    const newSearchTerm = searchTerm.slice(0, wordStart) + suggestion.value + ' ' + afterCursor
+    setSearchTerm(newSearchTerm)
+    setShowDropdown(false)
+
+    // Move cursor to end of inserted suggestion
+    setTimeout(() => {
+      const newPos = wordStart + suggestion.value.length + 1
+      input.setSelectionRange(newPos, newPos)
+      input.focus()
+    }, 0)
+  }
 
   return (
     <>
@@ -57,14 +90,43 @@ const HomePage = () => {
             </p>
 
             {/* Quick search */}
-            <div className="hero-search">
+            <div className="hero-search" style={{ position: 'relative' }}>
               <i className="fas fa-search hero-search-icon"></i>
               <input
+                ref={searchInputRef}
                 type="text"
                 className="hero-search-input"
                 placeholder={t('home.hero.searchPlaceholder')}
                 value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
+                onChange={e => {
+                  setSearchTerm(e.target.value)
+                  const newSuggestions = getSuggestions(e.target.value, e.target.selectionStart, availableFields)
+                  setSuggestions(newSuggestions)
+                  setShowDropdown(newSuggestions.length > 0)
+                  setSelectedIndex(-1)
+                }}
+                onKeyDown={e => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault()
+                    setSelectedIndex(prev => Math.min(prev + 1, suggestions.length - 1))
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault()
+                    setSelectedIndex(prev => Math.max(prev - 1, -1))
+                  } else if (e.key === 'Tab' || e.key === 'Enter') {
+                    if (selectedIndex >= 0 && suggestions[selectedIndex]) {
+                      e.preventDefault()
+                      handleSelectSuggestion(suggestions[selectedIndex])
+                    }
+                  } else if (e.key === 'Escape') {
+                    setShowDropdown(false)
+                  }
+                }}
+              />
+              <AutocompleteDropdown
+                suggestions={suggestions}
+                selectedIndex={selectedIndex}
+                onSelect={handleSelectSuggestion}
+                visible={showDropdown}
               />
             </div>
 
