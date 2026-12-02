@@ -6,9 +6,13 @@ import { publicAPI } from '../services/api'
 import EventCard from './EventCard'
 import LoadingSpinner from './LoadingSpinner'
 import ErrorMessage from './ErrorMessage'
+import SearchError from './SearchError'
 import TagBadge, { TAG_STYLES } from './TagBadge'
 import { readSavedFilters, saveFilters, useFavorites } from '../hooks/useBrowserPreferences'
 import { isPastEvent } from '../utils/eventDates'
+import { tokenize } from '../utils/kql/tokenizer'
+import { buildAST } from '../utils/kql/ast'
+import { evaluate } from '../utils/kql/evaluator'
 
 /**
  * Etkinlik filtreleme + listeleme mantığı. HomePage ve kategori/zaman bazlı
@@ -44,6 +48,7 @@ const EventListing = ({
   const [internalSearchTerm, setInternalSearchTerm] = React.useState(() => searchParams.get('q') || '')
   const searchTerm = controlledSearchTerm !== undefined ? controlledSearchTerm : internalSearchTerm
   const setSearchTerm = onSearchTermChange || setInternalSearchTerm
+  const [searchError, setSearchError] = React.useState('')
   const [selectedSource, setSelectedSource] = React.useState(() => searchParams.get('source') || savedFilters.source || '')
   const [selectedLocation, setSelectedLocation] = React.useState(() => searchParams.get('location') || initialLocation || savedFilters.location || '')
   const [showPastEvents, setShowPastEvents] = React.useState(() => searchParams.get('past') === '1')
@@ -99,12 +104,30 @@ const EventListing = ({
 
   const allEvents = eventsData?.data?.events || []
 
+  // Parse KQL query
+  let kqlAST = null
+  if (searchTerm) {
+    try {
+      const tokens = tokenize(searchTerm)
+      kqlAST = buildAST(tokens)
+      setSearchError('')
+    } catch (err) {
+      setSearchError(err.message)
+      kqlAST = null
+    }
+  } else {
+    setSearchError('')
+  }
+
   const filteredEvents = allEvents.filter(event => {
     if (!showPastEvents && isPastEvent(event)) return false
-    if (searchTerm) {
-      const s = searchTerm.toLowerCase()
-      if (!event.title?.toLowerCase().includes(s) && !event.description?.toLowerCase().includes(s)) return false
+
+    // Apply KQL filter if query is valid
+    if (kqlAST) {
+      const matches = evaluate(kqlAST, [event])
+      if (matches.length === 0) return false
     }
+
     if (selectedSource && event.source !== selectedSource) return false
     if (selectedLocation && event.location !== selectedLocation) return false
     if (selectedTags.length > 0) {
@@ -300,6 +323,9 @@ const EventListing = ({
           {t('eventListing.resultsCount', { count: filteredEvents.length })}
         </span>
       </div>
+
+      {/* Search error */}
+      <SearchError message={searchError} />
 
       {/* Events grid */}
       {filteredEvents.length === 0 ? (
