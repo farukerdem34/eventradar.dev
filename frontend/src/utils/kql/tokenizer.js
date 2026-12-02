@@ -69,9 +69,9 @@ export function tokenize(input) {
     }
 
     // Word (field name, value, or operator)
-    if (/[a-zA-Z0-9_*.]/.test(char)) {
+    if (/[a-zA-Z0-9_*.-]/.test(char)) {
       let value = ''
-      while (pos < len && /[a-zA-Z0-9_*.]/.test(input[pos])) {
+      while (pos < len && /[a-zA-Z0-9_*.-]/.test(input[pos])) {
         value += input[pos]
         pos++
       }
@@ -81,11 +81,11 @@ export function tokenize(input) {
       if (upper === 'AND' || upper === 'OR' || upper === 'NOT') {
         tokens.push({ type: 'OPERATOR', value: upper, position: startPos })
       } else {
-        // Check if next non-whitespace is colon (field name)
+        // Check if next non-whitespace is colon or comparison operator (field name)
         let lookahead = pos
         while (lookahead < len && /\s/.test(input[lookahead])) lookahead++
 
-        if (lookahead < len && input[lookahead] === ':') {
+        if (lookahead < len && (input[lookahead] === ':' || input[lookahead] === '<' || input[lookahead] === '>')) {
           tokens.push({ type: 'FIELD', value, position: startPos })
         } else {
           tokens.push({ type: 'VALUE', value, position: startPos })
