@@ -77,11 +77,67 @@ app.mount(
 
 # Traffic Logging Middleware
 from fastapi import Request
+import threading
+import atexit
 from .core.database import SessionLocal
 from .services.analytics_service import AnalyticsService
 from .utils.referrers import ai_source
 
 SEO_HEAD_PREFIX = "/api/seo/head"
+
+
+class _BatchTrafficLogger:
+    """Collects traffic log entries in memory and flushes them in batches.
+
+    Avoids opening a DB session per request. Flushes every 5 seconds or when
+    the batch reaches 50 entries, whichever comes first. On shutdown, flushes
+    remaining entries via atexit.
+    """
+
+    def __init__(self, batch_size: int = 50, flush_interval: float = 5.0):
+        self._queue: list[tuple[str, str, str | None, str | None]] = []
+        self._lock = threading.Lock()
+        self._batch_size = batch_size
+        self._flush_interval = flush_interval
+        self._timer: threading.Timer | None = None
+        self._start_timer()
+        atexit.register(self.flush)
+
+    def _start_timer(self) -> None:
+        self._timer = threading.Timer(self._flush_interval, self.flush)
+        self._timer.daemon = True
+        self._timer.start()
+
+    def log(self, path: str, method: str, ip: str | None, user_agent: str | None) -> None:
+        with self._lock:
+            self._queue.append((path, method, ip, user_agent))
+            if len(self._queue) >= self._batch_size:
+                self._flush_locked()
+
+    def flush(self) -> None:
+        with self._lock:
+            self._flush_locked()
+        self._start_timer()
+
+    def _flush_locked(self) -> None:
+        if not self._queue:
+            return
+        batch = self._queue[:]
+        self._queue.clear()
+        db = None
+        try:
+            db = SessionLocal()
+            service = AnalyticsService(db)
+            for path, method, ip, user_agent in batch:
+                service.log_request(path=path, method=method, ip=ip, user_agent=user_agent)
+        except Exception as e:
+            print(f"Error flushing traffic batch: {e}")
+        finally:
+            if db is not None:
+                db.close()
+
+
+_traffic_logger = _BatchTrafficLogger()
 
 
 def _record_ai_referral(source: str, path: str) -> None:
@@ -139,21 +195,12 @@ async def log_traffic(request: Request, call_next):
 
     # Log valid successful requests
     if 200 <= response.status_code < 400:
-        db = None
-        try:
-            db = SessionLocal()
-            service = AnalyticsService(db)
-            service.log_request(
-                path=path,
-                method=request.method,
-                ip=request.client.host if request.client else None,
-                user_agent=request.headers.get("user-agent"),
-            )
-        except Exception as e:
-            print(f"Error logging traffic: {e}")
-        finally:
-            if db is not None:
-                db.close()
+        _traffic_logger.log(
+            path=path,
+            method=request.method,
+            ip=request.client.host if request.client else None,
+            user_agent=request.headers.get("user-agent"),
+        )
 
     return response
 
