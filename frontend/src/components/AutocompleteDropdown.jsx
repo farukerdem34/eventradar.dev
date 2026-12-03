@@ -1,22 +1,35 @@
 import React from 'react'
+import ReactDOM from 'react-dom'
 
-const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible }) => {
+const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible, anchorRef }) => {
+  const [position, setPosition] = React.useState({ top: 0, left: 0, width: 0 })
+
+  React.useEffect(() => {
+    if (visible && anchorRef?.current) {
+      const rect = anchorRef.current.getBoundingClientRect()
+      setPosition({
+        top: rect.bottom + 8,
+        left: rect.left,
+        width: rect.width
+      })
+    }
+  }, [visible, anchorRef])
+
   if (!visible || suggestions.length === 0) return null
 
-  return (
-    <div className="autocomplete-dropdown" style={{
-      position: 'absolute',
-      top: '100%',
-      left: 0,
-      right: 0,
-      marginTop: '8px',
+  const dropdown = (
+    <div style={{
+      position: 'fixed',
+      top: position.top,
+      left: position.left,
+      width: position.width,
       backgroundColor: '#ffffff',
       border: '1px solid #e5e7eb',
       borderRadius: '12px',
       boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08)',
       maxHeight: '280px',
       overflowY: 'auto',
-      zIndex: 9999
+      zIndex: 99999
     }}>
       {suggestions.map((suggestion, index) => (
         <div
@@ -66,6 +79,8 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
       ))}
     </div>
   )
+
+  return ReactDOM.createPortal(dropdown, document.body)
 }
 
 export default AutocompleteDropdown

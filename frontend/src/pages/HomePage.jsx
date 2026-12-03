@@ -107,6 +107,7 @@ const HomePage = () => {
               selectedIndex={selectedIndex}
               onSelect={handleSelectSuggestion}
               visible={showDropdown}
+              anchorRef={searchInputRef}
             />
           </div>
 
