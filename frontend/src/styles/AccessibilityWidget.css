@@ -247,27 +247,16 @@
 }
 
 /* Ensure widget remains readable with filters */
-html[data-a11y-contrast="invert"] body {
+/* Filter is applied to .App (the React root) instead of body so the a11y widget
+   portal (a sibling of .App appended directly to body) keeps position:fixed
+   relative to the viewport and its own colours. */
+html[data-a11y-contrast="invert"] .App {
   filter: invert(1);
 }
-html[data-a11y-contrast="invert"][data-a11y-saturation="low"] body {
+html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .App {
   filter: invert(1) saturate(1.5);
 }
-html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] body {
-  filter: invert(1) grayscale(1);
-}
-
-/* Accessibility widget itself should not be affected by page filters */
-html[data-a11y-contrast="invert"] .accessibility-drawer,
-html[data-a11y-contrast="invert"] .accessibility-button {
-  filter: invert(1);
-}
-html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .accessibility-drawer,
-html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .accessibility-button {
-  filter: invert(1) saturate(1.5);
-}
-html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .accessibility-drawer,
-html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .accessibility-button {
+html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App {
   filter: invert(1) grayscale(1);
 }
 
@@ -331,11 +320,11 @@ html[data-a11y-contrast="high-contrast"] body .btn {
   border: 2px solid var(--a11y-button-border-hc) !important;
 }
 
-/* Saturation */
-html[data-a11y-saturation="low"] body {
+/* Saturation — applied to .App so the a11y widget portal keeps position:fixed */
+html[data-a11y-saturation="low"] .App {
   filter: saturate(0.4);
 }
-html[data-a11y-saturation="grayscale"] body {
+html[data-a11y-saturation="grayscale"] .App {
   filter: grayscale(1);
 }
 
