@@ -1,3 +1,16 @@
+/**
+ * Auth context — admin JWT storage and login/logout.
+ *
+ * SECURITY NOTE: The admin JWT is stored in localStorage, which is accessible to
+ * any JavaScript on the page. If an XSS vulnerability is introduced (e.g., in a
+ * scraped event description or user-generated content), the token could be stolen.
+ *
+ * Recommended fix: Move to httpOnly cookies set by the backend on login. This
+ * requires CSRF protection (e.g., SameSite=Strict cookie attribute or a CSRF token).
+ * The current approach is a common tradeoff for simplicity, but should be upgraded
+ * if the app handles sensitive data or if XSS risk increases.
+ */
+
 import { getStored, setStored, removeStored } from '../utils/storage'
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import toast from 'react-hot-toast'
