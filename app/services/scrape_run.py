@@ -27,7 +27,13 @@ class ScrapeRunResult:
 
 
 class ScrapeRunCoordinator:
-    """Run, ingest, reconcile, and persist one consistent source outcome."""
+    """Run, ingest, reconcile, and persist one consistent source outcome.
+
+    Error handling: all scraper exceptions are caught at line 90 and persisted
+    to ScraperLog with status="failed". Individual scrapers do not need their own
+    error handling — the coordinator wraps every call. Scraper-level failures
+    (network timeout, parse error) are logged and surfaced via the admin dashboard.
+    """
 
     def __init__(
         self,
