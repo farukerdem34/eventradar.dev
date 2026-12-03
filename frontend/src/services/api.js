@@ -48,10 +48,19 @@ export const publicAPI = {
     const first = await publicAPI.getEvents(activeOnly)
     const events = [...first.data.events]
     const pages = first.data.total_pages || 1
-    for (let page = 2; page <= pages; page += 1) {
-      const response = await publicAPI.getEvents(activeOnly, page)
-      events.push(...response.data.events)
+
+    // Fetch remaining pages in parallel for faster loading
+    if (pages > 1) {
+      const pagePromises = []
+      for (let page = 2; page <= pages; page += 1) {
+        pagePromises.push(publicAPI.getEvents(activeOnly, page))
+      }
+      const responses = await Promise.all(pagePromises)
+      for (const response of responses) {
+        events.push(...response.data.events)
+      }
     }
+
     const unique = [...new Map(events.map(event => [event.id, event])).values()]
     return { ...first, data: { ...first.data, events: unique } }
   },
