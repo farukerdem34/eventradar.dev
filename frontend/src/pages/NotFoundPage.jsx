@@ -5,7 +5,10 @@ import { setNoIndex } from '../utils/seo'
 
 const NotFoundPage = () => {
     const { t } = useTranslation()
-    useEffect(() => setNoIndex(), [])
+    useEffect(() => {
+        setNoIndex()
+        document.title = `404 - ${t('notFound.title')} | TechEventRadar`
+    }, [t])
     return (
         <div className="error-page-container">
             <div className="error-page-content">
