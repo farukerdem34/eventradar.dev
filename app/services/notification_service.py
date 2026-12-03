@@ -39,7 +39,9 @@ class NotificationService:
         )
         if request.target_channel != "all":
             query = query.filter(Subscriber.channel == request.target_channel)
-        subscribers = query.all()
+
+        # Use yield_per to batch subscriber loading and avoid holding all in memory
+        subscribers = query.yield_per(100)
 
         sent = 0
         failed = 0
