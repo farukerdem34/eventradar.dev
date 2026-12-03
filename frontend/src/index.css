@@ -133,6 +133,7 @@ small, figcaption, th, nav, label, .btn, .tag, .meta { font-family: var(--font-d
 .hero-search {
   max-width: 480px;
   margin-bottom: var(--space-2xl);
+  position: relative;
 }
 .hero-search input {
   width: 100%;
@@ -149,6 +150,81 @@ small, figcaption, th, nav, label, .btn, .tag, .meta { font-family: var(--font-d
 }
 .hero-search input:focus { border-color: var(--color-ink); outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .hero-search input::placeholder { color: var(--color-muted); }
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: autocomplete-fade-in 0.15s ease-out;
+}
+
+@keyframes autocomplete-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.autocomplete-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+  background-color: var(--color-paper-2);
+}
+
+.autocomplete-icon {
+  font-size: 0.85rem;
+  width: 1.2rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.autocomplete-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+}
+
+.autocomplete-label.field {
+  font-weight: 600;
+}
+
+.autocomplete-label.value {
+  font-weight: 400;
+}
+
+.autocomplete-type {
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
 .hero-stats {
   display: flex;
   gap: var(--space-2xl);

@@ -78,6 +78,15 @@ const HomePage = () => {
               type="text"
               placeholder={t('home.hero.searchPlaceholder')}
               value={searchTerm}
+              onFocus={() => {
+                const newSuggestions = getSuggestions(searchTerm, searchInputRef.current?.selectionStart || 0, availableFields)
+                setSuggestions(newSuggestions)
+                setShowDropdown(newSuggestions.length > 0)
+              }}
+              onBlur={() => {
+                // Delay to allow click on dropdown item to register
+                setTimeout(() => setShowDropdown(false), 150)
+              }}
               onChange={e => {
                 setSearchTerm(e.target.value)
                 const newSuggestions = getSuggestions(e.target.value, e.target.selectionStart, availableFields)
@@ -107,7 +116,6 @@ const HomePage = () => {
               selectedIndex={selectedIndex}
               onSelect={handleSelectSuggestion}
               visible={showDropdown}
-              anchorRef={searchInputRef}
             />
           </div>
 
