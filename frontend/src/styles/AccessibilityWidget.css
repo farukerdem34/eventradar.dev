@@ -260,11 +260,20 @@ html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App {
   filter: invert(1) grayscale(1);
 }
 
-/* Invert mode: ensure text remains readable by forcing color inversion on text elements */
+/* Invert mode: ensure text remains readable by forcing color inheritance */
+/* The filter: invert(1) on .App inverts all colors, but some elements with
+   explicit background colors may lose contrast. Force text to inherit color
+   so it inverts properly with the parent. */
+html[data-a11y-contrast="invert"] .App,
+html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .App,
+html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App {
+  color-scheme: dark;
+}
+
 html[data-a11y-contrast="invert"] .App *,
 html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .App *,
 html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App * {
-  color: inherit !important;
+  color: inherit;
 }
 
 /* =====================================================
