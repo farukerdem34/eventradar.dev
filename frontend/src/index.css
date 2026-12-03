@@ -448,16 +448,16 @@ small, figcaption, th, nav, label, .btn, .tag, .meta { font-family: var(--font-d
   text-decoration: none;
   white-space: nowrap;
 }
-.btn--primary {
+.btn--primary, .btn.btn--primary {
   background: var(--color-ink);
   color: var(--color-paper);
 }
-.btn--primary:hover { opacity: 0.85; }
-.btn--secondary {
+.btn--primary:hover, .btn.btn--primary:hover { opacity: 0.85; }
+.btn--secondary, .btn.btn--secondary {
   background: none;
   color: var(--color-ink);
 }
-.btn--secondary:hover { background: var(--color-paper-2); }
+.btn--secondary:hover, .btn.btn--secondary:hover { background: var(--color-paper-2); }
 
 /* =====================================================
    TAG BADGE
