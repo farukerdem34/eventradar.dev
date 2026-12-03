@@ -256,7 +256,7 @@ const EventDetailPage = () => {
               {event.source}
             </span>
             {deadlineText && (
-              <span style={{ color: '#EF4444', fontWeight: 600 }}>
+              <span style={{ color: 'var(--color-error)', fontWeight: 600 }}>
                 <i className="fas fa-hourglass-half me-2"></i>
                 {deadlineText}
               </span>

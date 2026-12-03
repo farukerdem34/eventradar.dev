@@ -55,8 +55,8 @@ const SuggestionManagement = ({ suggestions }) => {
       </div>
 
       {/* Suggestions List */}
-      <div className="card">
-        <div className="card-body">
+      <div>
+        <div>
           {suggestions.length === 0 ? (
             <div className="text-center py-4">
               <i className="fas fa-lightbulb fa-3x text-muted mb-3"></i>
@@ -67,7 +67,7 @@ const SuggestionManagement = ({ suggestions }) => {
             <div className="row">
               {suggestions.map((suggestion) => (
                 <div key={suggestion.id} className="col-md-6 mb-4">
-                  <div className="card h-100">
+                  <div className="h-100" style={{ background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: '10px', overflow: 'hidden' }}>
                     <div className="card-header d-flex justify-content-between align-items-center">
                       <span className={`badge ${getTypeColor(suggestion.suggestion_type)}`}>
                         {suggestion.suggestion_type}

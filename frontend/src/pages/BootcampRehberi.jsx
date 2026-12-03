@@ -66,7 +66,7 @@ const BootcampRehberi = () => {
 
   useEffect(() => {
     document.title = 'Türkiye Ücretsiz Bootcamp Rehberi 2026 | TechEventRadar'
-    const desc = 'Türkiye\'deki ücretsiz bootcamp, hackathon ve kariyer etkinliklerinin tam listesi. 2026 güncel.'
+    const desc = 'Türkiye’deki ücretsiz bootcamp, hackathon ve kariyer etkinliklerinin tam listesi. 2026 güncel.'
     const setMeta = (name, content, property = false) => {
       const attr = property ? `[property="${name}"]` : `[name="${name}"]`
       let el = document.querySelector(`meta${attr}`)
@@ -111,10 +111,12 @@ const BootcampRehberi = () => {
 
           {/* H1 */}
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-ink)', lineHeight: 1.25, marginBottom: '0.5rem' }}>
-            Türkiye'de Ücretsiz Bootcamp'lar — 2026 Rehberi
+            Türkiye’de Ücretsiz Bootcamp’lar, 2026 Rehberi
           </h1>
           <p style={{ color: 'var(--color-muted)', fontSize: '0.95rem', marginBottom: '3rem' }}>
-            Son güncelleme: Temmuz 2026 · 9 kaynak · Ücretsiz
+            <span>Son güncelleme: Temmuz 2026</span>{' · '}
+            <span>9 kaynak</span>{' · '}
+            <span>Ücretsiz</span>
           </p>
 
           {/* Bölüm 1 */}
@@ -126,14 +128,14 @@ const BootcampRehberi = () => {
               yaparak yazılım geliştirme, veri bilimi veya siber güvenlik gibi alanlarda iş hayatına hazırlanır.
             </p>
             <p style={pStyle}>
-              Türkiye'de devlet kurumları, özel şirketler ve sivil toplum kuruluşları tarafından düzenlenen
+              Türkiye’de devlet kurumları, özel şirketler ve sivil toplum kuruluşları tarafından düzenlenen
               pek çok bootcamp tamamen ücretsizdir. Hatta bir kısmı burs veya iş garantisi de sunmaktadır.
             </p>
           </section>
 
           {/* Bölüm 2 */}
           <section style={{ marginBottom: '3rem' }}>
-            <h2 style={h2Style}>Türkiye'deki Popüler Bootcamp Kaynakları</h2>
+            <h2 style={h2Style}>Türkiye’deki Popüler Bootcamp Kaynakları</h2>
             <p style={{ ...pStyle, marginBottom: '1.5rem' }}>
               Aşağıdaki platformlar düzenli olarak ücretsiz bootcamp ve kariyer etkinliği açmaktadır:
             </p>
@@ -168,9 +170,9 @@ const BootcampRehberi = () => {
 
           {/* Bölüm 3 */}
           <section style={{ marginBottom: '3rem' }}>
-            <h2 style={h2Style}>Hackathon'a Nasıl Katılırım?</h2>
+            <h2 style={h2Style}>Hackathon’a Nasıl Katılırım?</h2>
             <p style={pStyle}>
-              Hackathon'lar genellikle 24–72 saat süren, takım halinde yazılım geliştirme yarışmalarıdır.
+              Hackathon’lar genellikle 24 ila 72 saat süren, takım halinde yazılım geliştirme yarışmalarıdır.
               Başlangıç seviyesinden uzmana kadar herkese açık etkinlikler düzenlenmektedir.
             </p>
             <div className="row g-3 mt-1">
@@ -213,7 +215,7 @@ const BootcampRehberi = () => {
             </p>
             <ul style={{ color: 'var(--color-ink-2)', lineHeight: 2, paddingLeft: '1.25rem', margin: 0 }}>
               <li>İşverenler etkinliklerdeki adayları daha fazla hatırlar.</li>
-              <li>Bootcamp sertifikaları CV'de somut bir referans oluşturur.</li>
+              <li>Bootcamp sertifikaları CV’de somut bir referans oluşturur.</li>
               <li>Hackathon projeleri GitHub portfolyonu güçlendirir.</li>
               <li>Networking, açık ilanlardan önce haberdar olmayı sağlar.</li>
             </ul>

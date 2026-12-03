@@ -46,8 +46,8 @@ const EventRequestManagement = ({ requests }) => {
       </div>
 
       {/* Requests List */}
-      <div className="card">
-        <div className="card-body">
+      <div>
+        <div>
           {requests.length === 0 ? (
             <div className="text-center py-4">
               <i className="fas fa-inbox fa-3x text-muted mb-3"></i>
@@ -58,7 +58,7 @@ const EventRequestManagement = ({ requests }) => {
             <div className="row">
               {requests.map((request) => (
                 <div key={request.id} className="col-md-6 mb-4">
-                  <div className="card h-100">
+                  <div className="h-100" style={{ background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: '10px', overflow: 'hidden' }}>
                     <div className="card-header d-flex justify-content-between align-items-center">
                       <span className="badge bg-primary">Etkinlik Talebi</span>
                       <small className="text-muted">

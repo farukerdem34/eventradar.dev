@@ -35,8 +35,8 @@ const SupportModal = ({ show, handleClose }) => {
                     <div className="modal-body text-center px-5 pb-5 pt-0">
                         <div className="mb-4">
                             <div className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3"
-                                style={{ width: '80px', height: '80px', backgroundColor: '#F0F9FF', border: '2px solid #38BDF8' }}>
-                                <i className="fas fa-heart fa-2x" style={{ color: '#38BDF8' }}></i>
+                                style={{ width: '80px', height: '80px', backgroundColor: 'var(--color-info-bg)', border: '2px solid var(--color-info)' }}>
+                                <i className="fas fa-heart fa-2x" style={{ color: 'var(--color-info)' }}></i>
                             </div>
                             <h3 id="support-modal-title" className="fw-bold mb-3">{t('supportModal.heading')}</h3>
                             <p className="text-muted">
@@ -62,8 +62,8 @@ const SupportModal = ({ show, handleClose }) => {
                                 href="https://buymeacoffee.com/farukerdem34"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn btn-lg fw-bold d-flex align-items-center justify-content-center gap-2 transition-all hover-scale"
-                                style={{ backgroundColor: '#FFDD00', color: '#000', border: 'none', borderRadius: '0.75rem', padding: '12px' }}
+                                className="btn btn-lg fw-bold d-flex align-items-center justify-content-center gap-2 hover-scale"
+                                style={{ backgroundColor: 'var(--color-warning)', color: 'var(--color-ink)', border: 'none', borderRadius: '0.75rem', padding: '12px', transition: 'transform 0.3s ease, background-color 0.3s ease' }}
                             >
                                 <img src="/coffee.svg" alt="" style={{ width: '28px' }} />
                                 Buy Me A Coffee
@@ -72,7 +72,7 @@ const SupportModal = ({ show, handleClose }) => {
                             <button
                                 onClick={handleCopyLink}
                                 className={`btn btn-lg fw-bold d-flex align-items-center justify-content-center gap-2 ${copySuccess ? 'btn-success' : 'btn-outline-primary'}`}
-                                style={{ borderRadius: '0.75rem', padding: '12px', transition: 'all 0.3s ease' }}
+                                style={{ borderRadius: '0.75rem', padding: '12px', transition: 'transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease' }}
                             >
                                 {copySuccess ? (
                                     <>

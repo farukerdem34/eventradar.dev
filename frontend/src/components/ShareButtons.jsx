@@ -49,7 +49,7 @@ const ShareButtons = ({ event, detailUrl, variant = 'full' }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#fff',
+          color: 'var(--color-paper)',
           cursor: 'pointer',
         }}
       >
@@ -65,7 +65,7 @@ const ShareButtons = ({ event, detailUrl, variant = 'full' }) => {
         target="_blank"
         rel="noopener noreferrer"
         className="btn-event"
-        style={{ background: '#25D366' }}
+        style={{ background: 'var(--color-whatsapp)' }}
       >
         <i className="fab fa-whatsapp"></i> WhatsApp
       </a>
@@ -74,7 +74,7 @@ const ShareButtons = ({ event, detailUrl, variant = 'full' }) => {
         target="_blank"
         rel="noopener noreferrer"
         className="btn-event"
-        style={{ background: '#0A66C2' }}
+        style={{ background: 'var(--color-linkedin)' }}
       >
         <i className="fab fa-linkedin"></i> LinkedIn
       </a>

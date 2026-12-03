@@ -30,7 +30,7 @@ const QualityPage = () => {
                 <td>{source.success_rate_percent == null ? 'Veri yok' : `%${source.success_rate_percent}`}</td>
                 <td>%{source.completeness_percent}</td>
                 <td>{source.active_events} / {source.total_events}</td>
-                <td className="small">Tarih {source.missing_date} · Konum {source.missing_location} · Açıklama {source.missing_description}</td>
+                <td className="small"><span>Tarih {source.missing_date}</span>{' · '}<span>Konum {source.missing_location}</span>{' · '}<span>Açıklama {source.missing_description}</span></td>
                 <td>
                   <span className={`badge ${source.last_status === 'success' ? 'bg-success' : source.last_status === 'failed' ? 'bg-danger' : 'bg-secondary'}`}>
                     {source.last_status || 'Henüz çalışmadı'}

@@ -11,30 +11,27 @@ import { setPageSEO } from '../utils/seo'
 // value: sent to backend as free-text suggestion_type, stays fixed regardless
 // of UI language; labelKey: i18n key for the button's translated display text.
 const TYPES = [
-  { value: 'öneri',          labelKey: 'suggestion.types.suggestion',  emoji: '💡', color: '#6366f1', bg: 'rgba(99,102,241,0.15)',  border: 'rgba(99,102,241,0.4)'  },
-  { value: 'hata_bildirimi', labelKey: 'suggestion.types.bug',         emoji: '🐛', color: '#f43f5e', bg: 'rgba(244,63,94,0.15)',   border: 'rgba(244,63,94,0.4)'   },
-  { value: 'şikayet',        labelKey: 'suggestion.types.complaint',   emoji: '😤', color: '#fb923c', bg: 'rgba(251,146,60,0.15)',  border: 'rgba(251,146,60,0.4)'  },
-  { value: 'kaldirma_talebi', labelKey: 'suggestion.types.takedown',     emoji: '🗑️', color: '#14b8a6', bg: 'rgba(20,184,166,0.15)',  border: 'rgba(20,184,166,0.4)'  },
-  { value: 'diğer',         labelKey: 'suggestion.types.other',       emoji: '📌', color: '#94a3b8', bg: 'rgba(148,163,184,0.15)', border: 'rgba(148,163,184,0.4)' },
+  { value: 'öneri',          labelKey: 'suggestion.types.suggestion',  color: '#6366f1', bg: 'rgba(99,102,241,0.15)',  border: 'rgba(99,102,241,0.4)'  },
+  { value: 'hata_bildirimi', labelKey: 'suggestion.types.bug',         color: '#f43f5e', bg: 'rgba(244,63,94,0.15)',   border: 'rgba(244,63,94,0.4)'   },
+  { value: 'şikayet',        labelKey: 'suggestion.types.complaint',   color: 'var(--color-accent)', bg: 'rgba(251,146,60,0.15)',  border: 'rgba(251,146,60,0.4)'  },
+  { value: 'kaldirma_talebi', labelKey: 'suggestion.types.takedown',     color: '#14b8a6', bg: 'rgba(20,184,166,0.15)',  border: 'rgba(20,184,166,0.4)'  },
+  { value: 'diğer',         labelKey: 'suggestion.types.other',       color: '#94a3b8', bg: 'rgba(148,163,184,0.15)', border: 'rgba(148,163,184,0.4)' },
 ]
 
 const INFO_CARDS = [
   {
-    emoji: '💡',
     titleKey: 'suggestion.infoCards.suggestion.title',
     descKey: 'suggestion.infoCards.suggestion.desc',
     bg: 'rgba(99,102,241,0.08)',
     border: 'rgba(99,102,241,0.2)',
   },
   {
-    emoji: '🐛',
     titleKey: 'suggestion.infoCards.bug.title',
     descKey: 'suggestion.infoCards.bug.desc',
     bg: 'rgba(244,63,94,0.08)',
     border: 'rgba(244,63,94,0.2)',
   },
   {
-    emoji: '📅',
     titleKey: 'suggestion.infoCards.eventRequest.title',
     descKey: 'suggestion.infoCards.eventRequest.desc',
     bg: 'rgba(251,146,60,0.08)',
@@ -121,7 +118,7 @@ const SuggestionPage = () => {
                       aria-pressed={active}
                       style={active ? { background: type.bg, borderColor: type.border, color: type.color } : {}}
                     >
-                      {type.emoji} {t(type.labelKey)}
+                      {t(type.labelKey)}
                     </button>
                   )
                 })}
@@ -196,7 +193,6 @@ const SuggestionPage = () => {
               className="info-card"
               style={{ background: card.bg, borderColor: card.border }}
             >
-              <div style={{ fontSize: '1.5rem', marginBottom: '8px' }} aria-hidden="true">{card.emoji}</div>
               <h4 style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '4px' }}>{t(card.titleKey)}</h4>
               <p style={{ color: 'var(--color-muted)', fontSize: '0.85rem', margin: card.link ? '0 0 10px' : 0 }}>
                 {t(card.descKey)}
@@ -211,7 +207,7 @@ const SuggestionPage = () => {
                     borderRadius: '6px',
                     padding: '5px 12px',
                     fontSize: '0.8rem',
-                    color: '#fb923c',
+                    color: 'var(--color-accent)',
                     fontWeight: 700,
                     textDecoration: 'none',
                   }}

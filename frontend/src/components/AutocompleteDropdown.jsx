@@ -11,8 +11,8 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
           className={`autocomplete-item ${index === selectedIndex ? 'selected' : ''}`}
           onClick={() => onSelect(suggestion)}
         >
-          <span className="autocomplete-icon">
-            {suggestion.type === 'field' ? '🏷' : '⚡'}
+          <span className="autocomplete-icon" aria-hidden="true">
+            {suggestion.type === 'field' ? 'F' : 'V'}
           </span>
           <span className={`autocomplete-label ${suggestion.type === 'field' ? 'field' : 'value'}`}>
             {suggestion.label}

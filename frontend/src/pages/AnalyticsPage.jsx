@@ -81,10 +81,10 @@ const AnalyticsPage = () => {
                             <XAxis dataKey="date" stroke="#94a3b8" />
                             <YAxis stroke="#94a3b8" />
                             <Tooltip
-                                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#fff' }}
-                                itemStyle={{ color: '#38BDF8' }}
+                                contentStyle={{ backgroundColor: 'var(--color-ink)', borderColor: 'var(--color-rule)', color: 'var(--color-paper)' }}
+                                itemStyle={{ color: 'var(--color-info)' }}
                             />
-                            <Area type="monotone" dataKey="count" stroke="#38BDF8" fillOpacity={1} fill="url(#colorCount)" />
+                            <Area type="monotone" dataKey="count" stroke="var(--color-info)" fillOpacity={1} fill="url(#colorCount)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>

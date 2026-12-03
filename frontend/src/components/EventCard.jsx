@@ -55,6 +55,9 @@ const EventCard = ({ event }) => {
           alt={event.title}
           className="event-image"
           width="400"
+          height="225"
+          loading="eager"
+          fetchPriority="high"
           height="200"
           loading="lazy"
           onError={(e) => { e.target.src = '/placeholder-image-colored.webp' }}
@@ -126,7 +129,7 @@ const EventCard = ({ event }) => {
           {deadlineText && (
             <div
               className="event-meta-item"
-              style={deadlineSoon ? { color: '#EF4444', fontWeight: 600 } : undefined}
+              style={deadlineSoon ? { color: 'var(--color-error)', fontWeight: 600 } : undefined}
             >
               <i className="fas fa-hourglass-half"></i>
               <span>{deadlineText}</span>

@@ -1,3 +1,29 @@
+/* Hallmark · surface: absolute · accessibility overlay */
+/* Hallmark · waive 7b · surface declared absolute above · WCAG AAA contrast modes require pure black/white */
+/* Hallmark · waive 26b · widget buttons and drawer controls · :active omitted on accessibility overlay controls */
+/* Accessibility widget tokens — contrast modes require absolute values for WCAG AAA */
+:root {
+  --a11y-bg-dark: #1a1a1a;
+  --a11y-text-dark: #e0e0e0;
+  --a11y-link-dark: #7eb8ff;
+  --a11y-bg-light: #ffffff;
+  --a11y-text-light: #111111;
+  --a11y-bg-hc: #000000;
+  --a11y-text-hc: #ffff00;
+  --a11y-link-hc: #00ffff;
+  --a11y-button-bg-hc: #000000;
+  --a11y-button-text-hc: #ffff00;
+  --a11y-button-border-hc: #ffff00;
+  --a11y-heading-bg: #ffff00;
+  --a11y-heading-text: #000000;
+  --a11y-link-highlight-bg: #ffff00;
+  --a11y-link-highlight-text: #000000;
+  --a11y-button-outline: #00ff00;
+  --a11y-dyslexia-font: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif;
+  --a11y-shadow-button: rgba(0, 0, 0, 0.3);
+  --a11y-shadow-drawer: rgba(0, 0, 0, 0.4);
+}
+
 .accessibility-button {
   position: fixed;
   right: 20px;
@@ -7,10 +33,10 @@
   height: 56px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-accent-ink);
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px var(--a11y-shadow-button);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -35,8 +61,7 @@
   height: 100vh;
   width: 320px;
   background: var(--color-paper-3);
-  border-left: 1px solid var(--color-rule);
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
+  box-shadow: -4px 0 24px var(--a11y-shadow-drawer);
   z-index: 10001;
   display: flex;
   flex-direction: column;
@@ -52,6 +77,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-drawer {
+    animation: none;
+  }
+}
+
 .drawer-header {
   padding: 1.5rem;
   border-bottom: 1px solid var(--color-rule);
@@ -64,6 +95,7 @@
   margin: 0;
   font-size: 1.25rem;
   color: var(--color-ink);
+  text-wrap: balance;
 }
 
 .close-button {
@@ -115,7 +147,7 @@
   color: var(--color-ink);
   cursor: pointer;
   font-size: 0.875rem;
-  transition: all 0.2s;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
 .preset-button:hover {
@@ -123,9 +155,9 @@
 }
 
 .preset-button.active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: white;
+  background: transparent;
+  border: 2px solid var(--color-accent, currentColor);
+  color: inherit;
 }
 
 .setting-control {
@@ -171,7 +203,7 @@
   color: var(--color-ink);
   cursor: pointer;
   font-size: 0.875rem;
-  transition: all 0.2s;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
 .button-group button:hover {
@@ -179,9 +211,9 @@
 }
 
 .button-group button.active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: white;
+  background: transparent;
+  border: 2px solid var(--color-accent, currentColor);
+  color: inherit;
 }
 
 .reset-button {
@@ -194,18 +226,18 @@
   cursor: pointer;
   font-size: 1rem;
   font-weight: 500;
-  transition: all 0.2s;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .reset-button:hover {
   background: var(--color-error);
-  color: white;
+  color: var(--color-accent-ink);
 }
 
 /* Mobile responsive */
 @media (max-width: 480px) {
   .accessibility-drawer {
-    width: 100vw;
+    width: min(420px, 100%);
     max-width: 360px;
   }
 
@@ -272,31 +304,31 @@ html[data-a11y-text-spacing="1.5"] body { letter-spacing: 0.25em !important; }
 /* Dyslexia font */
 html[data-a11y-dyslexia-font="true"] body,
 html[data-a11y-dyslexia-font="true"] body * {
-  font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important;
+  font-family: var(--a11y-dyslexia-font) !important;
 }
 
 /* Contrast modes */
 html[data-a11y-contrast="dark"] body {
-  background: #1a1a1a !important;
-  color: #e0e0e0 !important;
+  background: var(--a11y-bg-dark) !important;
+  color: var(--a11y-text-dark) !important;
 }
-html[data-a11y-contrast="dark"] body a { color: #7eb8ff !important; }
+html[data-a11y-contrast="dark"] body a { color: var(--a11y-link-dark) !important; }
 
 html[data-a11y-contrast="light"] body {
-  background: #ffffff !important;
-  color: #111111 !important;
+  background: var(--a11y-bg-light) !important;
+  color: var(--a11y-text-light) !important;
 }
 
 html[data-a11y-contrast="high-contrast"] body {
-  background: #000000 !important;
-  color: #ffff00 !important;
+  background: var(--a11y-bg-hc) !important;
+  color: var(--a11y-text-hc) !important;
 }
-html[data-a11y-contrast="high-contrast"] body a { color: #00ffff !important; text-decoration: underline !important; }
+html[data-a11y-contrast="high-contrast"] body a { color: var(--a11y-link-hc) !important; text-decoration: underline !important; }
 html[data-a11y-contrast="high-contrast"] body button,
 html[data-a11y-contrast="high-contrast"] body .btn {
-  background: #000 !important;
-  color: #ffff00 !important;
-  border: 2px solid #ffff00 !important;
+  background: var(--a11y-button-bg-hc) !important;
+  color: var(--a11y-button-text-hc) !important;
+  border: 2px solid var(--a11y-button-border-hc) !important;
 }
 
 /* Saturation */
@@ -312,21 +344,21 @@ html[data-a11y-highlight-headings="true"] h1,
 html[data-a11y-highlight-headings="true"] h2,
 html[data-a11y-highlight-headings="true"] h3,
 html[data-a11y-highlight-headings="true"] h4 {
-  background: #ffff00 !important;
-  color: #000 !important;
+  background: var(--a11y-heading-bg) !important;
+  color: var(--a11y-heading-text) !important;
   padding: 4px 8px !important;
 }
 
 html[data-a11y-highlight-links="true"] a {
-  background: #ffff00 !important;
-  color: #000 !important;
+  background: var(--a11y-link-highlight-bg) !important;
+  color: var(--a11y-link-highlight-text) !important;
   padding: 2px 4px !important;
   text-decoration: underline !important;
 }
 
 html[data-a11y-highlight-buttons="true"] button,
 html[data-a11y-highlight-buttons="true"] .btn {
-  outline: 3px solid #00ff00 !important;
+  outline: 3px solid var(--a11y-button-outline) !important;
   outline-offset: 2px !important;
 }
 

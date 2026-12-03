@@ -92,7 +92,7 @@ const EventManagement = ({ events }) => {
                           <strong>{event.title}</strong>
                           {event.description && (
                             <div className="text-muted small">
-                              {event.description.substring(0, 100)}...
+                              {event.description.substring(0, 100)}…
                             </div>
                           )}
                         </div>

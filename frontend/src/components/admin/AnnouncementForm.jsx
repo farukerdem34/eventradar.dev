@@ -93,7 +93,7 @@ const AnnouncementForm = ({ announcement, onClose, onSuccess }) => {
                 {mutation.isLoading ? (
                   <>
                     <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                    Ekleniyor...
+                    Ekleniyor…
                   </>
                 ) : (
                   'Ekle'

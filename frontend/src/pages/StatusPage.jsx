@@ -29,7 +29,7 @@ const StatusPage = () => {
             {!isLoading && !error && (
               <span style={{
                 background: 'rgba(34,197,94,0.15)',
-                color: '#22c55e',
+                color: 'var(--color-success)',
                 border: '1px solid rgba(34,197,94,0.3)',
                 borderRadius: '999px',
                 padding: '2px 12px',
@@ -49,7 +49,7 @@ const StatusPage = () => {
               background: 'rgba(239,68,68,0.1)',
               border: '1px solid rgba(239,68,68,0.3)',
               borderRadius: '10px',
-              color: '#ef4444',
+              color: 'var(--color-error)',
               fontSize: '0.9rem',
             }}>
               {t('status.loadError')}
@@ -129,8 +129,8 @@ const ScraperRow = ({ scraper }) => {
     }}>
       <span style={{
         width: '8px', height: '8px', borderRadius: '50%', flexShrink: 0,
-        background: ok ? '#22c55e' : '#ef4444',
-        boxShadow: ok ? '0 0 6px #22c55e88' : '0 0 6px #ef444488',
+        background: ok ? 'var(--color-success)' : 'var(--color-error)',
+        boxShadow: ok ? '0 0 6px rgba(34,197,94,0.53)' : '0 0 6px rgba(239,68,68,0.53)',
       }} />
       <span style={{ fontWeight: 600, color: 'var(--color-ink)', minWidth: '140px', fontSize: '0.9rem' }}>
         {scraper.source}
@@ -149,7 +149,7 @@ const ScraperRow = ({ scraper }) => {
           width: '100%',
           marginTop: '0.25rem',
           fontSize: '0.75rem',
-          color: '#ef4444',
+          color: 'var(--color-error)',
           background: 'rgba(239,68,68,0.07)',
           padding: '0.375rem 0.625rem',
           borderRadius: '6px',
