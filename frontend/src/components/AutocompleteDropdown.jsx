@@ -25,7 +25,7 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
           style={{
             padding: '0.75rem 1rem',
             cursor: 'pointer',
-            backgroundColor: index === selectedIndex ? '#f3f4f6' : 'transparent',
+            backgroundColor: index === selectedIndex ? '#f3f4f6' : '#ffffff',
             transition: 'background-color 0.1s ease',
             fontSize: '0.9rem',
             color: '#111827',
@@ -38,9 +38,7 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
             e.currentTarget.style.backgroundColor = '#f3f4f6'
           }}
           onMouseLeave={(e) => {
-            if (index !== selectedIndex) {
-              e.currentTarget.style.backgroundColor = 'transparent'
-            }
+            e.currentTarget.style.backgroundColor = index === selectedIndex ? '#f3f4f6' : '#ffffff'
           }}
         >
           <span style={{
