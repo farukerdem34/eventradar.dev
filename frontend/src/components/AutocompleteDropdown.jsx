@@ -9,33 +9,33 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
       top: '100%',
       left: 0,
       right: 0,
-      marginTop: '4px',
-      backgroundColor: 'var(--bg-primary)',
-      border: '1px solid var(--border-color)',
-      borderRadius: '8px',
-      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-      maxHeight: '240px',
+      marginTop: '8px',
+      backgroundColor: '#ffffff',
+      border: '1px solid #e5e7eb',
+      borderRadius: '12px',
+      boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08)',
+      maxHeight: '280px',
       overflowY: 'auto',
-      zIndex: 1000
+      zIndex: 9999
     }}>
       {suggestions.map((suggestion, index) => (
         <div
           key={suggestion.value + index}
           onClick={() => onSelect(suggestion)}
           style={{
-            padding: '0.625rem 0.875rem',
+            padding: '0.75rem 1rem',
             cursor: 'pointer',
-            backgroundColor: index === selectedIndex ? 'var(--bg-secondary)' : 'transparent',
-            borderLeft: index === selectedIndex ? '3px solid var(--primary)' : '3px solid transparent',
-            transition: 'background-color 0.15s ease',
-            fontSize: '0.875rem',
-            color: 'var(--text-primary)',
+            backgroundColor: index === selectedIndex ? '#f3f4f6' : 'transparent',
+            transition: 'background-color 0.1s ease',
+            fontSize: '0.9rem',
+            color: '#111827',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.5rem'
+            gap: '0.75rem',
+            borderBottom: index < suggestions.length - 1 ? '1px solid #f3f4f6' : 'none'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+            e.currentTarget.style.backgroundColor = '#f3f4f6'
           }}
           onMouseLeave={(e) => {
             if (index !== selectedIndex) {
@@ -43,17 +43,24 @@ const AutocompleteDropdown = ({ suggestions, selectedIndex, onSelect, visible })
             }
           }}
         >
-          <i className={`fas ${suggestion.type === 'field' ? 'fa-tag' : 'fa-bolt'}`}
-             style={{ fontSize: '0.75rem', color: 'var(--text-muted)', width: '1rem' }} />
-          <span style={{ fontWeight: suggestion.type === 'field' ? '500' : '400' }}>
+          <span style={{
+            fontSize: '0.8rem',
+            color: '#6b7280',
+            width: '1.2rem',
+            textAlign: 'center'
+          }}>
+            {suggestion.type === 'field' ? '🏷' : '⚡'}
+          </span>
+          <span style={{ fontWeight: suggestion.type === 'field' ? '600' : '400', fontFamily: 'monospace' }}>
             {suggestion.label}
           </span>
           <span style={{
             marginLeft: 'auto',
-            fontSize: '0.7rem',
-            color: 'var(--text-muted)',
+            fontSize: '0.65rem',
+            color: '#9ca3af',
             textTransform: 'uppercase',
-            letterSpacing: '0.05em'
+            letterSpacing: '0.08em',
+            fontWeight: 500
           }}>
             {suggestion.type}
           </span>
