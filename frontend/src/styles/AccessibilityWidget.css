@@ -260,6 +260,13 @@ html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App {
   filter: invert(1) grayscale(1);
 }
 
+/* Invert mode: ensure text remains readable by forcing color inversion on text elements */
+html[data-a11y-contrast="invert"] .App *,
+html[data-a11y-contrast="invert"][data-a11y-saturation="low"] .App *,
+html[data-a11y-contrast="invert"][data-a11y-saturation="grayscale"] .App * {
+  color: inherit !important;
+}
+
 /* =====================================================
    ACCESSIBILITY — page-wide styles
    ===================================================== */

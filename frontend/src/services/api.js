@@ -53,22 +53,21 @@ export const publicAPI = {
     return api.get(`/events?${params.toString()}`)
   },
 
-  // Client-side filters and calendar need the entire active catalog.
+  // Get first page of events (for stats and initial load)
+  getFirstPage: async (activeOnly = true, tags = null) => {
+    return publicAPI.getEvents(activeOnly, 1, 10, '', tags)
+  },
+
+  // Get all events for client-side filtering (calendar, etc.) - use sparingly
   getAllEvents: async (activeOnly = true, tags = null) => {
-    const first = await publicAPI.getEvents(activeOnly, 1, 200, '', tags)
+    const first = await publicAPI.getEvents(activeOnly, 1, 100, '', tags)
     const events = [...first.data.events]
     const pages = first.data.total_pages || 1
 
-    // Fetch remaining pages in parallel for faster loading
-    if (pages > 1) {
-      const pagePromises = []
-      for (let page = 2; page <= pages; page += 1) {
-        pagePromises.push(publicAPI.getEvents(activeOnly, page, 200, '', tags))
-      }
-      const responses = await Promise.all(pagePromises)
-      for (const response of responses) {
-        events.push(...response.data.events)
-      }
+    // Fetch remaining pages sequentially to avoid overwhelming the server
+    for (let page = 2; page <= pages; page += 1) {
+      const response = await publicAPI.getEvents(activeOnly, page, 100, '', tags)
+      events.push(...response.data.events)
     }
 
     const unique = [...new Map(events.map(event => [event.id, event])).values()]

@@ -23,7 +23,7 @@ const HomePage = () => {
 
   const { data: eventsData } = useQuery(
     'events',
-    () => publicAPI.getAllEvents(true)
+    () => publicAPI.getFirstPage(true)
   )
 
   const { data: announcementData } = useQuery(

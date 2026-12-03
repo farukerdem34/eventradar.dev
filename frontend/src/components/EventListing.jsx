@@ -32,14 +32,14 @@ const EventListing = ({
   const setSearchTerm = onSearchTermChange || setInternalSearchTerm
 
   const [page, setPage] = useState(() => parseInt(searchParams.get('page') || '1', 10))
-  const [pageSize, setPageSize] = useState(() => parseInt(searchParams.get('page_size') || '50', 10))
+  const [pageSize, setPageSize] = useState(() => parseInt(searchParams.get('page_size') || '10', 10))
 
   // Sync search term to URL
   useEffect(() => {
     const params = {}
     if (searchTerm) params.q = searchTerm
     if (page > 1) params.page = page.toString()
-    if (pageSize !== 50) params.page_size = pageSize.toString()
+    if (pageSize !== 10) params.page_size = pageSize.toString()
     setSearchParams(params, { replace: true })
   }, [searchTerm, page, pageSize, setSearchParams])
 
