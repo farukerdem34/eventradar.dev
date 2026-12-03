@@ -89,23 +89,36 @@ async def get_events(
     active_only: bool = True,
     tags: Optional[List[str]] = Query(default=None),
     page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=100, ge=1, le=200),
+    page_size: int = Query(default=50, ge=1, le=200),
+    q: Optional[str] = Query(default=None, description="KQL search query"),
     db: Session = Depends(get_db),
 ):
     event_service = EventService(db)
 
     try:
         offset = (page - 1) * page_size
-        events = event_service.get_events(
-            active_only=active_only,
-            tags=tags,
-            offset=offset,
-            limit=page_size,
-            include_hidden=False,
-        )
-        total_count = event_service.get_event_count(
-            active_only=active_only, tags=tags, include_hidden=False
-        )
+
+        # If search query is provided, use search_events
+        if q and q.strip():
+            events, total_count = event_service.search_events(
+                query=q.strip(),
+                active_only=active_only,
+                offset=offset,
+                limit=page_size,
+            )
+        else:
+            # Standard pagination without search
+            events = event_service.get_events(
+                active_only=active_only,
+                tags=tags,
+                offset=offset,
+                limit=page_size,
+                include_hidden=False,
+            )
+            total_count = event_service.get_event_count(
+                active_only=active_only, tags=tags, include_hidden=False
+            )
+
         last_updated_event = event_service.get_last_updated_event()
 
         last_updated = None

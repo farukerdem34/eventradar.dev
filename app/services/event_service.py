@@ -164,3 +164,93 @@ class EventService:
     def get_last_updated_event(self) -> Optional[Event]:
         """Get the most recently updated event"""
         return self.db.query(Event).order_by(Event.scraped_at.desc()).first()
+
+    def search_events(
+        self,
+        query: str,
+        active_only: bool = True,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[List[Event], int]:
+        """Search events by KQL-like query. Returns (events, total_count).
+
+        Supports: free text, title: X, location: X, tags: X, source: X, date > / < YYYY-MM-DD
+        """
+        from sqlalchemy import and_, text
+        from datetime import datetime as dt
+
+        base_query = self.db.query(Event)
+        if active_only:
+            base_query = base_query.filter(*visible_event_filter())
+
+        # Parse query into conditions
+        conditions = []
+        free_text_parts = []
+
+        # Simple KQL parser: field: value or free text
+        import re
+        # Match field: value pairs (value can be quoted or unquoted)
+        field_pattern = r'(\w+):\s*("(?:[^"\\]|\\.)*"|[^\s]+)'
+        field_matches = list(re.finditer(field_pattern, query))
+
+        # Extract free text (parts not matched as field: value)
+        remaining = query
+        for match in reversed(field_matches):
+            remaining = remaining[:match.start()] + remaining[match.end():]
+        free_text_parts = remaining.split()
+
+        # Process field: value pairs
+        for match in field_matches:
+            field = match.group(1).lower()
+            value = match.group(2).strip('"')
+
+            if field == 'title':
+                conditions.append(Event.title.ilike(f'%{value}%'))
+            elif field == 'location':
+                conditions.append(Event.location.ilike(f'%{value}%'))
+            elif field == 'tags':
+                conditions.append(Event.tags.any(Tag.name.ilike(f'%{value}%')))
+            elif field == 'source':
+                conditions.append(Event.source.ilike(f'%{value}%'))
+            elif field == 'date':
+                # Handle date comparisons
+                if value.startswith('>'):
+                    date_val = dt.fromisoformat(value[1:].strip())
+                    conditions.append(Event.date > date_val)
+                elif value.startswith('<'):
+                    date_val = dt.fromisoformat(value[1:].strip())
+                    conditions.append(Event.date < date_val)
+                elif value.startswith('>='):
+                    date_val = dt.fromisoformat(value[2:].strip())
+                    conditions.append(Event.date >= date_val)
+                elif value.startswith('<='):
+                    date_val = dt.fromisoformat(value[2:].strip())
+                    conditions.append(Event.date <= date_val)
+
+        # Process free text
+        if free_text_parts:
+            free_text = ' '.join(free_text_parts)
+            free_text_conditions = [
+                Event.title.ilike(f'%{free_text}%'),
+                Event.description.ilike(f'%{free_text}%'),
+                Event.location.ilike(f'%{free_text}%'),
+            ]
+            conditions.append(or_(*free_text_conditions))
+
+        # Apply conditions
+        if conditions:
+            base_query = base_query.filter(and_(*conditions))
+
+        # Get total count
+        total_count = base_query.count()
+
+        # Apply pagination and ordering
+        events = (
+            base_query
+            .order_by(Event.date.desc(), Event.id.desc())
+            .offset(offset)
+            .limit(limit)
+            .all()
+        )
+
+        return events, total_count
