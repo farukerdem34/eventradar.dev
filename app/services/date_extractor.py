@@ -99,6 +99,8 @@ def parse_event_date(raw: str) -> Optional[datetime]:
 
     # Turkish long format: "15 Mayıs 2026", "15 Mayıs 2026 14:00"
     # Try dateparser for natural language dates
+    # Configuration: DATE_ORDER="DMY" ensures Turkish format (day/month/year),
+    # PREFER_DAY_OF_MONTH="first" handles month-only dates like "Mayıs 2026" → May 1, 2026
     try:
         dt = dateparser_parse(
             text,
