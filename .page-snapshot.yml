@@ -1,0 +1,588 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "TechEventRadar home" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - text: TechEventRadar
+        - navigation "Main menu" [ref=e7]:
+          - link "All Events" [ref=e8] [cursor=pointer]:
+            - /url: /
+          - link "Event Calendar" [ref=e9] [cursor=pointer]:
+            - /url: /takvim
+          - link "Hackathons" [ref=e10] [cursor=pointer]:
+            - /url: /hackathonlar
+          - link "Bootcamps" [ref=e11] [cursor=pointer]:
+            - /url: /bootcamplar
+          - link "Weekly Guide" [ref=e12] [cursor=pointer]:
+            - /url: /blog
+          - generic [ref=e13]:
+            - button "Türkçe'ye geç" [ref=e14] [cursor=pointer]: TR
+            - button "Switch to Dark Mode" [ref=e15] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e16]: 
+            - link "Add Event" [ref=e17] [cursor=pointer]:
+              - /url: /etkinlik-talep
+        - text: 
+    - main [ref=e18]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - heading "Discover All Events In One Platform" [level=1] [ref=e22]
+          - paragraph [ref=e23]: Discover hackathon, seminar, and workshop announcements published across the web, all in one place.
+        - textbox "Search events, platforms, or topics..." [ref=e25]
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]: "62"
+            - generic [ref=e29]: Active Events
+          - generic [ref=e30]:
+            - generic [ref=e31]: "10"
+            - generic [ref=e32]: Platforms
+          - generic [ref=e33]:
+            - generic [ref=e34]: Daily
+            - generic [ref=e35]: Updates
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - link "Engineering Career Summit (Online)" [ref=e41] [cursor=pointer]:
+                - /url: /etkinlik/76
+              - text: konferans
+            - generic [ref=e42]:
+              - generic [ref=e43]: 03 Aralık 2026
+              - generic "Online" [ref=e44]
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - link "Bayrakları yakalamaya hazır mısınız? SKUP CTF başlıyor!" [ref=e47] [cursor=pointer]:
+                - /url: /etkinlik/75
+              - text: diger
+            - generic [ref=e48]:
+              - generic [ref=e49]: 03 Aralık 2026
+              - generic "Online" [ref=e50]
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - link "Gençİz 2026" [ref=e53] [cursor=pointer]:
+                - /url: /etkinlik/70
+              - text: diger
+            - generic [ref=e54]:
+              - generic [ref=e55]: 04 Aralık 2026
+              - generic "ICC - İstanbul Kongre Merkez..." [ref=e56]: ICC - İstanbul Kongr…
+          - generic [ref=e57]:
+            - generic [ref=e58]:
+              - link "Halkbank Gençİz" [ref=e59] [cursor=pointer]:
+                - /url: /etkinlik/21
+              - text: konferans
+            - generic [ref=e60]:
+              - generic [ref=e61]: 04 Aralık 2026
+              - generic "Online" [ref=e62]
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - link "Audit Day" [ref=e65] [cursor=pointer]:
+                - /url: /etkinlik/23
+              - text: atolye
+            - generic [ref=e66]:
+              - generic [ref=e67]: 04 Aralık 2026
+              - generic "Online" [ref=e68]
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - link "Milyon Kadına Mentor İlham Buluşması" [ref=e71] [cursor=pointer]:
+                - /url: /etkinlik/77
+              - text: diger
+            - generic [ref=e72]:
+              - generic [ref=e73]: 04 Aralık 2026
+              - generic "Online" [ref=e74]
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - link "Water AI Hackathon 2026" [ref=e77] [cursor=pointer]:
+                - /url: /etkinlik/71
+              - text: hackathon
+            - generic [ref=e78]: 05 Aralık 2026
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - link "Water AI Hackathon" [ref=e82] [cursor=pointer]:
+                - /url: /etkinlik/36
+              - text: hackathon
+            - generic [ref=e83]:
+              - generic [ref=e84]: 05 Aralık 2026
+              - generic "Online" [ref=e85]
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - 'link "NestUP 4: UP Your Ideas!" [ref=e88] [cursor=pointer]':
+                - /url: /etkinlik/37
+              - text: hackathon
+            - generic [ref=e89]:
+              - generic [ref=e90]: 05 Aralık 2026
+              - generic "Online" [ref=e91]
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - 'link "Clay in Istanbul: Pipeline & Pixels" [ref=e94] [cursor=pointer]':
+                - /url: /etkinlik/54
+              - text: diger
+            - generic [ref=e95]:
+              - generic [ref=e96]: 05 Aralık 2026
+              - generic "Komünite Space" [ref=e97]
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - link "Siber Güvenlik Okulu" [ref=e100] [cursor=pointer]:
+                - /url: /etkinlik/20
+              - text: seminer
+            - generic [ref=e101]:
+              - generic [ref=e102]: 05 Aralık 2026
+              - generic "Online" [ref=e103]
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - link "11.Stepforward" [ref=e106] [cursor=pointer]:
+                - /url: /etkinlik/78
+              - text: diger
+            - generic [ref=e107]:
+              - generic [ref=e108]: 06 Aralık 2026
+              - generic "Bilkent Üniversitesi Müzik v..." [ref=e109]: Bilkent Üniversitesi…
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - link "Sıfırdan Bire Yapay Zekâ" [ref=e112] [cursor=pointer]:
+                - /url: /etkinlik/55
+              - text: diger
+            - generic [ref=e113]:
+              - generic [ref=e114]: 07 Aralık 2026
+              - generic "Online" [ref=e115]
+          - generic [ref=e116]:
+            - generic [ref=e117]:
+              - link "What's New What's Next - The Future of Sales" [ref=e118] [cursor=pointer]:
+                - /url: /etkinlik/24
+              - text: seminer
+            - generic [ref=e119]:
+              - generic [ref=e120]: 09 Aralık 2026
+              - generic "Online" [ref=e121]
+          - generic [ref=e122]:
+            - generic [ref=e123]:
+              - link "Yenilikçi Fikirler Kampı" [ref=e124] [cursor=pointer]:
+                - /url: /etkinlik/72
+              - text: bootcamp
+            - generic [ref=e125]:
+              - generic [ref=e126]: 10 Aralık 2026
+              - generic "Ege Üniversitesi Teknopark" [ref=e127]: Ege Üniversitesi Tek…
+          - generic [ref=e128]:
+            - generic [ref=e129]:
+              - link "Diversity & Inclusion Career Summit" [ref=e130] [cursor=pointer]:
+                - /url: /etkinlik/66
+              - text: konferans
+            - generic [ref=e131]:
+              - generic [ref=e132]: 10 Aralık 2026
+              - generic "Online" [ref=e133]
+          - generic [ref=e134]:
+            - generic [ref=e135]:
+              - link "19. Bilişim Teknolojileri Zirvesi" [ref=e136] [cursor=pointer]:
+                - /url: /etkinlik/79
+              - text: konferans
+            - generic [ref=e137]:
+              - generic [ref=e138]: 11 Aralık 2026
+              - generic "İTÜ Maçka Kampüsü" [ref=e139]
+          - generic [ref=e140]:
+            - generic [ref=e141]:
+              - link "22. Genç AKADEMİ" [ref=e142] [cursor=pointer]:
+                - /url: /etkinlik/80
+              - text: diger
+            - generic [ref=e143]:
+              - generic [ref=e144]: 12 Aralık 2026
+              - generic "Cemil Meriç Kültür Merkezi" [ref=e145]: Cemil Meriç Kültür M…
+          - generic [ref=e146]:
+            - generic [ref=e147]:
+              - link "One-Person Company Bootcamp" [ref=e148] [cursor=pointer]:
+                - /url: /etkinlik/56
+              - text: bootcamp
+            - generic [ref=e149]:
+              - generic [ref=e150]: 12 Aralık 2026
+              - generic "Komünite Space, Ayazağa Mah. Azerbaycan Cd. No:3A Radisson Collection Hotel, Dış Dükkan, Sarıyer / İstanbul ve online (Zoom)" [ref=e151]: Komünite Space, Ayaz…
+          - generic [ref=e152]:
+            - generic [ref=e153]:
+              - link "AI Creative Bootcamp" [ref=e154] [cursor=pointer]:
+                - /url: /etkinlik/57
+              - text: seminer
+            - generic [ref=e155]:
+              - generic [ref=e156]: 14 Aralık 2026
+              - generic "Online" [ref=e157]
+          - generic [ref=e158]:
+            - generic [ref=e159]:
+              - link "Think Tech" [ref=e160] [cursor=pointer]:
+                - /url: /etkinlik/86
+              - text: diger
+            - generic [ref=e161]:
+              - generic [ref=e162]: 15 Aralık 2026
+              - generic "Online" [ref=e163]
+          - generic [ref=e164]:
+            - generic [ref=e165]:
+              - link "Build Your Content Machine with Claude Code" [ref=e166] [cursor=pointer]:
+                - /url: /etkinlik/58
+              - text: diger
+            - generic [ref=e167]:
+              - generic [ref=e168]: 15 Aralık 2026
+              - generic "Komünite Space" [ref=e169]
+          - generic [ref=e170]:
+            - generic [ref=e171]:
+              - link "Garanti BBVA Genç Yeni Nesil Kariyer Okulu - Yapay Zeka Serisi" [ref=e172] [cursor=pointer]:
+                - /url: /etkinlik/88
+              - text: diger
+            - generic [ref=e173]:
+              - generic [ref=e174]: 16 Aralık 2026
+              - generic "Online" [ref=e175]
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - link "Lego Serious Play Atölyelerinde Buluşuyoruz" [ref=e178] [cursor=pointer]:
+                - /url: /etkinlik/41
+              - text: atolye
+            - generic [ref=e179]:
+              - generic [ref=e180]: 16 Aralık 2026
+              - generic "Sabancı Center" [ref=e181]
+          - generic [ref=e182]:
+            - generic [ref=e183]:
+              - link "Agentic AI Bootcamp" [ref=e184] [cursor=pointer]:
+                - /url: /etkinlik/59
+              - text: bootcamp
+            - generic [ref=e185]:
+              - generic [ref=e186]: 16 Aralık 2026
+              - generic "Komünite Space, Ayazağa Mah. Azerbaycan Cd. No:3A Radisson Collection Hotel, Dış Dükkan, Sarıyer / İstanbul ve online (Zoom)" [ref=e187]: Komünite Space, Ayaz…
+          - generic [ref=e188]:
+            - generic [ref=e189]:
+              - link "YouTalkZ" [ref=e190] [cursor=pointer]:
+                - /url: /etkinlik/67
+              - text: diger
+            - generic [ref=e191]:
+              - generic [ref=e192]: 16 Aralık 2026
+              - generic "Online" [ref=e193]
+          - generic [ref=e194]:
+            - generic [ref=e195]:
+              - link "Stajyer&MT Hikayeleri" [ref=e196] [cursor=pointer]:
+                - /url: /etkinlik/25
+              - text: konferans
+            - generic [ref=e197]:
+              - generic [ref=e198]: 17 Aralık 2026
+              - generic "Online" [ref=e199]
+          - generic [ref=e200]:
+            - generic [ref=e201]:
+              - link "How to price an AI product" [ref=e202] [cursor=pointer]:
+                - /url: /etkinlik/60
+              - text: diger
+            - generic [ref=e203]:
+              - generic [ref=e204]: 17 Aralık 2026
+              - generic "Komünite Space" [ref=e205]
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - link "Go-to-Market Engineering Bootcamp" [ref=e208] [cursor=pointer]:
+                - /url: /etkinlik/61
+              - text: bootcamp
+            - generic [ref=e209]:
+              - generic [ref=e210]: 18 Aralık 2026
+              - generic "Komünite Space, Ayazağa Mah. Azerbaycan Cd. No:3A Radisson Collection Hotel, Dış Dükkan, Sarıyer / İstanbul ve online (Zoom)" [ref=e211]: Komünite Space, Ayaz…
+          - generic [ref=e212]:
+            - generic [ref=e213]:
+              - link "YGA Zirvesi 2026" [ref=e214] [cursor=pointer]:
+                - /url: /etkinlik/73
+              - text: konferans
+            - generic [ref=e215]:
+              - generic [ref=e216]: 19 Aralık 2026
+              - generic "Zorlu Performans Sanatları M..." [ref=e217]: Zorlu Performans San…
+          - generic [ref=e218]:
+            - generic [ref=e219]:
+              - link "GEO Bootcamp" [ref=e220] [cursor=pointer]:
+                - /url: /etkinlik/62
+              - text: bootcamp
+            - generic [ref=e221]:
+              - generic [ref=e222]: 19 Aralık 2026
+              - generic "Komünite Space, Ayazağa Mah. Azerbaycan Cd. No:3A Radisson Collection Hotel, Dış Dükkan, Sarıyer / İstanbul ve online (Zoom)" [ref=e223]: Komünite Space, Ayaz…
+          - generic [ref=e224]:
+            - generic [ref=e225]:
+              - 'link "Make it with Spacefast: Istanbul" [ref=e226] [cursor=pointer]':
+                - /url: /etkinlik/63
+              - text: diger
+            - generic [ref=e227]:
+              - generic [ref=e228]: 20 Aralık 2026
+              - generic "Komünite Space" [ref=e229]
+          - generic [ref=e230]:
+            - generic [ref=e231]:
+              - link "AI Writing Bootcamp" [ref=e232] [cursor=pointer]:
+                - /url: /etkinlik/64
+              - text: bootcamp
+            - generic [ref=e233]:
+              - generic [ref=e234]: 21 Aralık 2026
+              - generic "Online" [ref=e235]
+          - generic [ref=e236]:
+            - generic [ref=e237]:
+              - link "Tech & Dev Talks 2026 - Ankara" [ref=e238] [cursor=pointer]:
+                - /url: /etkinlik/90
+              - text: diger
+            - generic [ref=e239]:
+              - generic [ref=e240]: 25 Aralık 2026
+              - generic "Online" [ref=e241]
+          - generic [ref=e242]:
+            - generic [ref=e243]:
+              - link "Akbank ile Gençliğin Yeni Yıl Rotası 2026" [ref=e244] [cursor=pointer]:
+                - /url: /etkinlik/42
+              - text: diger
+            - generic [ref=e245]:
+              - generic [ref=e246]: 25 Aralık 2026
+              - generic "Sabancı Center" [ref=e247]
+          - generic [ref=e248]:
+            - generic [ref=e249]:
+              - link "Vibe Coding Bootcamp" [ref=e250] [cursor=pointer]:
+                - /url: /etkinlik/65
+              - text: bootcamp
+            - generic [ref=e251]:
+              - generic [ref=e252]: 27 Aralık 2026
+              - generic "Komünite Space, Ayazağa Mah. Azerbaycan Cd. No:3A Radisson Collection Hotel, Dış Dükkan, Sarıyer / İstanbul ve online (Zoom)" [ref=e253]: Komünite Space, Ayaz…
+          - generic [ref=e254]:
+            - generic [ref=e255]:
+              - link "Akbank Fellowship Programı" [ref=e256] [cursor=pointer]:
+                - /url: /etkinlik/74
+              - text: diger
+            - generic [ref=e257]:
+              - generic [ref=e258]: 03 Ocak 2027
+              - generic "Akbank Genel Müdürlüğü" [ref=e259]: Akbank Genel Müdürlü…
+          - generic [ref=e260]:
+            - generic [ref=e261]:
+              - link "Audit Career Summit" [ref=e262] [cursor=pointer]:
+                - /url: /etkinlik/68
+              - text: konferans
+            - generic [ref=e263]:
+              - generic [ref=e264]: 07 Ocak 2027
+              - generic "Online" [ref=e265]
+          - generic [ref=e266]:
+            - generic [ref=e267]:
+              - 'link "anbean Kariyer Okulu: Kış Kampı" [ref=e268] [cursor=pointer]':
+                - /url: /etkinlik/19
+              - text: seminer
+            - generic [ref=e269]:
+              - generic [ref=e270]: 19 Ocak 2027
+              - generic "Online" [ref=e271]
+          - generic [ref=e272]:
+            - generic [ref=e273]:
+              - 'link "Future Sales Leader Academy #2" [ref=e274] [cursor=pointer]':
+                - /url: /etkinlik/69
+              - text: diger
+            - generic [ref=e275]:
+              - generic [ref=e276]: 19 Ocak 2027
+              - generic "Online" [ref=e277]
+          - generic [ref=e278]:
+            - generic [ref=e279]:
+              - link "Toplumsal Etki Zirvesi" [ref=e280] [cursor=pointer]:
+                - /url: /etkinlik/27
+              - text: konferans
+            - generic [ref=e281]:
+              - generic [ref=e282]: 21 Ocak 2027
+              - generic "Online" [ref=e283]
+          - generic [ref=e284]:
+            - generic [ref=e285]:
+              - link "Akbank Fellowship Programı" [ref=e286] [cursor=pointer]:
+                - /url: /etkinlik/45
+              - text: diger
+            - generic [ref=e287]:
+              - generic [ref=e288]: 22 Ocak 2027
+              - generic "Hibrit ( Istanbul & Zoom )" [ref=e289]: Hibrit ( Istanbul & …
+          - generic [ref=e290]:
+            - generic [ref=e291]:
+              - link "İnovasyon Zirvesi" [ref=e292] [cursor=pointer]:
+                - /url: /etkinlik/28
+              - text: seminer
+            - generic [ref=e293]:
+              - generic [ref=e294]: 28 Ocak 2027
+              - generic "Online" [ref=e295]
+          - generic [ref=e296]:
+            - generic [ref=e297]:
+              - link "Engineering Week" [ref=e298] [cursor=pointer]:
+                - /url: /etkinlik/29
+              - text: bootcamp
+            - generic [ref=e299]:
+              - generic [ref=e300]: 03 Şubat 2027
+              - generic "Online" [ref=e301]
+          - generic [ref=e302]:
+            - generic [ref=e303]:
+              - link "Food Science Day" [ref=e304] [cursor=pointer]:
+                - /url: /etkinlik/30
+              - text: konferans
+            - generic [ref=e305]:
+              - generic [ref=e306]: 25 Şubat 2027
+              - generic "Online" [ref=e307]
+          - generic [ref=e308]:
+            - generic [ref=e309]:
+              - 'link "Inspiring Women Stories: W-Share Sales" [ref=e310] [cursor=pointer]':
+                - /url: /etkinlik/31
+              - text: bootcamp
+            - generic [ref=e311]:
+              - generic [ref=e312]: 04 Mart 2027
+              - generic "Online" [ref=e313]
+          - generic [ref=e314]:
+            - generic [ref=e315]:
+              - link "Talent Summit" [ref=e316] [cursor=pointer]:
+                - /url: /etkinlik/32
+              - text: konferans
+            - generic [ref=e317]:
+              - generic [ref=e318]: 16 Mart 2027
+              - generic "Online" [ref=e319]
+          - generic [ref=e320]:
+            - generic [ref=e321]:
+              - link "Product & Marketing Career Days 2027" [ref=e322] [cursor=pointer]:
+                - /url: /etkinlik/91
+              - text: diger
+            - generic [ref=e323]:
+              - generic [ref=e324]: 20 Mart 2027
+              - generic "Online" [ref=e325]
+          - generic [ref=e326]:
+            - generic [ref=e327]:
+              - link "Product & Marketing Career Days 2027" [ref=e328] [cursor=pointer]:
+                - /url: /etkinlik/26
+              - text: diger
+            - generic [ref=e329]:
+              - generic [ref=e330]: 20 Mart 2027
+              - generic "Online" [ref=e331]
+          - generic [ref=e332]:
+            - generic [ref=e333]:
+              - link "Software Engineering Career Days 2027" [ref=e334] [cursor=pointer]:
+                - /url: /etkinlik/92
+              - text: diger
+            - generic [ref=e335]:
+              - generic [ref=e336]: 27 Mart 2027
+              - generic "Online" [ref=e337]
+          - generic [ref=e338]:
+            - generic [ref=e339]:
+              - link "Akbank Case Maratonu Devam Ediyor" [ref=e340] [cursor=pointer]:
+                - /url: /etkinlik/43
+              - text: diger
+            - generic [ref=e341]: 30 Mart 2027
+          - generic [ref=e343]:
+            - generic [ref=e344]:
+              - link "What's New, What's Next - The Future of Finance" [ref=e345] [cursor=pointer]:
+                - /url: /etkinlik/33
+              - text: bootcamp
+            - generic [ref=e346]:
+              - generic [ref=e347]: 07 Nisan 2027
+              - generic "Online" [ref=e348]
+          - generic [ref=e349]:
+            - generic [ref=e350]:
+              - link "Health & Science Summit" [ref=e351] [cursor=pointer]:
+                - /url: /etkinlik/34
+              - text: konferans
+            - generic [ref=e352]:
+              - generic [ref=e353]: 04 Mayıs 2027
+              - generic "Online" [ref=e354]
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - 'link "CareerINsurance: Sigortacılık Zirvesi" [ref=e357] [cursor=pointer]':
+                - /url: /etkinlik/35
+              - text: konferans
+            - generic [ref=e358]:
+              - generic [ref=e359]: 13 Mayıs 2027
+              - generic "Online" [ref=e360]
+          - generic [ref=e361]:
+            - generic [ref=e362]:
+              - link "Vodafone Business & İTÜ Siber Güvenlik Akademisi" [ref=e363] [cursor=pointer]:
+                - /url: /etkinlik/93
+              - text: diger
+            - generic "Online" [ref=e365]
+          - generic [ref=e366]:
+            - generic [ref=e367]:
+              - link "Future Lions Internship Program" [ref=e368] [cursor=pointer]:
+                - /url: /etkinlik/89
+              - text: diger
+            - generic "Online" [ref=e370]
+          - generic [ref=e371]:
+            - generic [ref=e372]:
+              - link "WAY League Liseler Arası Girişimcilik Yarışması" [ref=e373] [cursor=pointer]:
+                - /url: /etkinlik/87
+              - text: diger
+            - generic "Online" [ref=e375]
+          - generic [ref=e376]:
+            - generic [ref=e377]:
+              - link "Yenilikçi Fikirler Kampı" [ref=e378] [cursor=pointer]:
+                - /url: /etkinlik/85
+              - text: bootcamp
+            - generic "Online" [ref=e380]
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - link "Herkes İçin Yapay Zeka Kulübü" [ref=e383] [cursor=pointer]:
+                - /url: /etkinlik/84
+              - text: diger
+            - generic "Online" [ref=e385]
+          - generic [ref=e386]:
+            - generic [ref=e387]:
+              - link "IBM & AI Agents Bootcamp" [ref=e388] [cursor=pointer]:
+                - /url: /etkinlik/53
+              - text: atolye
+            - generic "Online Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni 'ni okuduğumu ve anladığımı beyan ederim. * Kişisel verilerimin, Aydınlatma Metni'nde belirtilen amaçlar kapsamında yurt dışına aktarılmasına ilişkin Açık Rıza Metni 'ni okudum ve onay veriyorum. * Görsel ve işitsel kayıtlarımın sosyal medya ve tanıtım amaçlı paylaşılmasına ilişkin Açık Rıza Metni 'ni okudum ve onaylıyorum. Ticari elektronik ileti gönderilmesine ilişkin Açık Rıza Metni 'ni okudum; e-posta, SMS ve diğer elektronik iletişim kanalları aracılığıyla tarafıma ticari ileti gönderilmesine açık rıza veriyorum. Şimdi" [ref=e390]: Online Kişisel Veril…
+          - generic [ref=e391]:
+            - generic [ref=e392]:
+              - link "Akbank Fellowship 2026" [ref=e393] [cursor=pointer]:
+                - /url: /etkinlik/38
+              - text: diger
+            - generic "Online" [ref=e395]
+          - generic [ref=e396]:
+            - generic [ref=e397]:
+              - link "Veri Bilimi ve Yapay Zeka Eğitimi" [ref=e398] [cursor=pointer]:
+                - /url: /etkinlik/22
+              - text: bootcamp
+            - generic "Online" [ref=e400]
+        - generic [ref=e401]:
+          - paragraph [ref=e402]: Let us know if there's an event you'd like added.
+          - link "Add Event" [ref=e403] [cursor=pointer]:
+            - /url: /etkinlik-talep
+    - contentinfo [ref=e404]:
+      - generic [ref=e405]:
+        - generic [ref=e406]:
+          - generic [ref=e407]:
+            - generic [ref=e408]: TechEventRadar
+            - paragraph [ref=e409]: Follow Turkey's tech events, hackathons, and free trainings in one place.
+            - generic [ref=e410]:
+              - textbox "Your email" [ref=e411]
+              - button "Subscribe" [ref=e412] [cursor=pointer]
+            - button " Turn on browser notifications" [ref=e414] [cursor=pointer]:
+              - generic [ref=e415]: 
+              - text: Turn on browser notifications
+          - generic [ref=e416]:
+            - generic [ref=e417]: Pages
+            - link "Home" [ref=e418] [cursor=pointer]:
+              - /url: /
+            - link "Free Trainings" [ref=e419] [cursor=pointer]:
+              - /url: /egitim-kaynaklari
+            - link "Feedback" [ref=e420] [cursor=pointer]:
+              - /url: /oneri-sikayet
+            - link "Add Event" [ref=e421] [cursor=pointer]:
+              - /url: /etkinlik-talep
+            - link "Content Takedown Request" [ref=e422] [cursor=pointer]:
+              - /url: /oneri-sikayet?tip=kaldirma
+          - generic [ref=e423]:
+            - generic [ref=e424]: Sources
+            - link "Kodluyoruz" [ref=e425] [cursor=pointer]:
+              - /url: https://www.kodluyoruz.org
+            - link "Anbean" [ref=e426] [cursor=pointer]:
+              - /url: https://anbeankampus.co
+            - link "Akbank Gençlik Akademisi" [ref=e427] [cursor=pointer]:
+              - /url: https://www.akbanklab.com/tr/genc-akbanklilar
+            - link "Pupilica" [ref=e428] [cursor=pointer]:
+              - /url: https://pupilica.com
+            - link "Tech Istanbul" [ref=e429] [cursor=pointer]:
+              - /url: https://tech.istanbul/etkinlikler
+            - link "Patika.dev" [ref=e430] [cursor=pointer]:
+              - /url: https://www.patika.dev/bootcamp
+            - link "Komünite" [ref=e431] [cursor=pointer]:
+              - /url: https://komunite.com.tr/etkinlikler
+            - link "Youthall" [ref=e432] [cursor=pointer]:
+              - /url: https://www.youthall.com/tr/etkinlikler/
+            - link "TechCareer.net" [ref=e433] [cursor=pointer]:
+              - /url: https://www.techcareer.net/events
+            - link "Coderspace" [ref=e434] [cursor=pointer]:
+              - /url: https://coderspace.io/etkinlikler
+          - generic [ref=e435]:
+            - generic [ref=e436]: footer.followHeading
+            - link "GitHub" [ref=e437] [cursor=pointer]:
+              - /url: https://github.com/farukerdem34/eventradar.dev
+            - link "Email" [ref=e438] [cursor=pointer]:
+              - /url: mailto:faruk.omer.erdem@proton.me
+            - link "Telegram Channel" [ref=e439] [cursor=pointer]:
+              - /url: https://t.me/eventradar_tr
+              - text: Telegram
+            - link "RSS Feed" [ref=e440] [cursor=pointer]:
+              - /url: /api/events/rss
+              - text: RSS
+        - paragraph [ref=e442]: © 2026 TechEventRadar — an open-source community project
+        - paragraph [ref=e444]:
+          - text: "Photographs:"
+          - link "Colin" [ref=e445] [cursor=pointer]:
+            - /url: https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg
+          - text: (CC BY-SA 4.0, Wikimedia Commons)
+  - button "Accessibility settings" [ref=e446] [cursor=pointer]

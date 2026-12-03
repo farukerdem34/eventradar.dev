@@ -169,6 +169,7 @@ class EventService:
         self,
         query: str,
         active_only: bool = True,
+        tags: list[str] | None = None,
         offset: int = 0,
         limit: int = 50,
     ) -> tuple[List[Event], int]:
@@ -176,12 +177,16 @@ class EventService:
 
         Supports: free text, title: X, location: X, tags: X, source: X, date > / < YYYY-MM-DD
         """
-        from sqlalchemy import and_, text
+        from sqlalchemy import and_
         from datetime import datetime as dt
 
         base_query = self.db.query(Event)
         if active_only:
             base_query = base_query.filter(*visible_event_filter())
+
+        # Filter by tags if provided
+        if tags:
+            base_query = base_query.filter(Event.tags.any(Tag.name.in_(tags)))
 
         # Parse query into conditions
         conditions = []

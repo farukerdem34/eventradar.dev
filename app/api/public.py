@@ -103,6 +103,7 @@ async def get_events(
             events, total_count = event_service.search_events(
                 query=q.strip(),
                 active_only=active_only,
+                tags=tags,
                 offset=offset,
                 limit=page_size,
             )

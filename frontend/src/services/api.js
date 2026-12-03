@@ -39,13 +39,23 @@ api.interceptors.response.use(
 
 // Public API endpoints (converted from Flask routes)
 export const publicAPI = {
-  // Get events with pagination and search
-  getEvents: (activeOnly = true, page = 1, pageSize = 50, q = '') =>
-    api.get(`/events?active_only=${activeOnly}&page=${page}&page_size=${pageSize}${q ? '&q=' + encodeURIComponent(q) : ''}`),
+  // Get events with pagination, search, and tag filtering
+  getEvents: (activeOnly = true, page = 1, pageSize = 50, q = '', tags = null) => {
+    const params = new URLSearchParams({
+      active_only: activeOnly.toString(),
+      page: page.toString(),
+      page_size: pageSize.toString(),
+    })
+    if (q) params.set('q', q)
+    if (tags && tags.length > 0) {
+      tags.forEach(tag => params.append('tags', tag))
+    }
+    return api.get(`/events?${params.toString()}`)
+  },
 
   // Client-side filters and calendar need the entire active catalog.
-  getAllEvents: async (activeOnly = true) => {
-    const first = await publicAPI.getEvents(activeOnly, 1, 200)
+  getAllEvents: async (activeOnly = true, tags = null) => {
+    const first = await publicAPI.getEvents(activeOnly, 1, 200, '', tags)
     const events = [...first.data.events]
     const pages = first.data.total_pages || 1
 
@@ -53,7 +63,7 @@ export const publicAPI = {
     if (pages > 1) {
       const pagePromises = []
       for (let page = 2; page <= pages; page += 1) {
-        pagePromises.push(publicAPI.getEvents(activeOnly, page, 200))
+        pagePromises.push(publicAPI.getEvents(activeOnly, page, 200, '', tags))
       }
       const responses = await Promise.all(pagePromises)
       for (const response of responses) {

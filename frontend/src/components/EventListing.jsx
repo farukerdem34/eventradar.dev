@@ -22,6 +22,7 @@ const EventListing = ({
   emptyStateText,
   searchTerm: controlledSearchTerm,
   onSearchTermChange,
+  initialTags,
 }) => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -43,8 +44,8 @@ const EventListing = ({
   }, [searchTerm, page, pageSize, setSearchParams])
 
   const { data: eventsData, isLoading, error } = useQuery(
-    ['events', searchTerm, page, pageSize],
-    () => publicAPI.getEvents(true, page, pageSize, searchTerm),
+    ['events', searchTerm, page, pageSize, initialTags],
+    () => publicAPI.getEvents(true, page, pageSize, searchTerm, initialTags),
     { keepPreviousData: true }
   )
 
