@@ -68,7 +68,7 @@ def parse_patika_events(html: str) -> list[dict]:
 
 def scrape_patika_events() -> list[dict]:
     try:
-        response = requests.get(LIST_URL, timeout=30, headers=HEADERS)
+        response = requests.get(LIST_URL, timeout=20, headers=HEADERS)
         response.raise_for_status()
         # The server sends text/html without a charset; requests would guess
         # ISO-8859-1 and the Turkish markers below would never match.

@@ -25,7 +25,7 @@ def _fetch_event_details(detail_url: str) -> dict:
     """
     result: dict = {"date": None, "description": None}
     try:
-        response = requests.get(detail_url, timeout=15)
+        response = requests.get(detail_url, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException:
         return result

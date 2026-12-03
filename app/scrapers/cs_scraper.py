@@ -164,7 +164,7 @@ def parse_coderspace_events(
 
 def scrape_coderspace_events() -> List[Dict[str, Any]]:
     try:
-        response = requests.get(LIST_URL, timeout=30, headers=HEADERS)
+        response = requests.get(LIST_URL, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
         return parse_coderspace_events(response.text)

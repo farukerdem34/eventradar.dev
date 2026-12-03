@@ -66,7 +66,7 @@ def _to_event(fields: dict[str, str]) -> dict | None:
 
 def scrape_komunite_events() -> list[dict]:
     try:
-        response = requests.get(FEED_URL, timeout=30, headers=HEADERS)
+        response = requests.get(FEED_URL, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
         return parse_komunite_events(response.text)

@@ -156,13 +156,13 @@ def parse_youthall_detail_dates(html: str):
 
 def scrape_youthall_events() -> list[dict]:
     try:
-        response = requests.get(LIST_URL, timeout=30, headers=HEADERS)
+        response = requests.get(LIST_URL, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
         events = parse_youthall_events(response.text)
         for event in events:
             try:
-                detail = requests.get(event["url"], timeout=15, headers=HEADERS)
+                detail = requests.get(event["url"], timeout=20, headers=HEADERS)
                 detail.raise_for_status()
                 detail.encoding = "utf-8"
                 start, deadline = parse_youthall_detail_dates(detail.text)

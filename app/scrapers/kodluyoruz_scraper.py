@@ -10,7 +10,7 @@ def _fetch_program_description(detail_url: str) -> str | None:
     """Program detay sayfasındaki gerçek açıklamayı çeker (liste sayfasındaki
     '.program-format' alanı sadece 'Ücretsiz' gibi bir etikettir, açıklama değil)."""
     try:
-        response = requests.get(detail_url, timeout=15)
+        response = requests.get(detail_url, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException:
         return None
@@ -41,7 +41,7 @@ def scrape_kodluyoruz_events() -> List[Dict[str, Any]]:
     - ``image_url`` (str | None): URL of the program thumbnail image
     """
     try:
-        response = requests.get(URL, timeout=30)
+        response = requests.get(URL, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException as e:
         print(f"Kodluyoruz: network error: {e}")
