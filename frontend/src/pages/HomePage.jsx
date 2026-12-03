@@ -72,12 +72,41 @@ const HomePage = () => {
             <p className="lead">{t('home.hero.subtitle')}</p>
           </div>
 
-          <div className="hero-search">
+          <div className="hero-search" style={{ position: 'relative' }}>
             <input
+              ref={searchInputRef}
               type="text"
               placeholder={t('home.hero.searchPlaceholder')}
               value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
+              onChange={e => {
+                setSearchTerm(e.target.value)
+                const newSuggestions = getSuggestions(e.target.value, e.target.selectionStart, availableFields)
+                setSuggestions(newSuggestions)
+                setShowDropdown(newSuggestions.length > 0)
+                setSelectedIndex(-1)
+              }}
+              onKeyDown={e => {
+                if (e.key === 'ArrowDown') {
+                  e.preventDefault()
+                  setSelectedIndex(prev => Math.min(prev + 1, suggestions.length - 1))
+                } else if (e.key === 'ArrowUp') {
+                  e.preventDefault()
+                  setSelectedIndex(prev => Math.max(prev - 1, -1))
+                } else if (e.key === 'Tab' || e.key === 'Enter') {
+                  if (selectedIndex >= 0 && suggestions[selectedIndex]) {
+                    e.preventDefault()
+                    handleSelectSuggestion(suggestions[selectedIndex])
+                  }
+                } else if (e.key === 'Escape') {
+                  setShowDropdown(false)
+                }
+              }}
+            />
+            <AutocompleteDropdown
+              suggestions={suggestions}
+              selectedIndex={selectedIndex}
+              onSelect={handleSelectSuggestion}
+              visible={showDropdown}
             />
           </div>
 
