@@ -35,7 +35,7 @@ class AnalyticsService:
     def __init__(self, db: Session):
         self.db = db
 
-    def log_request(self, path: str, method: str, ip: str, user_agent: str):
+    def log_request(self, path: str, method: str, ip: str | None, user_agent: str | None):
         log = TrafficLog(
             path=path[:255],
             method=method,
