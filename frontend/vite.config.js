@@ -11,27 +11,27 @@ export default defineConfig({
     allowedHosts: ['eventradar.dev', 'www.eventradar.dev'],
     proxy: {
       '^/(events/|kategoriler(?:/|$)|sehirler(?:/|$)|robots\\.txt$)': {
-        target: process.env.VITE_PREVIEW_API_TARGET || 'http://backend:8000',
+        target: process.env.VITE_API_TARGET || 'http://backend:8000',
         changeOrigin: true,
         secure: false,
       },
       '/api': {
-        target: 'http://backend:8000',
+        target: process.env.VITE_API_TARGET || 'http://backend:8000',
         changeOrigin: true,
         secure: false,
       },
       '/sitemap.xml': {
-        target: 'http://backend:8000',
+        target: process.env.VITE_API_TARGET || 'http://backend:8000',
         changeOrigin: true,
         secure: false,
       },
       '/media': {
-        target: 'http://backend:8000',
+        target: process.env.VITE_API_TARGET || 'http://backend:8000',
         changeOrigin: true,
         secure: false,
       },
       '/health': {
-        target: 'http://backend:8000',
+        target: process.env.VITE_API_TARGET || 'http://backend:8000',
         changeOrigin: true,
         secure: false,
       }
