@@ -26,6 +26,12 @@ class FixedWindowRateLimiter:
     """Bounded, per-process limiter for low-volume endpoints.
 
     The name is historical: counting is a sliding window, not a fixed one.
+
+    Limitation: this limiter is per-process only. With multiple backend containers
+    or multiple gunicorn workers, each process has its own counter. A client can
+    bypass the limit by hitting different processes. For shared state across
+    processes, use Redis or a similar shared store. Current deployment uses a
+    single container, so this is not an issue yet.
     """
 
     def __init__(
