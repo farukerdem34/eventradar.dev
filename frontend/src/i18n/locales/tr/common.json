@@ -101,7 +101,13 @@
     "noEventsFound": "Etkinlik bulunamadı",
     "clearFilters": "Filtreleri Temizle",
     "ctaHeading": "Bir etkinlik mi kaçırdık?",
-    "ctaText": "Eklenmesini istediğiniz bir etkinlik varsa bize bildirin."
+    "ctaText": "Eklenmesini istediğiniz bir etkinlik varsa bize bildirin.",
+    "eventsPerPage": "Sayfa başına etkinlik",
+    "totalEvents": "toplam etkinlik",
+    "previousPage": "Önceki",
+    "nextPage": "Sonraki",
+    "noResults": "Sonuç bulunamadı. Arama kriterlerinizi değiştirmeyi deneyin.",
+    "clearSearch": "Aramayı Temizle"
   },
   "landing": {
     "hackathonlar": {

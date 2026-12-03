@@ -103,7 +103,13 @@
     "noEventsFound": "No events found",
     "clearFilters": "Clear Filters",
     "ctaHeading": "Did we miss an event?",
-    "ctaText": "Let us know if there's an event you'd like added."
+    "ctaText": "Let us know if there's an event you'd like added.",
+    "eventsPerPage": "Events per page",
+    "totalEvents": "total events",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "noResults": "No results found. Try changing your search criteria.",
+    "clearSearch": "Clear Search"
   },
   "landing": {
     "hackathonlar": {
