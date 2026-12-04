@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import useSources from '../hooks/useSources'
 import { publicAPI } from '../services/api'
+import { buildApiUrl } from '../utils/apiUrl'
 import { getErrorMessage } from '../utils/errorMessage'
 import PushNotificationToggle from './PushNotificationToggle'
 
@@ -110,7 +111,7 @@ const Footer = () => {
             <a href="https://t.me/eventradar_tr" target="_blank" rel="noopener noreferrer" aria-label={t('footer.telegramAria')}>
               Telegram
             </a>
-            <a href="/api/events/rss" target="_blank" rel="noopener noreferrer" aria-label={t('footer.rssAria')}>
+            <a href={buildApiUrl('/events/rss')} target="_blank" rel="noopener noreferrer" aria-label={t('footer.rssAria')}>
               RSS
             </a>
           </div>

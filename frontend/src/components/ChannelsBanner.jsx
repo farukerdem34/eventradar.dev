@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { buildApiUrl } from '../utils/apiUrl'
 
 const focusFooterEmail = (e) => {
   e.preventDefault()
@@ -38,7 +39,7 @@ const CHANNELS = (t) => [
     label: t('channelsBanner.rss.label'),
     desc: t('channelsBanner.rss.desc'),
     action: t('channelsBanner.rss.action'),
-    href: '/api/events/rss',
+    href: buildApiUrl('/events/rss'),
     external: true,
   },
 ]
