@@ -21,6 +21,8 @@ coverage.xml
 .hallmark
 frontend
 tests
+scripts
+app/scrapers
 docs
 instance
 logs

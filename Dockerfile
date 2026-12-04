@@ -19,9 +19,8 @@ RUN groupadd --system --gid 10001 app \
 COPY alembic/ alembic/
 COPY alembic.ini .
 COPY app/ app/
-COPY scripts/ scripts/
 
-RUN chmod -R a+rX /app/alembic /app/alembic.ini /app/app /app/scripts
+RUN chmod -R a+rX /app/alembic /app/alembic.ini /app/app
 
 USER app
 ENV HOME=/home/app
