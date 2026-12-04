@@ -4,6 +4,7 @@ import { useQuery } from 'react-query'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { publicAPI } from '../services/api'
+import { buildApiUrl } from '../utils/apiUrl'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
 import { TAG_STYLES } from '../components/TagBadge'
@@ -104,7 +105,7 @@ const CalendarPage = () => {
         <p className="text-muted" style={{ maxWidth: '640px' }}>
           {t('calendar.subtitle')}
         </p>
-        <a href="/api/events/calendar.ics" className="filter-toggle">
+        <a href={buildApiUrl('/events/calendar.ics')} className="filter-toggle">
           {i18n.language.startsWith('tr') ? 'Takvime abone ol (ICS)' : 'Subscribe to calendar (ICS)'}
         </a>
       </div>

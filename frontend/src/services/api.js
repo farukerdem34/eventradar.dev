@@ -1,9 +1,10 @@
+import { API_BASE_URL } from '../utils/apiUrl'
 import { getStored, removeStored } from '../utils/storage'
 import axios from 'axios'
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
