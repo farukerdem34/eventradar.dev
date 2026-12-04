@@ -13,39 +13,39 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/api/:path*"
+      "destination": "https://eventradar-dev.onrender.com/api/:path*"
     },
     {
       "source": "/events/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/events/:path*"
+      "destination": "https://eventradar-dev.onrender.com/events/:path*"
     },
     {
       "source": "/kategoriler/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/kategoriler/:path*"
+      "destination": "https://eventradar-dev.onrender.com/kategoriler/:path*"
     },
     {
       "source": "/kategoriler",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/kategoriler"
+      "destination": "https://eventradar-dev.onrender.com/kategoriler"
     },
     {
       "source": "/sehirler/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sehirler/:path*"
+      "destination": "https://eventradar-dev.onrender.com/sehirler/:path*"
     },
     {
       "source": "/sehirler",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sehirler"
+      "destination": "https://eventradar-dev.onrender.com/sehirler"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sitemap.xml"
+      "destination": "https://eventradar-dev.onrender.com/sitemap.xml"
     },
     {
       "source": "/robots.txt",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/robots.txt"
+      "destination": "https://eventradar-dev.onrender.com/robots.txt"
     },
     {
       "source": "/health",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/health"
+      "destination": "https://eventradar-dev.onrender.com/health"
     },
     {
       "source": "/(.*)",
