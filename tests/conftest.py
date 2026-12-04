@@ -4,6 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")  # never let a developer .env point tests at a real DB
 os.environ.setdefault("ALLOW_INSECURE_DEFAULTS", "true")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-that-is-at-least-32-chars")
 os.environ.setdefault("ADMIN_USERNAME", "testadmin")

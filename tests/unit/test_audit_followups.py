@@ -283,7 +283,7 @@ def test_seo_does_not_invent_price_availability_or_missing_location(test_db):
 
 def test_ci_uses_image_constraints():
     root = Path(__file__).resolve().parents[2]
-    for name in ("test.yml", "deploy.yml"):
+    for name in ("daily_scrape.yml",):
         workflow = (root / ".github/workflows" / name).read_text()
         install = next(
             line
