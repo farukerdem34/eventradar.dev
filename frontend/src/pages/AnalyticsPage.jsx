@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { adminAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { AdminAnalyticsSkeleton } from '../components/Skeletons'
 import AdminNav from '../components/admin/AdminNav'
 import { useAuth } from '../contexts/AuthContext'
 
@@ -30,9 +30,9 @@ const AnalyticsPage = () => {
     }
   }, [isAuthenticated])
 
-  if (authLoading) return <LoadingSpinner />
+  if (authLoading) return <AdminAnalyticsSkeleton />
   if (!isAuthenticated) return <Navigate to="/admin/login" replace />
-  if (dataLoading) return <LoadingSpinner />
+  if (dataLoading) return <AdminAnalyticsSkeleton />
 
   return (
     <div className="container admin-page">

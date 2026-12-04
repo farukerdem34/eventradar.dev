@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useQuery } from 'react-query'
 import { useAuth } from '../contexts/AuthContext'
 import { adminAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { AdminDashboardSkeleton } from '../components/Skeletons'
 import ErrorMessage from '../components/ErrorMessage'
 import AdminNav from '../components/admin/AdminNav'
 import EventManagement from '../components/admin/EventManagement'
@@ -41,7 +41,7 @@ const AdminDashboard = () => {
   }
 
   if (eventsLoading || announcementsLoading || suggestionsLoading || requestsLoading) {
-    return <LoadingSpinner message="Dashboard yükleniyor..." />
+    return <AdminDashboardSkeleton />
   }
 
   if (eventsError) {

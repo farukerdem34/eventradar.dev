@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-hot-toast'
 import { adminAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { AdminNotificationSkeleton } from '../components/Skeletons'
 import AdminNav from '../components/admin/AdminNav'
 import { useAuth } from '../contexts/AuthContext'
 
@@ -32,7 +32,7 @@ const NotificationPage = () => {
     }
   }, [isAuthenticated])
 
-  if (authLoading) return <LoadingSpinner />
+  if (authLoading) return <AdminNotificationSkeleton />
   if (!isAuthenticated) return <Navigate to="/admin/login" replace />
 
   const onSubmit = async (data) => {
@@ -58,7 +58,7 @@ const NotificationPage = () => {
     }
   }
 
-  if (dataLoading) return <LoadingSpinner />
+  if (dataLoading) return <AdminNotificationSkeleton />
 
   return (
     <div className="container admin-page">

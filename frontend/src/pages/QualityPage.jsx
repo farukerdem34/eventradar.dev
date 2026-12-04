@@ -1,14 +1,14 @@
 import React from 'react'
 import { useQuery } from 'react-query'
 import { adminAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { AdminQualitySkeleton } from '../components/Skeletons'
 import ErrorMessage from '../components/ErrorMessage'
 import AdminNav from '../components/admin/AdminNav'
 
 const QualityPage = () => {
   const { data, isLoading, error } = useQuery('source-quality', adminAPI.getDataQuality)
 
-  if (isLoading) return <LoadingSpinner message="Kalite metrikleri yükleniyor..." />
+  if (isLoading) return <AdminQualitySkeleton />
   if (error) return <ErrorMessage message="Kalite metrikleri yüklenemedi." />
 
   const payload = data?.data || {}
