@@ -1,0 +1,79 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/events",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/api/:path*"
+    },
+    {
+      "source": "/events/:path*",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/events/:path*"
+    },
+    {
+      "source": "/kategoriler/:path*",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/kategoriler/:path*"
+    },
+    {
+      "source": "/kategoriler",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/kategoriler"
+    },
+    {
+      "source": "/sehirler/:path*",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sehirler/:path*"
+    },
+    {
+      "source": "/sehirler",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sehirler"
+    },
+    {
+      "source": "/media/thumbnails/:path*",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/media/thumbnails/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/robots.txt"
+    },
+    {
+      "source": "/health",
+      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/health"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
