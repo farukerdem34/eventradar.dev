@@ -3,10 +3,8 @@ FROM python:3.11-slim
 WORKDIR /app
 
 # Minimal OS dependencies (no Chrome/Chromium):
-# - fonts-liberation: required by app/services/image_pipeline.py for Turkish card rendering
 # - ca-certificates: TLS roots for outbound HTTPS (Supabase, SMTP, Telegram, etc.)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    fonts-liberation \
     ca-certificates \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
@@ -14,11 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements-web.txt constraints.txt ./
 RUN pip install --no-cache-dir -r requirements-web.txt -c constraints.txt
 
-# Run as an unprivileged user; only HOME and /app/data (thumbnails) are writable.
+# Run as an unprivileged user.
 RUN groupadd --system --gid 10001 app \
-    && useradd --system --uid 10001 --gid app --create-home --home-dir /home/app --shell /usr/sbin/nologin app \
-    && mkdir -p /app/data/thumbnails \
-    && chown -R app:app /app/data
+    && useradd --system --uid 10001 --gid app --create-home --home-dir /home/app --shell /usr/sbin/nologin app
 
 COPY alembic/ alembic/
 COPY alembic.ini .

@@ -36,10 +36,6 @@
       "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sehirler"
     },
     {
-      "source": "/media/thumbnails/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/media/thumbnails/:path*"
-    },
-    {
       "source": "/sitemap.xml",
       "destination": "https://YOUR-RENDER-BACKEND.onrender.com/sitemap.xml"
     },
