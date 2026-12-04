@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import LoadingSpinner from './components/LoadingSpinner'
+import { PageShellSkeleton } from './components/Skeletons'
 import ErrorBoundary from './components/ErrorBoundary'
 import ScrollToTop from './components/ScrollToTop'
 import { useAuth } from './contexts/AuthContext'
@@ -44,7 +44,7 @@ const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth()
 
   if (loading) {
-    return <LoadingSpinner message="Yükleniyor..." />
+    return <PageShellSkeleton label="Yükleniyor..." />
   }
 
   if (!isAuthenticated) {
@@ -64,7 +64,7 @@ function App() {
               <ScrollToTop />
               <Header />
               <main className="flex-grow-1">
-                <Suspense fallback={<LoadingSpinner />}>
+                <Suspense fallback={<PageShellSkeleton />}>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/etkinlik/:id" element={<EventDetailPage />} />

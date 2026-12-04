@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { publicAPI } from '../services/api'
 import { buildApiUrl } from '../utils/apiUrl'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { CalendarSkeleton } from '../components/Skeletons'
 import ErrorMessage from '../components/ErrorMessage'
 import { TAG_STYLES } from '../components/TagBadge'
 import { setPageSEO } from '../utils/seo'
@@ -76,7 +76,7 @@ const CalendarPage = () => {
     return map
   }, [eventsData])
 
-  if (isLoading) return <LoadingSpinner />
+  if (isLoading) return <CalendarSkeleton />
   if (error) return <ErrorMessage message={t('eventListing.loadError')} />
 
   const grid = buildMonthGrid(cursor.year, cursor.month)

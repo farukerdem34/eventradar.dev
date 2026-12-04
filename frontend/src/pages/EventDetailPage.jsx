@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { tr } from 'date-fns/locale'
 import { publicAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { EventDetailSkeleton } from '../components/Skeletons'
 import ErrorMessage from '../components/ErrorMessage'
 import TagBadge from '../components/TagBadge'
 import ShareButtons from '../components/ShareButtons'
@@ -182,7 +182,7 @@ const EventDetailPage = () => {
     }
   }, [event, id, historical])
 
-  if (isLoading) return <LoadingSpinner />
+  if (isLoading) return <EventDetailSkeleton />
   if (error && error.response?.status !== 404) {
     return <ErrorMessage message={t('eventListing.loadError')} onRetry={refetch} />
   }

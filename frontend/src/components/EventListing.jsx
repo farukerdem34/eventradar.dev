@@ -3,7 +3,7 @@ import { useQuery } from 'react-query'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { publicAPI } from '../services/api'
-import LoadingSpinner from './LoadingSpinner'
+import { EventListingSkeleton } from './Skeletons'
 import ErrorMessage from './ErrorMessage'
 import SearchError from './SearchError'
 
@@ -49,7 +49,7 @@ const EventListing = ({
     { keepPreviousData: true }
   )
 
-  if (isLoading && !eventsData) return <LoadingSpinner />
+  if (isLoading && !eventsData) return <EventListingSkeleton />
   if (error) return <ErrorMessage message={t('eventListing.loadError')} />
 
   const events = eventsData?.data?.events || []

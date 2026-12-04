@@ -4,7 +4,7 @@ import { useQuery } from 'react-query'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 
-import LoadingSpinner from '../components/LoadingSpinner'
+import { BlogListSkeleton } from '../components/Skeletons'
 import { publicAPI } from '../services/api'
 import { setPageSEO, injectJsonLd } from '../utils/seo'
 import { useDateLocale } from '../hooks/useDateLocale'
@@ -45,7 +45,7 @@ const BlogPage = () => {
     })
   }, [data])
 
-  if (isLoading) return <LoadingSpinner />
+  if (isLoading) return <BlogListSkeleton />
 
   return (
     <div className="container py-5" style={{ maxWidth: 900 }}>
