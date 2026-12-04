@@ -1,48 +1,96 @@
 import React from 'react'
 import { useQuery } from 'react-query'
 import { adminAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { AdminQualitySkeleton } from '../components/Skeletons'
 import ErrorMessage from '../components/ErrorMessage'
+import AdminNav from '../components/admin/AdminNav'
 
 const QualityPage = () => {
   const { data, isLoading, error } = useQuery('source-quality', adminAPI.getDataQuality)
 
-  if (isLoading) return <LoadingSpinner message="Kalite metrikleri yükleniyor..." />
+  if (isLoading) return <AdminQualitySkeleton />
   if (error) return <ErrorMessage message="Kalite metrikleri yüklenemedi." />
 
   const payload = data?.data || {}
   const sources = payload.sources || []
 
   return (
-    <div className="container py-4">
-      <h1 className="h3 mb-4"><i className="fas fa-heartbeat me-2 text-info" />Kaynak Kalitesi</h1>
-      <div className="row g-3 mb-4">
-        <div className="col-md-6"><div className="card bg-card border-secondary p-3"><strong>{payload.total_events || 0}</strong><span className="text-muted"> Toplam etkinlik</span></div></div>
-        <div className="col-md-6"><div className="card bg-card border-secondary p-3"><strong>{payload.active_events || 0}</strong><span className="text-muted"> Aktif etkinlik</span></div></div>
+    <div className="container admin-page">
+      <AdminNav title="Kaynak Kalitesi" />
+
+      <div className="admin-stats-grid">
+        <div className="admin-stat-card">
+          <div className="admin-stat-value num">{payload.total_events || 0}</div>
+          <div className="admin-stat-label">Toplam etkinlik</div>
+        </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-value admin-stat-value--success num">{payload.active_events || 0}</div>
+          <div className="admin-stat-label">Aktif etkinlik</div>
+        </div>
       </div>
-      <div className="table-responsive">
-        <table className="table table-dark table-hover align-middle">
-          <thead><tr><th>Kaynak</th><th>Başarı</th><th>Tamlık</th><th>Aktif / Toplam</th><th>Eksikler</th><th>Son durum</th></tr></thead>
-          <tbody>
-            {sources.map(source => (
-              <tr key={source.key}>
-                <td><strong>{source.source}</strong></td>
-                <td>{source.success_rate_percent == null ? 'Veri yok' : `%${source.success_rate_percent}`}</td>
-                <td>%{source.completeness_percent}</td>
-                <td>{source.active_events} / {source.total_events}</td>
-                <td className="small"><span>Tarih {source.missing_date}</span>{' · '}<span>Konum {source.missing_location}</span>{' · '}<span>Açıklama {source.missing_description}</span></td>
-                <td>
-                  <span className={`badge ${source.last_status === 'success' ? 'bg-success' : source.last_status === 'failed' ? 'bg-danger' : 'bg-secondary'}`}>
-                    {source.last_status || 'Henüz çalışmadı'}
-                  </span>
-                  {source.consecutive_failures > 0 && <div className="small text-danger mt-1">{source.consecutive_failures} ardışık hata</div>}
-                  {source.last_error && <div className="small text-muted mt-1">{source.last_error}</div>}
-                </td>
+
+      <section className="admin-panel">
+        <div className="admin-panel-head">
+          <h2 className="admin-panel-title">Kaynak Bazlı Kalite Metrikleri</h2>
+        </div>
+        <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Kaynak</th>
+                <th>Başarı</th>
+                <th>Tamlık</th>
+                <th>Aktif / Toplam</th>
+                <th>Eksikler</th>
+                <th>Son durum</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {sources.map(source => (
+                <tr key={source.key}>
+                  <td><strong>{source.source}</strong></td>
+                  <td className="num">
+                    {source.success_rate_percent == null ? 'Veri yok' : `%${source.success_rate_percent}`}
+                  </td>
+                  <td className="num">%{source.completeness_percent}</td>
+                  <td className="num">{source.active_events} / {source.total_events}</td>
+                  <td>
+                    <div className="admin-missing-list fs-sm">
+                      <span>Tarih {source.missing_date}</span>
+                      <span>Konum {source.missing_location}</span>
+                      <span>Açıklama {source.missing_description}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span
+                      className={`admin-badge ${
+                        source.last_status === 'success'
+                          ? 'admin-badge--success'
+                          : source.last_status === 'failed'
+                            ? 'admin-badge--error'
+                            : ''
+                      }`}
+                    >
+                      {source.last_status || 'Henüz çalışmadı'}
+                    </span>
+                    {source.consecutive_failures > 0 && (
+                      <div className="field-error mt-2">{source.consecutive_failures} ardışık hata</div>
+                    )}
+                    {source.last_error && (
+                      <div className="text-muted fs-sm mt-2">{source.last_error}</div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {sources.length === 0 && (
+                <tr>
+                  <td colSpan="6" className="admin-empty">Henüz kaynak verisi bulunmuyor.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   )
 }

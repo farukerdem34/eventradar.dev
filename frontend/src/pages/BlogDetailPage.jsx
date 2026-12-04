@@ -4,7 +4,7 @@ import { useQuery } from 'react-query'
 import { useTranslation } from 'react-i18next'
 import ReactMarkdown from 'react-markdown'
 
-import LoadingSpinner from '../components/LoadingSpinner'
+import { BlogDetailSkeleton } from '../components/Skeletons'
 import { publicAPI } from '../services/api'
 import { setPageSEO } from '../utils/seo'
 
@@ -47,7 +47,7 @@ const BlogDetailPage = () => {
     }
   }, [post])
 
-  if (isLoading) return <LoadingSpinner />
+  if (isLoading) return <BlogDetailSkeleton />
   if (error || !post) return <div className="container py-5"><h1>{t('blog.notFound')}</h1><Link to="/blog">{t('blog.backToBlog')}</Link></div>
 
   return (

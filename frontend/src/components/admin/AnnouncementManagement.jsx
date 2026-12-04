@@ -12,7 +12,6 @@ const AnnouncementManagement = ({ announcements }) => {
   const [editingAnnouncement, setEditingAnnouncement] = useState(null)
   const [showForm, setShowForm] = useState(false)
 
-  // Delete announcement mutation
   const deleteMutation = useMutation(adminAPI.deleteAnnouncement, {
     onSuccess: () => {
       queryClient.invalidateQueries('admin-announcements')
@@ -44,74 +43,70 @@ const AnnouncementManagement = ({ announcements }) => {
 
   return (
     <div>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h3 className="h4 mb-0">Duyuru Yönetimi</h3>
-        <button
-          className="btn btn-primary"
-          onClick={() => setShowForm(true)}
-        >
-          <i className="fas fa-plus me-2"></i>
-          Yeni Duyuru
-        </button>
-      </div>
-
-      {/* Announcements Table */}
-      <div className="card">
-        <div className="card-body">
-          {announcements.length === 0 ? (
-            <div className="text-center py-4">
-              <i className="fas fa-bullhorn fa-3x text-muted mb-3"></i>
-              <h5 className="text-muted">Henüz duyuru bulunmuyor</h5>
-              <p className="text-muted">İlk duyuruyu eklemek için yukarıdaki butona tıklayın.</p>
-            </div>
-          ) : (
-            <div className="table-responsive">
-              <table className="table table-hover">
-                <thead>
-                  <tr>
-                    <th>Başlık</th>
-                    <th>Mesaj</th>
-                    <th>Oluşturulma Tarihi</th>
-                    <th>İşlemler</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {announcements.map((announcement) => (
-                    <tr key={announcement.id}>
-                      <td>
-                        <strong>{announcement.title}</strong>
-                      </td>
-                      <td>
-                        <div className="text-muted">
-                          {announcement.message.length > 100 
-                            ? `${announcement.message.substring(0, 100)}...`
-                            : announcement.message
-                          }
-                        </div>
-                      </td>
-                      <td>{formatDate(announcement.created_at)}</td>
-                      <td>
-                        <div className="btn-group btn-group-sm">
-                          <button
-                            className="btn btn-outline-danger"
-                            onClick={() => handleDelete(announcement.id)}
-                            title="Sil"
-                          >
-                            <i className="fas fa-trash"></i>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+      <section className="admin-panel">
+        <div className="admin-panel-head">
+          <h2 className="admin-panel-title">Duyuru Yönetimi</h2>
+          <button
+            type="button"
+            className="btn btn--primary"
+            style={{ minHeight: '40px', padding: 'var(--space-xs) var(--space-md)' }}
+            onClick={() => setShowForm(true)}
+          >
+            <i className="fas fa-plus" aria-hidden="true" />
+            <span>Yeni Duyuru</span>
+          </button>
         </div>
-      </div>
 
-      {/* Announcement Form Modal */}
+        {announcements.length === 0 ? (
+          <div className="admin-empty">
+            <p className="mb-1"><strong>Henüz duyuru bulunmuyor</strong></p>
+            <p className="fs-sm mb-0">İlk duyuruyu eklemek için yukarıdaki butona tıklayın.</p>
+          </div>
+        ) : (
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Başlık</th>
+                  <th>Mesaj</th>
+                  <th>Oluşturulma Tarihi</th>
+                  <th>İşlemler</th>
+                </tr>
+              </thead>
+              <tbody>
+                {announcements.map((announcement) => (
+                  <tr key={announcement.id}>
+                    <td>
+                      <strong>{announcement.title}</strong>
+                    </td>
+                    <td>
+                      <div className="text-muted">
+                        {announcement.message.length > 100
+                          ? `${announcement.message.substring(0, 100)}...`
+                          : announcement.message
+                        }
+                      </div>
+                    </td>
+                    <td className="num">{formatDate(announcement.created_at)}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="admin-btn-sm admin-btn-sm--danger"
+                        onClick={() => handleDelete(announcement.id)}
+                        title="Sil"
+                        aria-label={`Sil: ${announcement.title}`}
+                      >
+                        <i className="fas fa-trash" aria-hidden="true" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       {showForm && (
         <AnnouncementForm
           announcement={editingAnnouncement}
@@ -127,5 +122,3 @@ const AnnouncementManagement = ({ announcements }) => {
 }
 
 export default AnnouncementManagement
-
-

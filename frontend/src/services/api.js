@@ -1,9 +1,10 @@
+import { API_BASE_URL } from '../utils/apiUrl'
 import { getStored, removeStored } from '../utils/storage'
 import axios from 'axios'
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -158,16 +159,6 @@ export const adminAPI = {
 
   deleteEventRequest: (requestId) =>
     api.delete(`/admin/event-requests/${requestId}`),
-
-  // Scraper Control
-  getScraperlogs: (limit = 50) =>
-    api.get(`/admin/scrapers/logs?limit=${limit}`),
-
-  getScraperStatus: () =>
-    api.get('/admin/scrapers/status'),
-
-  triggerScraper: (source) =>
-    api.post(`/admin/scrapers/trigger?source=${source}`),
 
   // Notification Management
   getNotificationStats: () =>

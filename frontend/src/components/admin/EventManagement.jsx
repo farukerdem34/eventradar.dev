@@ -12,7 +12,6 @@ const EventManagement = ({ events }) => {
   const [editingEvent, setEditingEvent] = useState(null)
   const [showForm, setShowForm] = useState(false)
 
-  // Delete event mutation
   const deleteMutation = useMutation(adminAPI.deleteEvent, {
     onSuccess: () => {
       queryClient.invalidateQueries('admin-events')
@@ -50,91 +49,91 @@ const EventManagement = ({ events }) => {
 
   return (
     <div>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h3 className="h4 mb-0">Etkinlik Yönetimi</h3>
-        <button
-          className="btn btn-primary"
-          onClick={() => setShowForm(true)}
-        >
-          <i className="fas fa-plus me-2"></i>
-          Yeni Etkinlik
-        </button>
-      </div>
-
-      {/* Events Table */}
-      <div className="card">
-        <div className="card-body">
-          {events.length === 0 ? (
-            <div className="text-center py-4">
-              <i className="fas fa-calendar-times fa-3x text-muted mb-3"></i>
-              <h5 className="text-muted">Henüz etkinlik bulunmuyor</h5>
-              <p className="text-muted">İlk etkinliği eklemek için yukarıdaki butona tıklayın.</p>
-            </div>
-          ) : (
-            <div className="table-responsive">
-              <table className="table table-hover">
-                <thead>
-                  <tr>
-                    <th>Başlık</th>
-                    <th>Tarih</th>
-                    <th>Konum</th>
-                    <th>Kaynak</th>
-                    <th>Durum</th>
-                    <th>İşlemler</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {events.map((event) => (
-                    <tr key={event.id}>
-                      <td>
-                        <div>
-                          <strong>{event.title}</strong>
-                          {event.description && (
-                            <div className="text-muted small">
-                              {event.description.substring(0, 100)}…
-                            </div>
-                          )}
-                        </div>
-                      </td>
-                      <td>{formatDate(event.date)}</td>
-                      <td>{event.location || '-'}</td>
-                      <td>
-                        <span className="badge bg-secondary">{event.source}</span>
-                      </td>
-                      <td>
-                        <span className={`badge ${event.is_active ? 'bg-success' : 'bg-danger'}`}>
-                          {event.is_active ? 'Açık' : 'Kapalı'}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="btn-group btn-group-sm">
-                          <button
-                            className="btn btn-outline-primary"
-                            onClick={() => handleEdit(event)}
-                            title="Düzenle"
-                          >
-                            <i className="fas fa-edit"></i>
-                          </button>
-                          <button
-                            className="btn btn-outline-danger"
-                            onClick={() => handleDelete(event.id)}
-                            title="Sil"
-                          >
-                            <i className="fas fa-trash"></i>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+      <section className="admin-panel">
+        <div className="admin-panel-head">
+          <h2 className="admin-panel-title">Etkinlik Yönetimi</h2>
+          <button
+            type="button"
+            className="btn btn--primary"
+            style={{ minHeight: '40px', padding: 'var(--space-xs) var(--space-md)' }}
+            onClick={() => setShowForm(true)}
+          >
+            <i className="fas fa-plus" aria-hidden="true" />
+            <span>Yeni Etkinlik</span>
+          </button>
         </div>
-      </div>
 
-      {/* Event Form Modal */}
+        {events.length === 0 ? (
+          <div className="admin-empty">
+            <p className="mb-1"><strong>Henüz etkinlik bulunmuyor</strong></p>
+            <p className="fs-sm mb-0">İlk etkinliği eklemek için yukarıdaki butona tıklayın.</p>
+          </div>
+        ) : (
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Başlık</th>
+                  <th>Tarih</th>
+                  <th>Konum</th>
+                  <th>Kaynak</th>
+                  <th>Durum</th>
+                  <th>İşlemler</th>
+                </tr>
+              </thead>
+              <tbody>
+                {events.map((event) => (
+                  <tr key={event.id}>
+                    <td>
+                      <div>
+                        <strong>{event.title}</strong>
+                        {event.description && (
+                          <div className="text-muted fs-sm">
+                            {event.description.substring(0, 100)}…
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                    <td className="num">{formatDate(event.date)}</td>
+                    <td>{event.location || '-'}</td>
+                    <td>
+                      <span className="admin-badge">{event.source}</span>
+                    </td>
+                    <td>
+                      <span className={`admin-badge ${event.is_active ? 'admin-badge--success' : 'admin-badge--error'}`}>
+                        {event.is_active ? 'Açık' : 'Kapalı'}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="d-flex gap-2">
+                        <button
+                          type="button"
+                          className="admin-btn-sm"
+                          onClick={() => handleEdit(event)}
+                          title="Düzenle"
+                          aria-label={`Düzenle: ${event.title}`}
+                        >
+                          <i className="fas fa-edit" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          className="admin-btn-sm admin-btn-sm--danger"
+                          onClick={() => handleDelete(event.id)}
+                          title="Sil"
+                          aria-label={`Sil: ${event.title}`}
+                        >
+                          <i className="fas fa-trash" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       {showForm && (
         <EventForm
           event={editingEvent}
@@ -150,5 +149,3 @@ const EventManagement = ({ events }) => {
 }
 
 export default EventManagement
-
-

@@ -3,7 +3,7 @@ import { useQuery } from 'react-query'
 import { useTranslation } from 'react-i18next'
 import { formatDistanceToNow } from 'date-fns'
 import { publicAPI } from '../services/api'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { StatusContentSkeleton } from '../components/Skeletons'
 import { useDateLocale } from '../hooks/useDateLocale'
 
 const StatusPage = () => {
@@ -41,7 +41,7 @@ const StatusPage = () => {
             )}
           </div>
 
-          {isLoading && <LoadingSpinner />}
+          {isLoading && <StatusContentSkeleton />}
 
           {error && (
             <div style={{

@@ -9,7 +9,6 @@ import { getErrorMessage } from '../../utils/errorMessage'
 const SuggestionManagement = ({ suggestions }) => {
   const queryClient = useQueryClient()
 
-  // Delete suggestion mutation
   const deleteMutation = useMutation(adminAPI.deleteSuggestion, {
     onSuccess: () => {
       queryClient.invalidateQueries('admin-suggestions')
@@ -34,74 +33,65 @@ const SuggestionManagement = ({ suggestions }) => {
     }
   }
 
-  const getTypeColor = (type) => {
+  const getTypeBadgeClass = (type) => {
     switch (type) {
-      case 'öneri': return 'bg-success'
-      case 'şikayet': return 'bg-danger'
-      case 'hata_bildirimi': return 'bg-warning'
-      default: return 'bg-secondary'
+      case 'öneri': return 'admin-badge--success'
+      case 'şikayet': return 'admin-badge--error'
+      case 'hata_bildirimi': return 'admin-badge--warning'
+      default: return ''
     }
   }
 
   return (
-    <div>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h3 className="h4 mb-0">Öneri/Şikayet Yönetimi</h3>
-        <div className="text-muted">
-          <i className="fas fa-info-circle me-1"></i>
-          Toplam {suggestions.length} öneri/şikayet
-        </div>
+    <section className="admin-panel">
+      <div className="admin-panel-head">
+        <h2 className="admin-panel-title">Öneri/Şikayet Yönetimi</h2>
+        <span className="text-muted fs-sm num">Toplam {suggestions.length} öneri/şikayet</span>
       </div>
 
-      {/* Suggestions List */}
-      <div>
-        <div>
-          {suggestions.length === 0 ? (
-            <div className="text-center py-4">
-              <i className="fas fa-lightbulb fa-3x text-muted mb-3"></i>
-              <h5 className="text-muted">Henüz öneri/şikayet bulunmuyor</h5>
-              <p className="text-muted">Kullanıcılardan gelen öneri ve şikayetler burada görünecek.</p>
-            </div>
-          ) : (
-            <div className="row">
-              {suggestions.map((suggestion) => (
-                <div key={suggestion.id} className="col-md-6 mb-4">
-                  <div className="h-100" style={{ background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: '10px', overflow: 'hidden' }}>
-                    <div className="card-header d-flex justify-content-between align-items-center">
-                      <span className={`badge ${getTypeColor(suggestion.suggestion_type)}`}>
-                        {suggestion.suggestion_type}
-                      </span>
-                      <small className="text-muted">
-                        {formatDate(suggestion.created_at)}
-                      </small>
-                    </div>
-                    <div className="card-body">
-                      <h6 className="card-title">{suggestion.suggestion_title}</h6>
-                      <p className="card-text text-muted">
-                        {suggestion.suggestion_text}
-                      </p>
-                    </div>
-                    <div className="card-footer">
-                      <button
-                        className="btn btn-outline-danger btn-sm"
-                        onClick={() => handleDelete(suggestion.id)}
-                      >
-                        <i className="fas fa-trash me-1"></i>
-                        Sil
-                      </button>
-                    </div>
-                  </div>
+      <div className="admin-panel-body">
+        {suggestions.length === 0 ? (
+          <div className="admin-empty">
+            <p className="mb-1"><strong>Henüz öneri/şikayet bulunmuyor</strong></p>
+            <p className="fs-sm mb-0">Kullanıcılardan gelen öneri ve şikayetler burada görünecek.</p>
+          </div>
+        ) : (
+          <div className="admin-grid-2">
+            {suggestions.map((suggestion) => (
+              <article key={suggestion.id} className="admin-card">
+                <div className="admin-card-head">
+                  <span className={`admin-badge ${getTypeBadgeClass(suggestion.suggestion_type)}`}>
+                    {suggestion.suggestion_type}
+                  </span>
+                  <span className="text-muted fs-sm num">
+                    {formatDate(suggestion.created_at)}
+                  </span>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+                <div className="admin-card-body">
+                  <h3 style={{ fontSize: 'var(--text-md)', marginBottom: 'var(--space-xs)' }}>
+                    {suggestion.suggestion_title}
+                  </h3>
+                  <p className="text-muted fs-sm mb-0">
+                    {suggestion.suggestion_text}
+                  </p>
+                </div>
+                <div className="admin-card-foot">
+                  <button
+                    type="button"
+                    className="admin-btn-sm admin-btn-sm--danger"
+                    onClick={() => handleDelete(suggestion.id)}
+                  >
+                    <i className="fas fa-trash" aria-hidden="true" />
+                    <span>Sil</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 
 export default SuggestionManagement
-
-

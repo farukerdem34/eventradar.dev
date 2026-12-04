@@ -4,7 +4,7 @@ import { useQuery } from 'react-query'
 import { useTranslation } from 'react-i18next'
 import { publicAPI } from '../services/api'
 import EventCard from '../components/EventCard'
-import LoadingSpinner from '../components/LoadingSpinner'
+import { BootcampEventsSkeleton } from '../components/Skeletons'
 
 const SOURCES = [
   {
@@ -228,7 +228,7 @@ const BootcampRehberi = () => {
               {t('bootcampGuide.liveEventsIntro')}
             </p>
             {isLoading ? (
-              <LoadingSpinner />
+              <BootcampEventsSkeleton />
             ) : bootcampEvents.length > 0 ? (
               <div className="row g-4">
                 {bootcampEvents.map(event => (
