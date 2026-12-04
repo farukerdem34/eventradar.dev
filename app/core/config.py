@@ -1,3 +1,5 @@
+from urllib.parse import quote, unquote
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Union
 
@@ -5,12 +7,25 @@ from typing import List, Union
 def normalize_database_url(url: str) -> str:
     """Normalize PaaS database URLs for SQLAlchemy 2.0 compatibility.
 
-    Converts legacy ``postgres://`` schemes to ``postgresql://`` while
-    preserving query parameters such as ``sslmode=require`` for Supabase.
+    - Strips surrounding whitespace and accidental quotes.
+    - Converts legacy ``postgres://`` schemes to ``postgresql://``.
+    - Percent-encodes special characters in the password (e.g. ``@``, ``#``, ``/``)
+      idempotently so SQLAlchemy ``make_url`` never misparses the host/port.
     """
-    cleaned = url.strip()
+    cleaned = url.strip().strip("\"'")
     if cleaned.startswith("postgres://"):
-        return "postgresql://" + cleaned[len("postgres://") :]
+        cleaned = "postgresql://" + cleaned[len("postgres://") :]
+
+    if "://" in cleaned and not cleaned.startswith("sqlite:"):
+        scheme, rest = cleaned.split("://", 1)
+        if "@" in rest:
+            auth, host_part = rest.rsplit("@", 1)
+            if ":" in auth:
+                user, password = auth.split(":", 1)
+                if any(c in password for c in "@#/?:[] "):
+                    encoded_pw = quote(unquote(password), safe="")
+                    cleaned = f"{scheme}://{user}:{encoded_pw}@{host_part}"
+
     return cleaned
 
 
