@@ -97,6 +97,14 @@ SOURCE_CATALOG: tuple[SourceDefinition, ...] = (
         _lazy_runner("app.scrapers.komunite_scraper", "scrape_komunite_events"),
     ),
     SourceDefinition(
+        "instagram-kulupleri",
+        "Instagram Kulüpleri",
+        "https://www.instagram.com",
+        "static",
+        True,
+        _lazy_runner("app.scrapers.instagram_scraper", "scrape_instagram_events"),
+    ),
+    SourceDefinition(
         "youthall",
         "Youthall",
         "https://www.youthall.com/tr/etkinlikler/",

@@ -82,6 +82,8 @@ class EventResponse(EventBase):
     scraped_at: datetime
     city: Optional[str] = None
     attendance: Optional[str] = None
+    is_verified: bool = True
+    confidence: Optional[float] = None
     # Array of all sources where this event was found (for cross-source dedup)
     sources: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)

@@ -66,6 +66,20 @@ class Settings(BaseSettings):
     github_scrape_workflow: str = "daily_scrape.yml"
     github_scrape_ref: str = "main"
 
+    # OpenAI-compatible LLM (Instagram event extraction). Any compatible endpoint works.
+    llm_base_url: str = ""  # e.g. https://api.openai.com/v1 or http://localhost:11434/v1
+    llm_api_key: str = ""  # may be empty for local servers
+    llm_model: str = ""
+    llm_timeout: float = 60.0
+    llm_max_retries: int = 1
+    llm_supports_json_mode: bool = True
+    llm_supports_vision: bool = False
+
+    # Instagram source
+    instagram_min_confidence: float = 0.75  # >= auto-publish (unverified), < admin queue
+    instagram_request_delay: float = 4.0  # seconds between profile requests (+jitter)
+    instagram_max_accounts_per_run: int = 150
+
     # Security bypass (dev/testing only)
     allow_insecure_defaults: bool = False
 

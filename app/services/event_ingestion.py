@@ -32,6 +32,8 @@ class ScrapedEvent:
     application_deadline: datetime | str | None = None
     location: str | None = None
     image_url: str | None = None
+    confidence: float | None = None
+    is_verified: bool = True
 
     @classmethod
     def from_mapping(
@@ -46,6 +48,8 @@ class ScrapedEvent:
             application_deadline=payload.get("application_deadline"),
             location=normalize_location(payload.get("location")),
             image_url=payload.get("image_url"),
+            confidence=payload.get("confidence"),
+            is_verified=bool(payload.get("is_verified", True)),
         )
 
     def notification_payload(self) -> dict[str, Any]:
@@ -111,6 +115,56 @@ def _make_fingerprint_from_event(event: Event) -> str:
     )
 
 
+_FUZZY_STOPWORDS = {"ve", "ile", "icin", "2025", "2026", "2027", "etkinligi", "etkinlik"}
+
+
+def _title_tokens(title: str | None) -> set[str]:
+    if not title:
+        return set()
+    return {
+        tok
+        for tok in search_key(title).split()
+        if len(tok) > 1 and tok not in _FUZZY_STOPWORDS
+    }
+
+
+def _token_similarity(a: str | None, b: str | None) -> float:
+    ta, tb = _title_tokens(a), _title_tokens(b)
+    if not ta or not tb:
+        return 0.0
+    if ta <= tb or tb <= ta:
+        return min(len(ta), len(tb)) / max(len(ta), len(tb)) if len(ta) != len(tb) else 1.0
+    return len(ta & tb) / len(ta | tb)
+
+
+def _find_fuzzy_match(
+    candidates: Iterable[Event],
+    title: str | None,
+    date_value: datetime | None,
+    location: str | None,
+    url: str,
+) -> Event | None:
+    if date_value is None or not title:
+        return None
+    target_day = date_value.date()
+    target_city = search_key(location) if location else ""
+    best: Event | None = None
+    best_score = 0.0
+    for ev in candidates:
+        if ev.url == url or ev.date is None:
+            continue
+        if ev.date.date() != target_day:
+            continue
+        ev_city = search_key(ev.location or "") if ev.location else ""
+        if target_city and ev_city and target_city != ev_city:
+            continue
+        sim = _token_similarity(title, cast(str | None, ev.title))
+        if sim >= 0.8 and sim > best_score:
+            best = ev
+            best_score = sim
+    return best
+
+
 class EventIngestion:
     """Persist canonical scraped events and enforce their lifecycle policy."""
 
@@ -144,12 +198,16 @@ class EventIngestion:
                 str(tag.name): tag for tag in db.query(Tag).all()
             }
             fingerprint_map: dict[str, Event] | None = None
+            all_events_for_fuzzy: list[Event] = []
             if not self._topic_filter and any(
                 isinstance(item.url, str) and item.url and item.url not in existing_map
                 for item in items
             ):
                 fingerprint_map = {}
-                for ev in db.query(Event).options(noload(Event.tags)).all():
+                all_events_for_fuzzy = (
+                    db.query(Event).options(noload(Event.tags)).all()
+                )
+                for ev in all_events_for_fuzzy:
                     fingerprint_map.setdefault(_make_fingerprint_from_event(ev), ev)
             now = self._clock()
             seen_urls: set[str] = set()
@@ -207,10 +265,32 @@ class EventIngestion:
                                 candidate = fingerprint_map.get(fingerprint)
                                 if candidate is not None and candidate.url != item.url:
                                     similar_event = candidate
+                                else:
+                                    similar_event = _find_fuzzy_match(
+                                        all_events_for_fuzzy,
+                                        item.title,
+                                        date_value,
+                                        item.location,
+                                        item.url,
+                                    )
 
                             if similar_event:
-                                # Merge source into existing similar event
-                                self._merge_source(similar_event, item.source, now)
+                                if (
+                                    similar_event.source == "Instagram Kulüpleri"
+                                    and item.source != "Instagram Kulüpleri"
+                                ):
+                                    self._promote_to_platform(
+                                        similar_event,
+                                        item,
+                                        date_value,
+                                        deadline_value,
+                                        now,
+                                        all_tags,
+                                        topic_allowed,
+                                    )
+                                else:
+                                    # Merge source into existing similar event
+                                    self._merge_source(similar_event, item.source, now)
                             else:
                                 created_event = self._create_event(
                                     db,
@@ -224,6 +304,7 @@ class EventIngestion:
                                 is_new = True
                                 if fingerprint_map is not None and fingerprint is not None:
                                     fingerprint_map.setdefault(fingerprint, created_event)
+                                    all_events_for_fuzzy.append(created_event)
 
                     if is_new:
                         result.new += 1
@@ -342,6 +423,33 @@ class EventIngestion:
             event.sources = sources  # type: ignore[assignment]
         event.last_seen_at = now  # type: ignore[assignment]
 
+    @classmethod
+    def _promote_to_platform(
+        cls,
+        event: Event,
+        item: ScrapedEvent,
+        date_value: datetime | None,
+        deadline_value: datetime | None,
+        now: datetime,
+        all_tags: dict[str, Tag],
+        topic_allowed: bool,
+    ) -> None:
+        """Upgrade an Instagram-sourced event when a canonical platform record appears."""
+        cls._merge_source(event, item.source, now)
+        event.source = item.source  # type: ignore[assignment]
+        event.url = item.url  # type: ignore[assignment]
+        event.is_verified = True  # type: ignore[assignment]
+        event.confidence = None  # type: ignore[assignment]
+        cls._update_event(
+            event,
+            item,
+            date_value,
+            deadline_value,
+            now,
+            all_tags,
+            topic_allowed,
+        )
+
     @staticmethod
     def _create_event(
         db: Session,
@@ -362,6 +470,8 @@ class EventIngestion:
             image_url=item.image_url,
             source=item.source,
             sources=[item.source],
+            is_verified=item.is_verified,
+            confidence=item.confidence,
             is_active=topic_allowed
             and (date_value is None or date_value >= day_start(now)),
             deactivation_reason=(

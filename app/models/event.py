@@ -12,6 +12,7 @@ from sqlalchemy import (
     insert,
     update,
     JSON,
+    Float,
 )
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship, validates
@@ -41,6 +42,9 @@ class Event(Base):
     # JSON array of all sources where this event was found (for cross-source dedup)
     sources = Column(JSON, nullable=False, default=list, server_default="[]")
     is_active = Column(Boolean, default=True, nullable=False)
+    # False for auto-published, low-trust sources (Instagram); shown with a badge.
+    is_verified = Column(Boolean, default=True, nullable=False, server_default="1")
+    confidence = Column(Float, nullable=True)
     deactivation_reason = Column(String(16), nullable=True)
     scraped_at = Column(DateTime, default=func.now(), nullable=False)
     last_seen_at = Column(DateTime, default=func.now(), nullable=False, index=True)

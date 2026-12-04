@@ -11,6 +11,7 @@ from .traffic_log import TrafficLog
 from .ai_referral import AiReferral
 from .tag import Tag, event_tags
 from .blog_post import BlogPost
+from .instagram import InstagramAccount, InstagramCandidate
 
 __all__ = [
     "Event",
@@ -27,4 +28,6 @@ __all__ = [
     "Tag",
     "event_tags",
     "BlogPost",
+    "InstagramAccount",
+    "InstagramCandidate",
 ]
