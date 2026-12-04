@@ -286,8 +286,8 @@ def _create_search_test_data(db):
 
     # Events with dates (both future so they're visible with active_only=True)
     from datetime import datetime, timedelta
-    future1 = datetime.now() + timedelta(days=30)
-    future2 = datetime.now() + timedelta(days=60)
+    future1 = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=30)  # midnight: KQL date-only literals compare at 00:00
+    future2 = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=60)  # midnight: KQL date-only literals compare at 00:00
     e5 = service.create_event(EventCreate(
         title="Future Event 1",
         description="Future",
@@ -550,11 +550,11 @@ def test_search_events_complex_query(test_db):
     future2_date = events_db[1].date if len(events_db) > 1 else None
 
     if future1_date and future2_date:
-        # Free tech events in the future (use active_only=False to include all future dates)
+        # Not-free events dated after the first future event (undated events never match)
         date_str = future1_date.strftime('%Y-%m-%d')
-        events, count = service.search_events(f'free: true AND tech: true AND date > {date_str}', active_only=False)
+        events, count = service.search_events(f'free: false AND date > {date_str}', active_only=False)
         assert count == 1
-        assert events[0].title == "Free Python Workshop"
+        assert events[0].title == "Future Event 2"
 
     # Not free but tech
     events, count = service.search_events('free: false AND tech: true')
