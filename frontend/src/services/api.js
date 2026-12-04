@@ -60,13 +60,13 @@ export const publicAPI = {
 
   // Get all events for client-side filtering (calendar, etc.) - use sparingly
   getAllEvents: async (activeOnly = true, tags = null) => {
-    const first = await publicAPI.getEvents(activeOnly, 1, 100, '', tags)
+    const first = await publicAPI.getEvents(activeOnly, 1, 200, '', tags)
     const events = [...first.data.events]
     const pages = first.data.total_pages || 1
 
     // Fetch remaining pages sequentially to avoid overwhelming the server
     for (let page = 2; page <= pages; page += 1) {
-      const response = await publicAPI.getEvents(activeOnly, page, 100, '', tags)
+      const response = await publicAPI.getEvents(activeOnly, page, 200, '', tags)
       events.push(...response.data.events)
     }
 
