@@ -187,32 +187,18 @@ class EventService:
             base_query = base_query.filter(Event.tags.any(Tag.name.in_(tags)))
 
         # Parse KQL query into SQLAlchemy conditions and Python filters
-        sql_condition, python_filters = self._parse_kql_to_sql(query)
+        sql_condition, _ = self._parse_kql_to_sql(query)
 
         if sql_condition is not None:
             base_query = base_query.filter(sql_condition)
 
-        # Get total count (we need to apply Python filters for accurate count)
-        # First get all matching IDs from SQL, then filter in Python
-        if python_filters:
-            # Fetch candidate events once (ordered) and filter in Python to avoid duplicate queries.
-            candidates = (
-                base_query
-                .order_by(Event.date.desc(), Event.id.desc())
-                .all()
-            )
-            filtered_events = self._filter_events_in_python(candidates, python_filters)
-            total_count = len(filtered_events)
-            events = filtered_events[offset:offset + limit]
-        else:
-            total_count = base_query.count()
-            events = (
-                base_query
-                .order_by(Event.date.desc(), Event.id.desc())
-                .offset(offset)
-                .limit(limit)
-                .all()
-            )
+        total_count = base_query.count()
+        events = (
+            base_query.order_by(Event.date.desc(), Event.id.desc())
+            .offset(offset)
+            .limit(limit)
+            .all()
+        )
 
         return events, total_count
 
@@ -223,7 +209,6 @@ class EventService:
         pattern = r'\bdate\s*[<>]=?\s*\d{4}-\d{2}-\d{2}\b'
         return bool(re.search(pattern, query, re.IGNORECASE))
 
-    @staticmethod
     def _filter_events_in_python(events: list[Event], python_filters: list[tuple]) -> list[Event]:
         """Apply Python-level filters to already-loaded Event objects."""
         if not events:
@@ -523,10 +508,20 @@ class EventService:
                     return not_(is_free), []
                 return None, []
             elif field == 'tech':
-                # Check if event is tech-related using topic policy
-                # We need to evaluate this in Python, so we'll return a Python filter
-                is_tech = True if value.lower() == 'true' else False
-                return None, [('tech', is_tech)]
+                # topic policy is Python-only, so resolve it to an id set; this keeps
+                # AND / OR / NOT correct when tech: is combined with SQL conditions
+                from ..utils.topic_policy import is_technical_event
+                tech_ids = [
+                    r.id
+                    for r in self.db.query(Event.id, Event.title, Event.description, Event.source)
+                    if is_technical_event(str(r.title), r.description, str(r.source))
+                ]
+                is_tech = Event.id.in_(tech_ids)
+                if value.lower() == 'true':
+                    return is_tech, []
+                elif value.lower() == 'false':
+                    return not_(is_tech), []
+                return None, []
 
         elif node_type == 'RANGE_QUERY':
             field = ast['field'].lower()
