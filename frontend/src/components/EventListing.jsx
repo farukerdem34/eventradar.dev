@@ -195,6 +195,18 @@ const EventListing = ({
                       {event.location.length > 20 ? event.location.slice(0, 20) + '…' : event.location}
                     </span>
                   )}
+                  {/^https?:\/\//i.test(event.url) && (
+                    <a
+                      href={event.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-event"
+                      aria-label={`${t('eventDetail.goToEvent')}: ${event.title}`}
+                    >
+                      {t('eventDetail.goToEvent')}
+                      <i className="fas fa-external-link-alt" style={{ fontSize: '0.7rem', marginLeft: '6px' }}></i>
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
