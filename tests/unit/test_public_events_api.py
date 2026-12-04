@@ -27,7 +27,6 @@ def event(test_db):
         source="Youthall",
         date=datetime.now() + timedelta(days=5),
         image_url="https://youthall.com/uploads/source-image.png",
-        thumbnail_url="/media/thumbnails/card.webp",
     )
     test_db.add(event)
     test_db.commit()
@@ -40,7 +39,6 @@ def test_public_event_list_hides_source_image_url(client, event):
     assert response.status_code == 200
     events = response.json()["events"]
     assert events and "image_url" not in events[0]
-    assert events[0]["thumbnail_url"] == "/media/thumbnails/card.webp"
     assert "source-image" not in response.text
 
 

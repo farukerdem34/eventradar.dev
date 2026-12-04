@@ -30,7 +30,6 @@ def _event(db, **over):
         date=FUTURE.replace(microsecond=0),
         location="İstanbul",
         description="Güzel bir etkinlik",
-        thumbnail_url="/media/thumbnails/card.webp",
     )
     fields.update(over)
     event = Event(**fields)
@@ -70,21 +69,20 @@ def test_unknown_paths_are_noindex_without_canonical(test_db, path):
     assert "og:url" not in head
 
 
-def test_event_head_carries_card_image_canonical_and_json_ld(test_db):
+def test_event_head_carries_banner_image_canonical_and_json_ld(test_db):
     event = _event(test_db)
 
     head = build_head(f"/etkinlik/{event.id}", test_db)
 
     assert "<title>Hackathon 2026 | TechEventRadar</title>" in head
     assert f'href="https://eventradar.dev/events/{event.slug}"' in head
-    assert (
-        'og:image" content="https://eventradar.dev/media/thumbnails/card.webp"' in head
-    )
+    assert 'og:image" content="https://eventradar.dev/banner.png"' in head
     schema = _ld(head, "event-jsonld")
     assert schema["startDate"] == FUTURE.replace(microsecond=0).isoformat()
     assert "+" not in schema["startDate"] and "Z" not in schema["startDate"]
     assert schema["eventAttendanceMode"].endswith("OfflineEventAttendanceMode")
     assert schema["location"]["@type"] == "Place"
+    assert "image" not in schema
     assert _ld(head, "breadcrumb-jsonld")["@type"] == "BreadcrumbList"
 
 
@@ -184,15 +182,6 @@ def test_event_without_location_gets_no_event_json_ld(test_db, location):
     assert _ld(head, "event-jsonld") is None
     assert _ld(head, "breadcrumb-jsonld") is not None
     assert 'content="index, follow"' in head
-
-
-def test_event_without_card_falls_back_to_banner(test_db):
-    event = _event(test_db, thumbnail_url=None)
-
-    head = build_head(f"/etkinlik/{event.id}", test_db)
-
-    assert 'og:image" content="https://eventradar.dev/banner.png"' in head
-    assert "image" not in _ld(head, "event-jsonld")
 
 
 @pytest.mark.parametrize(
@@ -348,14 +337,3 @@ def test_long_event_title_stays_within_title_limit(test_db):
 
     title = html.unescape(re.search(r"<title>(.*?)</title>", head).group(1))
     assert len(title) <= TITLE_MAX
-
-
-def test_event_page_card_image_has_descriptive_alt(test_db):
-    from app.api.discovery import event_detail
-
-    event = _event(test_db, title="Ben & Sen <3")
-
-    page = event_detail(event.slug, test_db).body.decode()
-
-    assert 'alt="Ben &amp; Sen &lt;3 etkinlik kartı"' in page
-    assert 'alt=""' not in page
