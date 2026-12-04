@@ -1,9 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
-from .config import settings
+from .config import normalize_database_url, settings
 
-# Create database engine
-engine = create_engine(settings.database_url, echo=settings.debug)
+# Create database engine (pool_pre_ping keeps PaaS/Supabase pooler connections healthy)
+engine = create_engine(
+    normalize_database_url(settings.database_url),
+    echo=settings.debug,
+    pool_pre_ping=True,
+)
 
 # Create SessionLocal class
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

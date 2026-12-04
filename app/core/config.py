@@ -2,6 +2,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Union
 
 
+def normalize_database_url(url: str) -> str:
+    """Normalize PaaS database URLs for SQLAlchemy 2.0 compatibility.
+
+    Converts legacy ``postgres://`` schemes to ``postgresql://`` while
+    preserving query parameters such as ``sslmode=require`` for Supabase.
+    """
+    cleaned = url.strip()
+    if cleaned.startswith("postgres://"):
+        return "postgresql://" + cleaned[len("postgres://") :]
+    return cleaned
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -37,6 +49,7 @@ class Settings(BaseSettings):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.database_url = normalize_database_url(self.database_url)
         # Parse CORS origins if it's a string
         if isinstance(self.cors_origins, str):
             self.cors_origins = [

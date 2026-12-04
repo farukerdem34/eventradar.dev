@@ -11,6 +11,7 @@ load_dotenv()
 # Add the app directory to the Python path
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
+from app.core.config import normalize_database_url
 from app.core.database import Base
 from app.models import *  # Import all models
 
@@ -21,7 +22,7 @@ config = context.config
 # Override sqlalchemy.url with environment variable
 database_url = os.getenv("DATABASE_URL")
 if database_url:
-    config.set_main_option("sqlalchemy.url", database_url)
+    config.set_main_option("sqlalchemy.url", normalize_database_url(database_url))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
