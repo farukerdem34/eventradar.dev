@@ -72,6 +72,10 @@ class Settings(BaseSettings):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.database_url = normalize_database_url(self.database_url)
+        if not self.database_url:
+            raise ValueError(
+                "DATABASE_URL is empty. Check your environment variables or GitHub Repository Secrets."
+            )
         # Parse CORS origins if it's a string
         if isinstance(self.cors_origins, str):
             self.cors_origins = [
