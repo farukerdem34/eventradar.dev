@@ -25,6 +25,7 @@ class UnicodeJSONResponse(JSONResponse):
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    settings.validate_web_security()
     Base.metadata.create_all(bind=engine)
     from .core.database import SessionLocal
     from .services.tag_service import seed_tags

@@ -68,16 +68,18 @@ class Settings(BaseSettings):
                 ["https://eventradar.dev", "https://www.eventradar.dev"]
             )
 
-        # Security hardening: refuse to boot with weak/missing credentials by default.
-        if not self.allow_insecure_defaults:
-            if not self.secret_key or len(self.secret_key) < 32:
-                raise ValueError(
-                    "SECRET_KEY is required and must be at least 32 characters."
-                )
-            if not self.admin_username:
-                raise ValueError("ADMIN_USERNAME is required.")
-            if not self.admin_password:
-                raise ValueError("ADMIN_PASSWORD is required.")
+    def validate_web_security(self) -> None:
+        """Enforce web/admin auth secrets only when the HTTP API starts."""
+        if self.allow_insecure_defaults:
+            return
+        if not self.secret_key or len(self.secret_key) < 32:
+            raise ValueError(
+                "SECRET_KEY is required and must be at least 32 characters."
+            )
+        if not self.admin_username:
+            raise ValueError("ADMIN_USERNAME is required.")
+        if not self.admin_password:
+            raise ValueError("ADMIN_PASSWORD is required.")
 
 
 settings = Settings()
