@@ -11,6 +11,7 @@ from sqlalchemy import (
     select,
     insert,
     update,
+    JSON,
 )
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship, validates
@@ -38,6 +39,8 @@ class Event(Base):
     image_url = Column(String(500))
     thumbnail_url = Column(String(500))
     source = Column(String(100), nullable=False)
+    # JSON array of all sources where this event was found (for cross-source dedup)
+    sources = Column(JSON, nullable=False, default=list, server_default="[]")
     is_active = Column(Boolean, default=True, nullable=False)
     deactivation_reason = Column(String(16), nullable=True)
     scraped_at = Column(DateTime, default=func.now(), nullable=False)

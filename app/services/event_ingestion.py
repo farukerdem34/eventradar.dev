@@ -11,6 +11,7 @@ from .date_extractor import parse_event_date
 from .tag_service import classify_event
 from .location_normalizer import normalize_location
 from ..utils.event_dates import day_start, local_datetime, local_now
+from ..utils.location import search_key
 
 SessionFactory = Callable[[], Session]
 NotificationAdapter = Callable[[list[dict[str, Any]]], None]
@@ -89,6 +90,27 @@ def normalize_date(value: datetime | str | None) -> datetime | None:
         return None
     parsed = parse_event_date(value)
     return local_datetime(parsed) if parsed else None
+
+
+def _make_fingerprint(title: str | None, date: datetime | None, location: str | None) -> str:
+    """Create a fingerprint for cross-source event matching.
+
+    Normalized title + date (YYYY-MM-DD) + normalized city.
+    """
+    title_key = search_key(title or "")
+    date_key = date.strftime("%Y-%m-%d") if date else "no-date"
+    city_key = search_key(location or "") if location else "no-city"
+    return f"{title_key}|{date_key}|{city_key}"
+
+
+def _make_fingerprint_from_event(event: Event) -> str:
+    """Create a fingerprint from an Event model instance."""
+    # Event attributes are actual values when loaded from DB, not Column objects
+    return _make_fingerprint(
+        str(event.title) if event.title else None,
+        event.date,  # type: ignore[arg-type]
+        event.location,  # type: ignore[arg-type]
+    )
 
 
 class EventIngestion:
@@ -197,17 +219,39 @@ class EventIngestion:
                                 topic_allowed,
                             )
                         else:
-                            self._create_event(
-                                db,
-                                item,
-                                date_value,
-                                deadline_value,
-                                now,
-                                all_tags,
-                                thumbnail_url,
-                                topic_allowed,
-                            )
-                            is_new = True
+                            # Cross-source deduplication: check for similar event from different source
+                            # Skip if topic_filter is active (topic decision depends on source)
+                            if not self._topic_filter:
+                                fingerprint = _make_fingerprint(item.title, date_value, item.location)
+                                similar = (
+                                    db.query(Event)
+                                    .filter(Event.url != item.url)
+                                    .all()
+                                )
+                                similar_event = None
+                                for ev in similar:
+                                    ev_fingerprint = _make_fingerprint_from_event(ev)
+                                    if ev_fingerprint == fingerprint:
+                                        similar_event = ev
+                                        break
+                            else:
+                                similar_event = None
+
+                            if similar_event:
+                                # Merge source into existing similar event
+                                self._merge_source(similar_event, item.source, now)
+                            else:
+                                self._create_event(
+                                    db,
+                                    item,
+                                    date_value,
+                                    deadline_value,
+                                    now,
+                                    all_tags,
+                                    thumbnail_url,
+                                    topic_allowed,
+                                )
+                                is_new = True
 
                     if is_new:
                         result.new += 1
@@ -324,6 +368,15 @@ class EventIngestion:
         event.tags = [all_tags[name] for name in tag_names if name in all_tags]
 
     @staticmethod
+    def _merge_source(event: Event, new_source: str, now: datetime) -> None:
+        """Add a new source to an existing event's sources array."""
+        sources = list(event.sources or [])  # type: ignore[assignment]
+        if new_source not in sources:
+            sources.append(new_source)
+            event.sources = sources  # type: ignore[assignment]
+        event.last_seen_at = now  # type: ignore[assignment]
+
+    @staticmethod
     def _create_event(
         db: Session,
         item: ScrapedEvent,
@@ -344,6 +397,7 @@ class EventIngestion:
             image_url=item.image_url,
             thumbnail_url=thumbnail_url,
             source=item.source,
+            sources=[item.source],
             is_active=topic_allowed
             and (date_value is None or date_value >= day_start(now)),
             deactivation_reason=(

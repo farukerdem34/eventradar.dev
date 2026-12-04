@@ -83,6 +83,8 @@ class EventResponse(EventBase):
     thumbnail_url: Optional[str] = None
     city: Optional[str] = None
     attendance: Optional[str] = None
+    # Array of all sources where this event was found (for cross-source dedup)
+    sources: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
 
     @computed_field  # type: ignore[prop-decorator]

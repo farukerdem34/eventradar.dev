@@ -102,3 +102,20 @@ def test_public_event_list_exposes_how_relevant_each_event_is(client, test_db):
         "Temel Excel": "source",
         "Talent Summit": "general",
     }
+
+
+def test_public_event_exposes_sources_field(client, test_db):
+    """Event response includes sources array for cross-source deduplication."""
+    event = Event(
+        title="Test Event",
+        url="https://example.com/sources-test",
+        source="TechCareer.net",
+        sources=["TechCareer.net", "Patika.dev"],
+        date=datetime.now() + timedelta(days=5),
+    )
+    test_db.add(event)
+    test_db.commit()
+
+    payload = client.get(f"/api/events/{event.id}").json()
+    assert "sources" in payload
+    assert payload["sources"] == ["TechCareer.net", "Patika.dev"]

@@ -358,3 +358,44 @@ def test_ingest_refreshes_structured_location_when_the_source_changes_it(test_db
 
     stored = test_db.query(Event).filter(Event.url == url).one()
     assert (stored.city, stored.attendance, stored.venue) == (None, "online", None)
+
+
+def test_ingest_cross_source_deduplication_merges_sources(test_db):
+    """Same event from different sources (different URLs) should merge into one event with multiple sources."""
+    now = datetime(2026, 7, 11, 12, 0)
+    ingestion = EventIngestion(lambda: test_db, clock=lambda: now)
+
+    # First source: TechCareer
+    event1 = ScrapedEvent(
+        title="Python Hackathon",
+        url="https://techcareer.net/events/python-hackathon",
+        source="TechCareer.net",
+        date="01 Ocak 2027",
+        location="İstanbul",
+    )
+
+    # Second source: Patika (same event, different URL)
+    event2 = ScrapedEvent(
+        title="Python Hackathon",
+        url="https://patika.dev/events/python-hackathon",
+        source="Patika.dev",
+        date="01 Ocak 2027",
+        location="İstanbul",
+    )
+
+    # Ingest first event
+    result1 = ingestion.ingest([event1])
+    assert result1.new == 1
+
+    # Ingest second event - should merge into existing
+    result2 = ingestion.ingest([event2])
+    assert result2.new == 0
+    assert result2.updated == 1
+
+    # Verify only one event exists with both sources
+    events = test_db.query(Event).all()
+    assert len(events) == 1
+    stored = events[0]
+    assert "TechCareer.net" in stored.sources
+    assert "Patika.dev" in stored.sources
+    assert len(stored.sources) == 2

@@ -89,6 +89,7 @@ class EventService:
                 url=str(event_data.url),
                 image_url=str(event_data.image_url) if event_data.image_url else None,
                 source=event_data.source,
+                sources=[event_data.source],
                 is_active=event_data.is_active,
                 deactivation_reason=None if event_data.is_active else "manual",
                 scraped_at=local_now(),
