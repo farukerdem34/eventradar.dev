@@ -527,14 +527,20 @@ def test_coderspace_drops_events_whose_application_is_closed():
 
 def test_coderspace_scrape_uses_plain_http_and_utf8():
     import requests
+    from app.scrapers import cs_scraper
     from app.scrapers.cs_scraper import scrape_coderspace_events
 
+    parse = cs_scraper.parse_coderspace_events
     response = requests.Response()
     response.status_code = 200
     response.headers["content-type"] = "text/html"
     response._content = _html("coderspace_list.html").encode("utf-8")
     response.encoding = "ISO-8859-1"
-    with patch("app.scrapers.cs_scraper.requests.get", return_value=response):
+    # Pin "now": the fixture's dates age out against the real clock.
+    with patch("app.scrapers.cs_scraper.requests.get", return_value=response), patch(
+        "app.scrapers.cs_scraper.parse_coderspace_events",
+        lambda html: parse(html, now=datetime(2026, 11, 1)),
+    ):
         events = scrape_coderspace_events()
 
     assert any(e["title"] == "Boğaziçi Teknoloji Zirvesi" for e in events)
