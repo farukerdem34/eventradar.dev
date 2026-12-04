@@ -13,7 +13,6 @@ const EventRequestPage = lazy(() => import('./pages/EventRequestPage'))
 const SuggestionPage = lazy(() => import('./pages/SuggestionPage'))
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
-const ScraperControlPage = lazy(() => import('./pages/ScraperControlPage'))
 const NotificationPage = lazy(() => import('./pages/NotificationPage'))
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'))
 const QualityPage = lazy(() => import('./pages/QualityPage'))
@@ -89,9 +88,6 @@ function App() {
                     <Route path="/admin/login" element={<AdminLoginPage />} />
                     <Route path="/admin/dashboard" element={
                       <ProtectedRoute><AdminDashboard /></ProtectedRoute>
-                    } />
-                    <Route path="/admin/scrapers" element={
-                      <ProtectedRoute><ScraperControlPage /></ProtectedRoute>
                     } />
                     <Route path="/admin/notifications" element={
                       <ProtectedRoute><NotificationPage /></ProtectedRoute>

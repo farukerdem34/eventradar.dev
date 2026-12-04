@@ -20,7 +20,7 @@ for (const r of publicRoutes) {
   })
 }
 test('protected admin routes redirect to login', async ({ page }) => {
-  for (const r of ['/admin/dashboard', '/admin/scrapers', '/admin/notifications', '/admin/analytics']) {
+  for (const r of ['/admin/dashboard', '/admin/notifications', '/admin/analytics']) {
     await page.goto(r)
     await expect(page).toHaveURL(/\/admin\/login$/)
   }

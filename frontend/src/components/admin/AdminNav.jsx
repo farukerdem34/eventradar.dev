@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom'
 
 const ADMIN_LINKS = [
   { to: '/admin/dashboard', label: 'Yönetim', icon: 'fas fa-tachometer-alt' },
-  { to: '/admin/scrapers', label: 'Scraper Merkezi', icon: 'fas fa-robot' },
   { to: '/admin/notifications', label: 'Bildirimler', icon: 'fas fa-bullhorn' },
   { to: '/admin/analytics', label: 'Trafik', icon: 'fas fa-chart-line' },
   { to: '/admin/quality', label: 'Kaynak Kalitesi', icon: 'fas fa-heartbeat' },

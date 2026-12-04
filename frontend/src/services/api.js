@@ -160,16 +160,6 @@ export const adminAPI = {
   deleteEventRequest: (requestId) =>
     api.delete(`/admin/event-requests/${requestId}`),
 
-  // Scraper Control
-  getScraperlogs: (limit = 50) =>
-    api.get(`/admin/scrapers/logs?limit=${limit}`),
-
-  getScraperStatus: () =>
-    api.get('/admin/scrapers/status'),
-
-  triggerScraper: (source) =>
-    api.post(`/admin/scrapers/trigger?source=${source}`),
-
   // Notification Management
   getNotificationStats: () =>
     api.get('/admin/notifications/stats'),
