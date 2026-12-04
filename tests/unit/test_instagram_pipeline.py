@@ -201,3 +201,27 @@ def test_fuzzy_dedupe_keeps_platform_primary_and_promotes_instagram():
 
 def test_extract_mentions():
     assert extract_mentions("Ortaklık: @itu_cs ve @odtu.ai.") == ["itu_cs", "odtu.ai"]
+
+
+def test_extract_event_normalizes_instruct_string_quirks():
+    now = datetime(2026, 4, 1, 10, 0)
+
+    res = extract_event(
+        post_url="https://www.instagram.com/p/QUIRK1/",
+        caption="ODTÜ Siber Güvenlik CTF etkinliği 20 Nisan 2026 tarihinde başlıyor! Kayıt için link.",
+        now=now,
+        complete=lambda s, u, i=None: {
+            "is_event": "true",
+            "title": "ODTÜ CTF",
+            "type": "CTF",
+            "date_start": "2026-04-20",
+            "location": "belirtilmemiş",
+            "registration_url": "null",
+            "deadline": "None",
+        },
+    )
+    assert res is not None
+    assert res.event is not None
+    assert res.event["location"] is None
+    assert res.event["application_deadline"] is None
+    assert res.raw["type"] == "ctf"

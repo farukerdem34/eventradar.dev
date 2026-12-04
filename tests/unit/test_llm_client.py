@@ -87,3 +87,48 @@ def test_complete_json_raises_on_bad_json(monkeypatch):
 
     with pytest.raises(llm_client.LLMError):
         llm_client.complete_json("sys", "usr", post=fake_post)
+
+
+def test_complete_json_strips_think_block_and_trailing_text(monkeypatch):
+    monkeypatch.setattr(settings, "llm_base_url", "http://localhost:11434/v1")
+    monkeypatch.setattr(settings, "llm_model", "qwen2.5:7b-instruct")
+    monkeypatch.setattr(settings, "llm_supports_json_mode", False)
+
+    captured = {}
+
+    def fake_post(url, json, headers, timeout):
+        captured["json"] = json
+        return _FakeResponse(
+            200,
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": '<think>Analiz {"taslak": 1}</think>\n{"is_event": true, "title": "CTF"} Umarım yardımcı olur!'
+                        }
+                    }
+                ]
+            },
+        )
+
+    out = llm_client.complete_json("sys", "usr", post=fake_post)
+    assert out == {"is_event": True, "title": "CTF"}
+    assert captured["json"]["max_tokens"] == settings.llm_max_tokens
+
+
+def test_complete_json_falls_back_when_json_mode_rejected(monkeypatch):
+    monkeypatch.setattr(settings, "llm_base_url", "http://localhost:11434/v1")
+    monkeypatch.setattr(settings, "llm_model", "gemma-2-9b-it")
+    monkeypatch.setattr(settings, "llm_supports_json_mode", True)
+
+    calls = []
+
+    def fake_post(url, json, headers, timeout):
+        calls.append("response_format" in json)
+        if "response_format" in json:
+            return _FakeResponse(400, {})
+        return _FakeResponse(200, {"choices": [{"message": {"content": '{"ok": true}'}}]})
+
+    out = llm_client.complete_json("sys", "usr", post=fake_post)
+    assert out == {"ok": True}
+    assert calls == [True, False]

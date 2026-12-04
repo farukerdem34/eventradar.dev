@@ -66,13 +66,14 @@ class Settings(BaseSettings):
     github_scrape_workflow: str = "daily_scrape.yml"
     github_scrape_ref: str = "main"
 
-    # OpenAI-compatible LLM (Instagram event extraction). Any compatible endpoint works.
-    llm_base_url: str = ""  # e.g. https://api.openai.com/v1 or http://localhost:11434/v1
+    # OpenAI-compatible Instruct LLM (Instagram event extraction). Any compatible endpoint works.
+    llm_base_url: str = ""  # e.g. http://localhost:11434/v1 or https://openrouter.ai/api/v1
     llm_api_key: str = ""  # may be empty for local servers
-    llm_model: str = ""
+    llm_model: str = ""  # e.g. qwen2.5:7b-instruct
     llm_timeout: float = 60.0
     llm_max_retries: int = 1
-    llm_supports_json_mode: bool = True
+    llm_max_tokens: int = 512
+    llm_supports_json_mode: bool = False  # safe default for open-weight instruct servers
     llm_supports_vision: bool = False
 
     # Instagram source

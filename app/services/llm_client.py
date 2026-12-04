@@ -1,4 +1,4 @@
-"""Minimal OpenAI-compatible chat-completions client (any endpoint/model/key)."""
+"""OpenAI-compatible Instruct LLM client (any endpoint/model/key)."""
 
 import json
 import re
@@ -17,23 +17,27 @@ class LLMError(RuntimeError):
     pass
 
 
+_THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
 def is_configured() -> bool:
     return bool(settings.llm_base_url and settings.llm_model)
 
 
-def _parse_json(text: str) -> dict:
-    text = text.strip()
-    fenced = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
+def _parse_json(text: str) -> dict[str, Any]:
+    # Strip reasoning blocks emitted by thinking-instruct models.
+    cleaned = _THINK_BLOCK_RE.sub("", text).strip()
+    fenced = re.search(r"```(?:json)?\s*(.*?)```", cleaned, re.DOTALL | re.IGNORECASE)
     if fenced:
-        text = fenced.group(1).strip()
+        cleaned = fenced.group(1).strip()
     try:
-        value = json.loads(text)
+        value = json.loads(cleaned)
     except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if start == -1 or end <= start:
+        start = cleaned.find("{")
+        if start == -1:
             raise LLMError("LLM returned no JSON object")
         try:
-            value = json.loads(text[start : end + 1])
+            value, _ = json.JSONDecoder().raw_decode(cleaned, start)
         except json.JSONDecodeError as exc:
             raise LLMError(f"LLM returned invalid JSON: {exc}") from exc
     if not isinstance(value, dict):
@@ -50,7 +54,8 @@ def complete_json(
 ) -> dict[str, Any]:
     """Call ``{LLM_BASE_URL}/chat/completions`` and return a parsed JSON object.
 
-    ``images`` are URLs or ``data:`` URIs; sent only if LLM_SUPPORTS_VISION.
+    Tuned for open-weight Instruct models: caps ``max_tokens``, strips fences and
+    ``<think>`` blocks, and falls back if ``response_format`` is rejected.
     """
     if not is_configured():
         raise LLMNotConfigured("LLM_BASE_URL and LLM_MODEL must be set")
@@ -63,6 +68,7 @@ def complete_json(
     payload: dict[str, Any] = {
         "model": settings.llm_model,
         "temperature": 0,
+        "max_tokens": settings.llm_max_tokens,
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": content},
@@ -81,6 +87,14 @@ def complete_json(
             response = post(
                 url, json=payload, headers=headers, timeout=settings.llm_timeout
             )
+            if (
+                "response_format" in payload
+                and getattr(response, "status_code", 200) in (400, 422)
+            ):
+                payload.pop("response_format", None)
+                response = post(
+                    url, json=payload, headers=headers, timeout=settings.llm_timeout
+                )
             response.raise_for_status()
             message = response.json()["choices"][0]["message"]["content"]
             return _parse_json(message)
