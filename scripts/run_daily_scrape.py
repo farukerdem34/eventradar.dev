@@ -8,6 +8,9 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(0, project_root)
 
+# Standalone scraper does not serve HTTP/admin auth; allow booting with only DATABASE_URL.
+os.environ.setdefault("ALLOW_INSECURE_DEFAULTS", "true")
+
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )

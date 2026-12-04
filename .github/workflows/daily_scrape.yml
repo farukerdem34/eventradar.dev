@@ -39,6 +39,7 @@ jobs:
 
       - name: Run daily scraper
         env:
+          ALLOW_INSECURE_DEFAULTS: "true"
           SCRAPE_SOURCE: ${{ github.event.inputs.source || 'all' }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
