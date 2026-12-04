@@ -86,11 +86,7 @@ const EventDetailPage = () => {
     const description = parts.join(' — ') + '. Teknoloji ve kariyer etkinliği.'
 
     const canonicalUrl = `${SITE_ORIGIN}/etkinlik/${id}`
-    // Generated event card only; source-site images are never shown or linked.
-    const cardUrl = event.thumbnail_url?.startsWith('/')
-      ? `${SITE_ORIGIN}${event.thumbnail_url}`
-      : null
-    const ogImage = cardUrl || `${SITE_ORIGIN}/banner.png`
+    const ogImage = `${SITE_ORIGIN}/banner.png`
 
     document.title = `${event.title} | TechEventRadar`
     setMeta('description', description)

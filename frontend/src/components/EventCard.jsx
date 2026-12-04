@@ -51,16 +51,13 @@ const EventCard = ({ event }) => {
       {/* Image */}
       <div className="event-image-wrapper">
         <img
-          src={event.thumbnail_url || '/placeholder-image-colored.webp'}
+          src="/placeholder-image-colored.webp"
           alt={event.title}
           className="event-image"
           width="400"
           height="225"
           loading="eager"
           fetchPriority="high"
-          height="200"
-          loading="lazy"
-          onError={(e) => { e.target.src = '/placeholder-image-colored.webp' }}
         />
         <div className="event-image-overlay" />
         <span
