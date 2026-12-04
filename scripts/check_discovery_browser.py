@@ -37,7 +37,6 @@ def main():
     with tempfile.TemporaryDirectory(prefix="eventradar-discovery-") as temp:
         os.environ.update(
             DATABASE_URL="sqlite:///" + temp + "/events.db",
-            THUMBNAIL_DIR=temp + "/thumbnails",
             ALLOW_INSECURE_DEFAULTS="true",
             SECRET_KEY="synthetic-discovery-test-secret-32-chars",
             ADMIN_USERNAME="synthetic-test-admin",

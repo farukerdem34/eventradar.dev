@@ -32,13 +32,6 @@ class Settings(BaseSettings):
     # Telegram
     telegram_bot_token: str = ""
 
-    # Event thumbnails (see docs/adr/0005-scrape-time-image-resize.md)
-    # Relative default (mirrors database_url's "./instance/events.db")
-    # so it works outside the container (local dev, CI); docker-compose.yml
-    # overrides this to an absolute path backed by a named volume.
-    thumbnail_dir: str = "./data/thumbnails"
-    thumbnail_public_prefix: str = "/media/thumbnails"
-
     # Security bypass (dev/testing only)
     allow_insecure_defaults: bool = False
 

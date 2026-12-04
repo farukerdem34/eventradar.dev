@@ -37,7 +37,6 @@ class Event(Base):
     venue = Column(Text, nullable=True)
     url = Column(String(500), unique=True, nullable=False, index=True)
     image_url = Column(String(500))
-    thumbnail_url = Column(String(500))
     source = Column(String(100), nullable=False)
     # JSON array of all sources where this event was found (for cross-source dedup)
     sources = Column(JSON, nullable=False, default=list, server_default="[]")

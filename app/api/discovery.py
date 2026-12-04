@@ -134,17 +134,6 @@ def event_detail(slug: str, db: Session = Depends(get_db)):
         + esc(safe_url)
         + '">Kaynak sayfasını görüntüle</a>'
     )
-    card = str(event.thumbnail_url or "")
-    if card.startswith("/media/thumbnails/"):
-        body = (
-            '<img src="'
-            + esc(card)
-            + '" alt="'
-            + esc(str(event.title))
-            + ' etkinlik kartı" width="400" height="200"'
-            + ' style="max-width:100%;height:auto">'
-            + body
-        )
     share_url = quote(SITE_URL + event_path(event), safe="")
     body += (
         '<nav aria-label="Paylaş"><p>Paylaş: '

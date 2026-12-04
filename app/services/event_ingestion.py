@@ -16,8 +16,6 @@ from ..utils.location import search_key
 SessionFactory = Callable[[], Session]
 NotificationAdapter = Callable[[list[dict[str, Any]]], None]
 Clock = Callable[[], datetime]
-# (title, date, location, source) -> public URL of the generated event card
-ThumbnailFn = Callable[[str, datetime | None, str | None, str], str | None]
 
 
 class IngestionError(RuntimeError):
@@ -121,7 +119,6 @@ class EventIngestion:
         session_factory: SessionFactory,
         notification_adapter: NotificationAdapter | None = None,
         clock: Clock = local_now,
-        thumbnail_fn: ThumbnailFn | None = None,
         topic_filter: (
             Callable[[str | None, str | None, str | None], bool] | None
         ) = None,
@@ -129,7 +126,6 @@ class EventIngestion:
         self._session_factory = session_factory
         self._notification_adapter = notification_adapter
         self._clock = clock
-        self._thumbnail_fn = thumbnail_fn
         self._topic_filter = topic_filter
 
     def ingest(self, events: Iterable[ScrapedEvent]) -> IngestionResult:
@@ -137,28 +133,6 @@ class EventIngestion:
         result = IngestionResult()
         db = self._session_factory()
         new_events: list[ScrapedEvent] = []
-
-        # Card generation touches the filesystem; run it up front (cache hits
-        # are file checks only) so it never happens inside a DB
-        # transaction/savepoint. Keyed by event url.
-        thumbnails: dict[str, str | None] = {}
-        if self._thumbnail_fn:
-            for item in items:
-                if (
-                    not isinstance(item.url, str)
-                    or not item.url.strip()
-                    or not isinstance(item.title, str)
-                    or not item.title.strip()
-                    or item.url in thumbnails
-                ):
-                    continue
-                try:
-                    card_date = normalize_date(item.date)
-                except Exception:
-                    card_date = None
-                thumbnails[item.url] = self._thumbnail_fn(
-                    item.title, card_date, item.location, item.source
-                )
 
         try:
             urls = [item.url for item in items if item.url]
@@ -189,8 +163,6 @@ class EventIngestion:
                     continue
                 seen_urls.add(item.url)
 
-                thumbnail_url = thumbnails.get(item.url)
-
                 try:
                     is_new = False
                     with db.begin_nested():
@@ -215,7 +187,6 @@ class EventIngestion:
                                 deadline_value,
                                 now,
                                 all_tags,
-                                thumbnail_url,
                                 topic_allowed,
                             )
                         else:
@@ -248,7 +219,6 @@ class EventIngestion:
                                     deadline_value,
                                     now,
                                     all_tags,
-                                    thumbnail_url,
                                     topic_allowed,
                                 )
                                 is_new = True
@@ -333,7 +303,6 @@ class EventIngestion:
         deadline_value: datetime | None,
         now: datetime,
         all_tags: dict[str, Tag],
-        thumbnail_url: str | None = None,
         topic_allowed: bool = True,
     ) -> None:
         event.title = item.title or cast(str, event.title)  # type: ignore[assignment]
@@ -355,11 +324,6 @@ class EventIngestion:
         event.image_url = item.image_url or cast(  # type: ignore[assignment]
             str | None, event.image_url
         )
-        if thumbnail_url:
-            # A missing thumbnail_url means card generation failed this run;
-            # keep the previous card and let the frontend fall back to the
-            # static placeholder if there is none.
-            event.thumbnail_url = thumbnail_url  # type: ignore[assignment]
         event.scraped_at = now  # type: ignore[assignment]
         event.last_seen_at = now  # type: ignore[assignment]
         tag_names = classify_event(
@@ -384,7 +348,6 @@ class EventIngestion:
         deadline_value: datetime | None,
         now: datetime,
         all_tags: dict[str, Tag],
-        thumbnail_url: str | None = None,
         topic_allowed: bool = True,
     ) -> None:
         event = Event(
@@ -395,7 +358,6 @@ class EventIngestion:
             location=item.location,
             url=item.url,
             image_url=item.image_url,
-            thumbnail_url=thumbnail_url,
             source=item.source,
             sources=[item.source],
             is_active=topic_allowed
@@ -419,13 +381,9 @@ class EventIngestion:
 
 
 def build_event_ingestion() -> EventIngestion:
-    from pathlib import Path
-
-    from ..core.config import settings
     from ..core.database import SessionLocal
     from .telegram_service import notify_new_events as notify_telegram
     from . import push_service
-    from . import image_pipeline
     from ..utils.topic_policy import announceable
 
     def notify_all(events: list[dict]) -> None:
@@ -440,22 +398,4 @@ def build_event_ingestion() -> EventIngestion:
         finally:
             db.close()
 
-    thumbnail_dir = Path(settings.thumbnail_dir)
-
-    def make_thumbnail(
-        title: str, date: datetime | None, location: str | None, source: str
-    ) -> str | None:
-        return image_pipeline.ensure_card(
-            title,
-            date,
-            location,
-            source,
-            thumbnail_dir,
-            settings.thumbnail_public_prefix,
-        )
-
-    return EventIngestion(
-        SessionLocal,
-        notify_all,
-        thumbnail_fn=make_thumbnail,
-    )
+    return EventIngestion(SessionLocal, notify_all)

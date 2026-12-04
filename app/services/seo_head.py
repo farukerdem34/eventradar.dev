@@ -23,7 +23,21 @@ from ..utils.event_urls import event_path, resolve_event_slug
 from ..utils.location import HYBRID, IN_PERSON, ONLINE
 from .event_service import EventService
 from .event_lifecycle import visible_event_filter
-from .image_pipeline import MONTHS_TR
+
+MONTHS_TR = (
+    "Oca",
+    "Şub",
+    "Mar",
+    "Nis",
+    "May",
+    "Haz",
+    "Tem",
+    "Ağu",
+    "Eyl",
+    "Eki",
+    "Kas",
+    "Ara",
+)
 
 SITE_URL = "https://eventradar.dev"
 BANNER_URL = f"{SITE_URL}/banner.png"
@@ -220,8 +234,7 @@ def _event_meta(event: Event) -> _Meta:
         parts.append(str(event.location))
     description = " — ".join(parts) + ". Teknoloji ve kariyer etkinliği."
 
-    card = str(event.thumbnail_url or "")
-    image = SITE_URL + card if card.startswith("/") else BANNER_URL
+    image = BANNER_URL
 
     json_ld: list[tuple[str, dict]] = []
     location_text = str(event.location or "")

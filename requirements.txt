@@ -19,4 +19,3 @@ undetected-chromedriver>=3.5.0
 gunicorn
 pywebpush
 Markdown>=3.6
-Pillow>=10.0.0

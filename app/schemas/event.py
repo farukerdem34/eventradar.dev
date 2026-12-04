@@ -80,7 +80,6 @@ class EventResponse(EventBase):
     id: int
     slug: str
     scraped_at: datetime
-    thumbnail_url: Optional[str] = None
     city: Optional[str] = None
     attendance: Optional[str] = None
     # Array of all sources where this event was found (for cross-source dedup)
