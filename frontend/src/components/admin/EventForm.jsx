@@ -21,7 +21,6 @@ const EventForm = ({ event, onClose, onSuccess }) => {
     } : { is_active: true }
   })
 
-  // Create/Update event mutation
   const mutation = useMutation(
     (data) => isEditing ? adminAPI.updateEvent(event.id, data) : adminAPI.createEvent(data),
     {
@@ -36,195 +35,184 @@ const EventForm = ({ event, onClose, onSuccess }) => {
   )
 
   const onSubmit = (data) => {
-    mutation.mutate({ ...data, date: data.date || null, application_deadline: data.application_deadline || null })
+    mutation.mutate({
+      ...data,
+      date: data.date || null,
+      application_deadline: data.application_deadline || null
+    })
   }
 
   return (
-    <div
-      className="modal fade show"
-      style={{
-        display: 'block',
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 99999,
-        overflow: 'auto'
-      }}
-      tabIndex="-1"
-    >
-      <div className="modal-dialog modal-lg" style={{ pointerEvents: 'auto', position: 'relative', zIndex: 100000 }}>
-        <div className="modal-content">
-          <div className="modal-header">
-            <h5 className="modal-title">
-              {isEditing ? 'Etkinlik Düzenle' : 'Yeni Etkinlik Ekle'}
-            </h5>
-            <button
-              type="button"
-              className="btn-close"
-              onClick={onClose}
-              aria-label="Close"
-            ></button>
-          </div>
-          <div className="modal-body">
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <div className="row">
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="title" className="form-label">
-                    Başlık <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className={`form-control ${errors.title ? 'is-invalid' : ''}`}
-                    id="title"
-                    {...register('title', { required: 'Başlık gereklidir' })}
-                  />
-                  {errors.title && (
-                    <div className="invalid-feedback">{errors.title.message}</div>
-                  )}
-                </div>
+    <div className="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="event-form-title">
+      <div className="admin-modal admin-modal--lg">
+        <div className="admin-modal-head">
+          <h2 id="event-form-title" className="admin-panel-title">
+            {isEditing ? 'Etkinlik Düzenle' : 'Yeni Etkinlik Ekle'}
+          </h2>
+          <button
+            type="button"
+            className="admin-btn-sm"
+            onClick={onClose}
+            aria-label="Kapat"
+          >
+            <i className="fas fa-times" aria-hidden="true" />
+          </button>
+        </div>
 
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="source" className="form-label">
-                    Kaynak <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className={`form-control ${errors.source ? 'is-invalid' : ''}`}
-                    id="source"
-                    {...register('source', { required: 'Kaynak gereklidir' })}
-                  />
-                  {errors.source && (
-                    <div className="invalid-feedback">{errors.source.message}</div>
-                  )}
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label htmlFor="description" className="form-label">Açıklama</label>
-                <textarea
-                  className="form-control"
-                  id="description"
-                  rows="3"
-                  {...register('description')}
-                />
-              </div>
-
-              <div className="row">
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="date" className="form-label">Tarih</label>
-                  <input
-                    type="datetime-local"
-                    className="form-control"
-                    id="date"
-                    {...register('date')}
-                  />
-                </div>
-
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="location" className="form-label">Konum</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="location"
-                    {...register('location')}
-                  />
-                </div>
-              </div>
-
-              <div className="row">
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="application_deadline" className="form-label">Son Başvuru Tarihi</label>
-                  <input
-                    type="datetime-local"
-                    className="form-control"
-                    id="application_deadline"
-                    {...register('application_deadline')}
-                  />
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label htmlFor="url" className="form-label">
-                  URL <span className="text-danger">*</span>
+        <div className="admin-modal-body">
+          <form id="event-admin-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+            <div className="admin-form-grid mb-3">
+              <div>
+                <label htmlFor="title" className="form-label-dark">
+                  Başlık *
                 </label>
                 <input
-                  type="url"
-                  className={`form-control ${errors.url ? 'is-invalid' : ''}`}
-                  id="url"
-                  {...register('url', { 
-                    required: 'URL gereklidir',
-                    pattern: {
-                      value: /^https?:\/\/.+/,
-                      message: 'Geçerli bir URL giriniz'
-                    }
-                  })}
+                  type="text"
+                  className="form-field-dark"
+                  id="title"
+                  aria-invalid={errors.title ? 'true' : 'false'}
+                  {...register('title', { required: 'Başlık gereklidir' })}
                 />
-                {errors.url && (
-                  <div className="invalid-feedback">{errors.url.message}</div>
+                {errors.title && (
+                  <div className="field-error" role="alert">{errors.title.message}</div>
                 )}
               </div>
 
-              <div className="mb-3">
-                <label htmlFor="image_url" className="form-label">Resim URL</label>
+              <div>
+                <label htmlFor="source" className="form-label-dark">
+                  Kaynak *
+                </label>
                 <input
-                  type="url"
-                  className="form-control"
-                  id="image_url"
-                  {...register('image_url')}
+                  type="text"
+                  className="form-field-dark"
+                  id="source"
+                  aria-invalid={errors.source ? 'true' : 'false'}
+                  {...register('source', { required: 'Kaynak gereklidir' })}
+                />
+                {errors.source && (
+                  <div className="field-error" role="alert">{errors.source.message}</div>
+                )}
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="description" className="form-label-dark">Açıklama</label>
+              <textarea
+                className="form-field-dark"
+                id="description"
+                rows="3"
+                {...register('description')}
+              />
+            </div>
+
+            <div className="admin-form-grid mb-3">
+              <div>
+                <label htmlFor="date" className="form-label-dark">Tarih</label>
+                <input
+                  type="datetime-local"
+                  className="form-field-dark"
+                  id="date"
+                  {...register('date')}
                 />
               </div>
 
-              <div className="mb-3">
-                <div className="form-check">
-                  <input
-                    className="form-check-input"
-                    type="checkbox"
-                    id="is_active"
-                    {...register('is_active')}
-                  />
-                  <label className="form-check-label" htmlFor="is_active">
-                    Etkinlik aktif
-                  </label>
-                </div>
+              <div>
+                <label htmlFor="location" className="form-label-dark">Konum</label>
+                <input
+                  type="text"
+                  className="form-field-dark"
+                  id="location"
+                  {...register('location')}
+                />
               </div>
-            </form>
-          </div>
-          <div className="modal-footer">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={onClose}
-            >
-              İptal
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={handleSubmit(onSubmit)}
-              disabled={mutation.isLoading}
-            >
-              {mutation.isLoading ? (
-                <>
-                  <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                  {isEditing ? 'Güncelleniyor...' : 'Ekleniyor...'}
-                </>
-              ) : (
-                isEditing ? 'Güncelle' : 'Ekle'
+            </div>
+
+            <div className="admin-form-grid mb-3">
+              <div>
+                <label htmlFor="application_deadline" className="form-label-dark">Son Başvuru Tarihi</label>
+                <input
+                  type="datetime-local"
+                  className="form-field-dark"
+                  id="application_deadline"
+                  {...register('application_deadline')}
+                />
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="url" className="form-label-dark">
+                URL *
+              </label>
+              <input
+                type="url"
+                className="form-field-dark"
+                id="url"
+                aria-invalid={errors.url ? 'true' : 'false'}
+                {...register('url', {
+                  required: 'URL gereklidir',
+                  pattern: {
+                    value: /^https?:\/\/.+/,
+                    message: 'Geçerli bir URL giriniz'
+                  }
+                })}
+              />
+              {errors.url && (
+                <div className="field-error" role="alert">{errors.url.message}</div>
               )}
-            </button>
-          </div>
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="image_url" className="form-label-dark">Resim URL</label>
+              <input
+                type="url"
+                className="form-field-dark"
+                id="image_url"
+                {...register('image_url')}
+              />
+            </div>
+
+            <div>
+              <label className="admin-check" htmlFor="is_active">
+                <input
+                  type="checkbox"
+                  id="is_active"
+                  {...register('is_active')}
+                />
+                <span>Etkinlik aktif</span>
+              </label>
+            </div>
+          </form>
+        </div>
+
+        <div className="admin-modal-foot">
+          <button
+            type="button"
+            className="btn btn--secondary"
+            style={{ minHeight: '40px', padding: 'var(--space-xs) var(--space-md)' }}
+            onClick={onClose}
+          >
+            İptal
+          </button>
+          <button
+            type="button"
+            className="btn btn--primary"
+            style={{ minHeight: '40px', padding: 'var(--space-xs) var(--space-md)' }}
+            onClick={handleSubmit(onSubmit)}
+            disabled={mutation.isLoading}
+          >
+            {mutation.isLoading ? (
+              <>
+                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
+                <span>{isEditing ? 'Güncelleniyor...' : 'Ekleniyor...'}</span>
+              </>
+            ) : (
+              isEditing ? 'Güncelle' : 'Ekle'
+            )}
+          </button>
         </div>
       </div>
-      <div
-        className="modal-backdrop fade show"
-        style={{ zIndex: 99998, position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'auto' }}
-      ></div>
     </div>
   )
 }
 
 export default EventForm
-
-

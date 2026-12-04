@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { useQuery } from 'react-query'
 import { useAuth } from '../contexts/AuthContext'
 import { adminAPI } from '../services/api'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
+import AdminNav from '../components/admin/AdminNav'
 import EventManagement from '../components/admin/EventManagement'
 import AnnouncementManagement from '../components/admin/AnnouncementManagement'
 import SuggestionManagement from '../components/admin/SuggestionManagement'
@@ -14,7 +15,6 @@ const AdminDashboard = () => {
   const { isAuthenticated } = useAuth()
   const [activeTab, setActiveTab] = useState('events')
 
-  // Fetch dashboard data (converted from Flask dashboard route)
   const {
     data: eventsData,
     isLoading: eventsLoading,
@@ -36,7 +36,6 @@ const AdminDashboard = () => {
     isLoading: requestsLoading
   } = useQuery('admin-requests', () => adminAPI.getEventRequests(), { enabled: isAuthenticated })
 
-  // Redirect if not authenticated
   if (!isAuthenticated) {
     return <Navigate to="/admin/login" replace />
   }
@@ -70,131 +69,56 @@ const AdminDashboard = () => {
   ]
 
   return (
-    <div className="container-fluid py-4">
-      {/* Header */}
-      <div className="row mb-4">
-        <div className="col-12">
-          <div className="d-flex justify-content-between align-items-center">
-            <h1 className="h2 mb-0">
-              <i className="fas fa-tachometer-alt me-2"></i>
-              Admin Dashboard
-            </h1>
-            <div className="text-muted">
-              <i className="fas fa-clock me-1"></i>
-              Son Güncelleme: {new Date().toLocaleString('tr-TR')}
-            </div>
-            <Link to="/admin/scrapers" className="btn btn-outline-light ms-3">
-              <i className="fas fa-robot me-2"></i>
-              Scraper Merkezi
-            </Link>
-            <Link to="/admin/notifications" className="btn btn-outline-warning ms-3">
-              <i className="fas fa-bullhorn me-2"></i>
-              Bildirimler
-            </Link>
-            <Link to="/admin/analytics" className="btn btn-outline-info ms-3">
-              <i className="fas fa-chart-line me-2"></i>
-              Trafik
-            </Link>
-            <Link to="/admin/quality" className="btn btn-outline-success ms-3">
-              <i className="fas fa-heartbeat me-2"></i>
-              Kaynak Kalitesi
-            </Link>
-          </div>
+    <div className="container admin-page">
+      <AdminNav
+        title="Admin Dashboard"
+        meta={`Son Güncelleme: ${new Date().toLocaleString('tr-TR')}`}
+      />
+
+      <div className="admin-stats-grid">
+        <div className="admin-stat-card">
+          <div className="admin-stat-value num">{stats.totalEvents}</div>
+          <div className="admin-stat-label">Toplam Etkinlik</div>
+        </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-value admin-stat-value--success num">{stats.activeEvents}</div>
+          <div className="admin-stat-label">Aktif Etkinlik</div>
+        </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-value num">{stats.totalSuggestions}</div>
+          <div className="admin-stat-label">Öneri/Şikayet</div>
+        </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-value num">{stats.totalRequests}</div>
+          <div className="admin-stat-label">Etkinlik Talebi</div>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="row mb-4">
-        <div className="col-md-3 mb-3">
-          <div className="card bg-primary text-white">
-            <div className="card-body">
-              <div className="d-flex justify-content-between">
-                <div>
-                  <h4 className="card-title">{stats.totalEvents}</h4>
-                  <p className="card-text">Toplam Etkinlik</p>
-                </div>
-                <i className="fas fa-calendar-alt fa-2x"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-3 mb-3">
-          <div className="card bg-success text-white">
-            <div className="card-body">
-              <div className="d-flex justify-content-between">
-                <div>
-                  <h4 className="card-title">{stats.activeEvents}</h4>
-                  <p className="card-text">Aktif Etkinlik</p>
-                </div>
-                <i className="fas fa-check-circle fa-2x"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-3 mb-3">
-          <div className="card bg-warning text-white">
-            <div className="card-body">
-              <div className="d-flex justify-content-between">
-                <div>
-                  <h4 className="card-title">{stats.totalSuggestions}</h4>
-                  <p className="card-text">Öneri/Şikayet</p>
-                </div>
-                <i className="fas fa-lightbulb fa-2x"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-3 mb-3">
-          <div className="card bg-info text-white">
-            <div className="card-body">
-              <div className="d-flex justify-content-between">
-                <div>
-                  <h4 className="card-title">{stats.totalRequests}</h4>
-                  <p className="card-text">Etkinlik Talebi</p>
-                </div>
-                <i className="fas fa-inbox fa-2x"></i>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="admin-tabs" role="tablist" aria-label="Yönetim sekmeleri">
+        {tabs.map(tab => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            className={`admin-tab ${activeTab === tab.id ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            <i className={tab.icon} aria-hidden="true" />
+            <span>{tab.label}</span>
+            <span className="admin-tab-count">{tab.count}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="row mb-4">
-        <div className="col-12">
-          <ul className="nav nav-tabs">
-            {tabs.map(tab => (
-              <li className="nav-item" key={tab.id}>
-                <button
-                  className={`nav-link ${activeTab === tab.id ? 'active' : ''}`}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  <i className={`${tab.icon} me-2`}></i>
-                  {tab.label}
-                  <span className="badge bg-secondary ms-2">{tab.count}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* Tab Content */}
-      <div className="row">
-        <div className="col-12">
-          {activeTab === 'events' && <EventManagement events={events} />}
-          {activeTab === 'announcements' && <AnnouncementManagement announcements={announcements} />}
-          {activeTab === 'suggestions' && <SuggestionManagement suggestions={suggestions} />}
-          {activeTab === 'requests' && <EventRequestManagement requests={requests} />}
-        </div>
+      <div>
+        {activeTab === 'events' && <EventManagement events={events} />}
+        {activeTab === 'announcements' && <AnnouncementManagement announcements={announcements} />}
+        {activeTab === 'suggestions' && <SuggestionManagement suggestions={suggestions} />}
+        {activeTab === 'requests' && <EventRequestManagement requests={requests} />}
       </div>
     </div>
   )
 }
 
 export default AdminDashboard
-
-

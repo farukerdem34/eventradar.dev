@@ -9,7 +9,6 @@ import { getErrorMessage } from '../../utils/errorMessage'
 const EventRequestManagement = ({ requests }) => {
   const queryClient = useQueryClient()
 
-  // Delete request mutation
   const deleteMutation = useMutation(adminAPI.deleteEventRequest, {
     onSuccess: () => {
       queryClient.invalidateQueries('admin-requests')
@@ -35,92 +34,79 @@ const EventRequestManagement = ({ requests }) => {
   }
 
   return (
-    <div>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h3 className="h4 mb-0">Etkinlik Talebi Yönetimi</h3>
-        <div className="text-muted">
-          <i className="fas fa-info-circle me-1"></i>
-          Toplam {requests.length} talep
-        </div>
+    <section className="admin-panel">
+      <div className="admin-panel-head">
+        <h2 className="admin-panel-title">Etkinlik Talebi Yönetimi</h2>
+        <span className="text-muted fs-sm num">Toplam {requests.length} talep</span>
       </div>
 
-      {/* Requests List */}
-      <div>
-        <div>
-          {requests.length === 0 ? (
-            <div className="text-center py-4">
-              <i className="fas fa-inbox fa-3x text-muted mb-3"></i>
-              <h5 className="text-muted">Henüz etkinlik talebi bulunmuyor</h5>
-              <p className="text-muted">Kullanıcılardan gelen etkinlik talepleri burada görünecek.</p>
-            </div>
-          ) : (
-            <div className="row">
-              {requests.map((request) => (
-                <div key={request.id} className="col-md-6 mb-4">
-                  <div className="h-100" style={{ background: 'var(--color-paper-2)', border: '1px solid var(--color-rule)', borderRadius: '10px', overflow: 'hidden' }}>
-                    <div className="card-header d-flex justify-content-between align-items-center">
-                      <span className="badge bg-primary">Etkinlik Talebi</span>
-                      <small className="text-muted">
-                        {formatDate(request.created_at)}
-                      </small>
-                    </div>
-                    <div className="card-body">
-                      <h6 className="card-title">{request.event_title}</h6>
-                      {request.event_description && (
-                        <p className="card-text text-muted">
-                          {request.event_description}
-                        </p>
-                      )}
-                      <div className="mb-2">
-                        <strong>Etkinlik Linki:</strong>
-                        <br />
-                        <a 
-                          href={request.event_link} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-primary"
-                        >
-                          {request.event_link}
-                        </a>
-                      </div>
-                      {request.event_date && (
-                        <div className="mb-2">
-                          <strong>Tarih:</strong> {formatDate(request.event_date)}
-                        </div>
-                      )}
-                    </div>
-                    <div className="card-footer">
-                      <div className="btn-group btn-group-sm">
-                        <a
-                          href={request.event_link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-outline-primary"
-                        >
-                          <i className="fas fa-external-link-alt me-1"></i>
-                          Etkinliği Görüntüle
-                        </a>
-                        <button
-                          className="btn btn-outline-danger"
-                          onClick={() => handleDelete(request.id)}
-                        >
-                          <i className="fas fa-trash me-1"></i>
-                          Sil
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+      <div className="admin-panel-body">
+        {requests.length === 0 ? (
+          <div className="admin-empty">
+            <p className="mb-1"><strong>Henüz etkinlik talebi bulunmuyor</strong></p>
+            <p className="fs-sm mb-0">Kullanıcılardan gelen etkinlik talepleri burada görünecek.</p>
+          </div>
+        ) : (
+          <div className="admin-grid-2">
+            {requests.map((request) => (
+              <article key={request.id} className="admin-card">
+                <div className="admin-card-head">
+                  <span className="admin-badge admin-badge--accent">Etkinlik Talebi</span>
+                  <span className="text-muted fs-sm num">
+                    {formatDate(request.created_at)}
+                  </span>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+                <div className="admin-card-body">
+                  <h3 style={{ fontSize: 'var(--text-md)', marginBottom: 'var(--space-xs)' }}>
+                    {request.event_title}
+                  </h3>
+                  {request.event_description && (
+                    <p className="text-muted fs-sm mb-3">
+                      {request.event_description}
+                    </p>
+                  )}
+                  <div className="mb-2 fs-sm">
+                    <strong>Etkinlik Linki:</strong>{' '}
+                    <a
+                      href={request.event_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {request.event_link}
+                    </a>
+                  </div>
+                  {request.event_date && (
+                    <div className="fs-sm num">
+                      <strong>Tarih:</strong> {formatDate(request.event_date)}
+                    </div>
+                  )}
+                </div>
+                <div className="admin-card-foot">
+                  <a
+                    href={request.event_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="admin-btn-sm"
+                  >
+                    <i className="fas fa-external-link-alt" aria-hidden="true" />
+                    <span>Etkinliği Görüntüle</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="admin-btn-sm admin-btn-sm--danger"
+                    onClick={() => handleDelete(request.id)}
+                  >
+                    <i className="fas fa-trash" aria-hidden="true" />
+                    <span>Sil</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 
 export default EventRequestManagement
-
-
