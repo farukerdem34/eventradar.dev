@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, cast
 
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, noload
 
 from ..models.event import Event
 from ..models.tag import Tag
@@ -143,6 +143,14 @@ class EventIngestion:
             all_tags: dict[str, Tag] = {
                 str(tag.name): tag for tag in db.query(Tag).all()
             }
+            fingerprint_map: dict[str, Event] | None = None
+            if not self._topic_filter and any(
+                isinstance(item.url, str) and item.url and item.url not in existing_map
+                for item in items
+            ):
+                fingerprint_map = {}
+                for ev in db.query(Event).options(noload(Event.tags)).all():
+                    fingerprint_map.setdefault(_make_fingerprint_from_event(ev), ev)
             now = self._clock()
             seen_urls: set[str] = set()
 
@@ -192,27 +200,19 @@ class EventIngestion:
                         else:
                             # Cross-source deduplication: check for similar event from different source
                             # Skip if topic_filter is active (topic decision depends on source)
-                            if not self._topic_filter:
+                            similar_event = None
+                            fingerprint = None
+                            if fingerprint_map is not None:
                                 fingerprint = _make_fingerprint(item.title, date_value, item.location)
-                                similar = (
-                                    db.query(Event)
-                                    .filter(Event.url != item.url)
-                                    .all()
-                                )
-                                similar_event = None
-                                for ev in similar:
-                                    ev_fingerprint = _make_fingerprint_from_event(ev)
-                                    if ev_fingerprint == fingerprint:
-                                        similar_event = ev
-                                        break
-                            else:
-                                similar_event = None
+                                candidate = fingerprint_map.get(fingerprint)
+                                if candidate is not None and candidate.url != item.url:
+                                    similar_event = candidate
 
                             if similar_event:
                                 # Merge source into existing similar event
                                 self._merge_source(similar_event, item.source, now)
                             else:
-                                self._create_event(
+                                created_event = self._create_event(
                                     db,
                                     item,
                                     date_value,
@@ -222,6 +222,8 @@ class EventIngestion:
                                     topic_allowed,
                                 )
                                 is_new = True
+                                if fingerprint_map is not None and fingerprint is not None:
+                                    fingerprint_map.setdefault(fingerprint, created_event)
 
                     if is_new:
                         result.new += 1
@@ -349,7 +351,7 @@ class EventIngestion:
         now: datetime,
         all_tags: dict[str, Tag],
         topic_allowed: bool = True,
-    ) -> None:
+    ) -> Event:
         event = Event(
             title=item.title,
             description=item.description,
@@ -378,6 +380,7 @@ class EventIngestion:
         db.flush()
         tag_names = classify_event(item.title or "", item.description)
         event.tags = [all_tags[name] for name in tag_names if name in all_tags]
+        return event
 
 
 def build_event_ingestion() -> EventIngestion:

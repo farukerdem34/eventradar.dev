@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from time import monotonic, sleep
 from typing import Callable, Literal
@@ -106,8 +107,16 @@ class ScrapeRunCoordinator:
         self._alert_on_failure_threshold(result)
         return result
 
-    def run_all(self) -> list[ScrapeRunResult]:
-        return [self.run(source) for source in get_enabled_sources()]
+    def run_all(self, max_workers: int = 4) -> list[ScrapeRunResult]:
+        sources = get_enabled_sources()
+        if not sources:
+            return []
+        if max_workers <= 1 or len(sources) == 1:
+            return [self.run(source) for source in sources]
+        workers = min(max_workers, len(sources))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [executor.submit(self.run, source) for source in sources]
+            return [future.result() for future in futures]
 
     def _fetch_with_retry(self, source: SourceDefinition) -> tuple[list[dict], int]:
         for attempt in range(1, self._max_fetch_attempts + 1):

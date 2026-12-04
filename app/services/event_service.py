@@ -195,18 +195,15 @@ class EventService:
         # Get total count (we need to apply Python filters for accurate count)
         # First get all matching IDs from SQL, then filter in Python
         if python_filters:
-            # For count with Python filters, we need to fetch and filter
-            candidate_ids = [e.id for e in base_query.with_entities(Event.id).all()]
-            filtered_ids = self._apply_python_filters(candidate_ids, python_filters)
-            total_count = len(filtered_ids)
-            # Apply pagination on filtered IDs
-            paginated_ids = filtered_ids[offset:offset + limit]
-            if paginated_ids:
-                events = base_query.filter(Event.id.in_(paginated_ids)).all()
-                # Maintain order by date desc, id desc
-                events.sort(key=lambda e: (e.date or dt.min, e.id), reverse=True)
-            else:
-                events = []
+            # Fetch candidate events once (ordered) and filter in Python to avoid duplicate queries.
+            candidates = (
+                base_query
+                .order_by(Event.date.desc(), Event.id.desc())
+                .all()
+            )
+            filtered_events = self._filter_events_in_python(candidates, python_filters)
+            total_count = len(filtered_events)
+            events = filtered_events[offset:offset + limit]
         else:
             total_count = base_query.count()
             events = (
@@ -226,35 +223,30 @@ class EventService:
         pattern = r'\bdate\s*[<>]=?\s*\d{4}-\d{2}-\d{2}\b'
         return bool(re.search(pattern, query, re.IGNORECASE))
 
-    def _apply_python_filters(self, event_ids: list[int], python_filters: list[tuple]) -> list[int]:
-        """Apply Python-level filters to event IDs."""
-        if not event_ids:
+    @staticmethod
+    def _filter_events_in_python(events: list[Event], python_filters: list[tuple]) -> list[Event]:
+        """Apply Python-level filters to already-loaded Event objects."""
+        if not events:
             return []
 
         from ..utils.topic_policy import is_technical_event
 
-        # Fetch events for filtering
-        events = self.db.query(Event).filter(Event.id.in_(event_ids)).all()
-        event_map = {e.id: e for e in events}
-
-        filtered_ids = []
-        for event_id in event_ids:
-            event = event_map.get(event_id)
-            if not event:
-                continue
-
+        filtered: list[Event] = []
+        for event in events:
             matches = True
             for filter_type, filter_value in python_filters:
                 if filter_type == 'tech':
-                    is_tech = is_technical_event(event.title, event.description, event.source)
+                    is_tech = is_technical_event(
+                        str(event.title),
+                        event.description,  # type: ignore[arg-type]
+                        str(event.source),
+                    )
                     if filter_value != is_tech:
                         matches = False
                         break
-
             if matches:
-                filtered_ids.append(event_id)
-
-        return filtered_ids
+                filtered.append(event)
+        return filtered
 
     def _parse_kql_to_sql(self, query: str):
         """Parse KQL query string into a SQLAlchemy condition and Python filters.

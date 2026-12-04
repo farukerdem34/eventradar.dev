@@ -4,6 +4,7 @@ from typing import Optional
 
 import requests
 from bs4 import BeautifulSoup
+from .http_utils import http_get, is_mocked_getter, map_concurrent
 from ..services.date_extractor import parse_event_date
 
 LIST_URL = "https://www.youthall.com/tr/etkinlikler/"
@@ -154,26 +155,33 @@ def parse_youthall_detail_dates(html: str):
     return values.get("Etkinlik Başlangıç"), values.get("Son Başvuru")
 
 
+def _enrich_youthall_detail(event: dict) -> dict:
+    try:
+        detail = http_get(event["url"], getter=requests.get, timeout=20, headers=HEADERS)
+        detail.raise_for_status()
+        detail.encoding = "utf-8"
+        start, deadline = parse_youthall_detail_dates(detail.text)
+        if start is not None:
+            event["date"] = _fmt(start)
+        if deadline is not None:
+            event["application_deadline"] = _fmt(deadline)
+    except requests.RequestException:
+        # Keep independently parsed list values on transient detail errors.
+        pass
+    return event
+
+
 def scrape_youthall_events() -> list[dict]:
     try:
-        response = requests.get(LIST_URL, timeout=20, headers=HEADERS)
+        response = http_get(LIST_URL, getter=requests.get, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
         events = parse_youthall_events(response.text)
-        for event in events:
-            try:
-                detail = requests.get(event["url"], timeout=20, headers=HEADERS)
-                detail.raise_for_status()
-                detail.encoding = "utf-8"
-                start, deadline = parse_youthall_detail_dates(detail.text)
-                if start is not None:
-                    event["date"] = _fmt(start)
-                if deadline is not None:
-                    event["application_deadline"] = _fmt(deadline)
-            except requests.RequestException:
-                # Keep independently parsed list values on transient detail errors.
-                continue
-        return events
+        return map_concurrent(
+            _enrich_youthall_detail,
+            events,
+            sequential=is_mocked_getter(requests.get),
+        )
     except requests.RequestException as exc:
         print(f"Youthall: network error: {exc}")
         raise

@@ -2,6 +2,7 @@ import re
 from datetime import datetime
 
 import requests
+from .http_utils import http_get
 
 LIST_URL = "https://komunite.com.tr/etkinlikler"
 FEED_URL = "https://komunite.com.tr/etkinlikler/takvim.ics"
@@ -66,7 +67,7 @@ def _to_event(fields: dict[str, str]) -> dict | None:
 
 def scrape_komunite_events() -> list[dict]:
     try:
-        response = requests.get(FEED_URL, timeout=20, headers=HEADERS)
+        response = http_get(FEED_URL, getter=requests.get, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
         return parse_komunite_events(response.text)

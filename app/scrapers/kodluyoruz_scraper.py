@@ -2,6 +2,8 @@ import requests
 from bs4 import BeautifulSoup
 from typing import List, Dict, Any
 
+from .http_utils import http_get, is_mocked_getter, map_concurrent
+
 BASE_URL = "https://kodluyoruz.org"
 URL = f"{BASE_URL}/programlar"  # Kodluyoruz etkinlik sayfası
 
@@ -10,7 +12,7 @@ def _fetch_program_description(detail_url: str) -> str | None:
     """Program detay sayfasındaki gerçek açıklamayı çeker (liste sayfasındaki
     '.program-format' alanı sadece 'Ücretsiz' gibi bir etikettir, açıklama değil)."""
     try:
-        response = requests.get(detail_url, timeout=20)
+        response = http_get(detail_url, getter=requests.get, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException:
         return None
@@ -41,7 +43,7 @@ def scrape_kodluyoruz_events() -> List[Dict[str, Any]]:
     - ``image_url`` (str | None): URL of the program thumbnail image
     """
     try:
-        response = requests.get(URL, timeout=20)
+        response = http_get(URL, getter=requests.get, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException as e:
         print(f"Kodluyoruz: network error: {e}")
@@ -87,15 +89,11 @@ def scrape_kodluyoruz_events() -> List[Dict[str, Any]]:
             format_tag = program.select_one(".program-format")
             format_text = format_tag.get_text(strip=True) if format_tag else None
 
-            description = (
-                _fetch_program_description(link) if link else None
-            ) or format_text
-
             # Standart format
             programlar.append(
                 {
                     "title": title,
-                    "description": description,
+                    "description": format_text,
                     "date": baslangic,  # Başlangıç tarihini kullan
                     "application_deadline": son_basvuru,
                     "location": None,
@@ -108,7 +106,18 @@ def scrape_kodluyoruz_events() -> List[Dict[str, Any]]:
         except Exception as e:
             print(f"Hata: {e}")
 
-    return programlar
+    def _enrich_program(item: Dict[str, Any]) -> Dict[str, Any]:
+        if item["url"]:
+            detail_desc = _fetch_program_description(item["url"])
+            if detail_desc:
+                item["description"] = detail_desc
+        return item
+
+    return map_concurrent(
+        _enrich_program,
+        programlar,
+        sequential=is_mocked_getter(requests.get),
+    )
 
 
 if __name__ == "__main__":

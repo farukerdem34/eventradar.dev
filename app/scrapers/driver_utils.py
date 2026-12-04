@@ -1,3 +1,4 @@
+from functools import lru_cache
 import os
 import subprocess
 
@@ -36,6 +37,7 @@ def ensure_chromedriver() -> str | None:
         return None
 
 
+@lru_cache(maxsize=1)
 def get_chrome_major_version() -> int | None:
     """Sunucuda kurulu Chrome'un ana sürüm numarasını döner (örn. 148)."""
     try:

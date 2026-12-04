@@ -2,6 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 import re
+from app.scrapers.http_utils import http_get, is_mocked_getter, map_concurrent
 from app.services.date_extractor import parse_event_date
 
 
@@ -43,7 +44,7 @@ def scrape_anbean_events():
     }
 
     try:
-        response = requests.get(url, timeout=20, headers=HEADERS)
+        response = http_get(url, getter=requests.get, timeout=20, headers=HEADERS)
         response.raise_for_status()
         response.encoding = "utf-8"
     except requests.exceptions.RequestException as e:
@@ -95,21 +96,6 @@ def scrape_anbean_events():
         # zaman detay sayfasına gidiyoruz (öncesinde sadece tarih/saat eksikse
         # gidiliyordu).
         description = None
-        if link:
-            try:
-                # Fetch detail page to get precise deadline with time
-                detail_resp = requests.get(link, timeout=20, headers=HEADERS)
-                detail_resp.raise_for_status()
-                detail_resp.encoding = "utf-8"
-                detail_soup = BeautifulSoup(detail_resp.content, "html.parser")
-
-                description = _fetch_anbean_description(detail_soup)
-
-                event_date_obj, detail_deadline = _detail_dates(detail_soup)
-                if detail_deadline is not None:
-                    application_deadline = detail_deadline
-            except requests.exceptions.RequestException as de:
-                print(f"Anbean detay sayfası alınamadı ({title}): {de}")
 
         description = description or "Anbean Kampüs etkinliği."
         location = "Online"
@@ -150,6 +136,29 @@ def scrape_anbean_events():
                 print("Anbean: Bilgisi eksik veya kapalı bir etkinlik kartı atlandı.")
             pass
 
+    def _enrich_detail(event: dict) -> dict:
+        try:
+            detail_resp = http_get(event["url"], getter=requests.get, timeout=20, headers=HEADERS)
+            detail_resp.raise_for_status()
+            detail_resp.encoding = "utf-8"
+            detail_soup = BeautifulSoup(detail_resp.content, "html.parser")
+            detail_desc = _fetch_anbean_description(detail_soup)
+            if detail_desc:
+                event["description"] = detail_desc
+            event_date_obj, detail_deadline = _detail_dates(detail_soup)
+            if event_date_obj is not None:
+                event["date"] = event_date_obj
+            if detail_deadline is not None:
+                event["application_deadline"] = detail_deadline
+        except requests.exceptions.RequestException as de:
+            print(f"Anbean detay sayfası alınamadı ({event['title']}): {de}")
+        return event
+
+    events = map_concurrent(
+        _enrich_detail,
+        events,
+        sequential=is_mocked_getter(requests.get),
+    )
     return events
 
 

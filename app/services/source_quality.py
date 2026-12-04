@@ -1,5 +1,6 @@
 from dataclasses import asdict, dataclass
 
+from sqlalchemy import case, desc, func, or_
 from sqlalchemy.orm import Session
 
 from ..models.event import Event
@@ -31,27 +32,103 @@ class SourceQuality:
         self._db = db
 
     def get_metrics(self, run_window: int = 20) -> list[dict]:
-        return [
-            asdict(self._metric_for(source.key, source.name, run_window))
-            for source in get_enabled_sources()
-        ]
+        sources = get_enabled_sources()
+        source_names = [source.name for source in sources]
+        if not source_names:
+            return []
 
-    def _metric_for(
-        self, key: str, source_name: str, run_window: int
-    ) -> SourceQualityMetric:
-        events = self._db.query(Event).filter(Event.source == source_name).all()
-        logs = (
-            self._db.query(ScraperLog)
-            .filter(ScraperLog.source == source_name)
-            .order_by(ScraperLog.created_at.desc())
-            .limit(run_window)
+        # Aggregate event counts in a single SQL query instead of loading all Event rows.
+        event_rows = (
+            self._db.query(
+                Event.source.label("source"),
+                func.count(Event.id).label("total"),
+                func.coalesce(
+                    func.sum(case((Event.is_active.is_(True), 1), else_=0)), 0
+                ).label("active"),
+                func.coalesce(
+                    func.sum(case((Event.date.is_(None), 1), else_=0)), 0
+                ).label("missing_date"),
+                func.coalesce(
+                    func.sum(
+                        case(
+                            (or_(Event.location.is_(None), Event.location == ""), 1),
+                            else_=0,
+                        )
+                    ),
+                    0,
+                ).label("missing_location"),
+                func.coalesce(
+                    func.sum(
+                        case(
+                            (
+                                or_(
+                                    Event.description.is_(None),
+                                    Event.description == "",
+                                ),
+                                1,
+                            ),
+                            else_=0,
+                        )
+                    ),
+                    0,
+                ).label("missing_description"),
+            )
+            .filter(Event.source.in_(source_names))
+            .group_by(Event.source)
             .all()
         )
+        event_stats = {row.source: row for row in event_rows}
 
-        total = len(events)
-        missing_date = sum(event.date is None for event in events)
-        missing_location = sum(not event.location for event in events)
-        missing_description = sum(not event.description for event in events)
+        # Fetch up to run_window recent logs per source in one window-function query.
+        ranked_logs = (
+            self._db.query(
+                ScraperLog.id.label("log_id"),
+                func.row_number()
+                .over(
+                    partition_by=ScraperLog.source,
+                    order_by=(desc(ScraperLog.created_at), desc(ScraperLog.id)),
+                )
+                .label("rn"),
+            )
+            .filter(ScraperLog.source.in_(source_names))
+            .subquery()
+        )
+        recent_logs = (
+            self._db.query(ScraperLog)
+            .join(ranked_logs, ScraperLog.id == ranked_logs.c.log_id)
+            .filter(ranked_logs.c.rn <= run_window)
+            .order_by(ScraperLog.source, desc(ScraperLog.created_at), desc(ScraperLog.id))
+            .all()
+        )
+        logs_by_source: dict[str, list[ScraperLog]] = {}
+        for log in recent_logs:
+            logs_by_source.setdefault(str(log.source), []).append(log)
+
+        return [
+            asdict(
+                self._build_metric(
+                    source.key,
+                    source.name,
+                    event_stats.get(source.name),
+                    logs_by_source.get(source.name, []),
+                )
+            )
+            for source in sources
+        ]
+
+    @staticmethod
+    def _build_metric(
+        key: str,
+        source_name: str,
+        event_row,
+        logs: list[ScraperLog],
+    ) -> SourceQualityMetric:
+        total = int(event_row.total) if event_row else 0
+        active = int(event_row.active) if event_row else 0
+        missing_date = int(event_row.missing_date) if event_row else 0
+        missing_location = int(event_row.missing_location) if event_row else 0
+        missing_description = int(event_row.missing_description) if event_row else 0
+
         field_total = total * 3
         completeness = (
             round(
@@ -79,7 +156,7 @@ class SourceQuality:
             key=key,
             source=source_name,
             total_events=total,
-            active_events=sum(bool(event.is_active) for event in events),
+            active_events=active,
             missing_date=missing_date,
             missing_location=missing_location,
             missing_description=missing_description,

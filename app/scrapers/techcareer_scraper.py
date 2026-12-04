@@ -11,6 +11,7 @@ import requests
 import time
 
 from .driver_utils import ensure_chromedriver
+from .http_utils import http_get, is_mocked_getter, map_concurrent
 from ..services.date_extractor import parse_relative_turkish_datetime
 
 
@@ -25,7 +26,7 @@ def _fetch_event_details(detail_url: str) -> dict:
     """
     result: dict = {"date": None, "description": None}
     try:
-        response = requests.get(detail_url, timeout=20)
+        response = http_get(detail_url, getter=requests.get, timeout=20)
         response.raise_for_status()
     except requests.exceptions.RequestException:
         return result
@@ -83,6 +84,7 @@ def scrape_techcareer_events():
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
+    options.add_argument("--blink-settings=imagesEnabled=false")
 
     driver = None
     all_events = []
@@ -128,13 +130,11 @@ def scrape_techcareer_events():
                 )
 
                 if is_active and link and title:
-                    details = _fetch_event_details(link)
                     all_events.append(
                         {
                             "title": title,
-                            "description": details["description"]
-                            or "TechCareer.net etkinliği",
-                            "date": details["date"],
+                            "description": "TechCareer.net etkinliği",
+                            "date": None,
                             "application_deadline": deadline_str,
                             "location": "Online",
                             "url": link,
@@ -145,7 +145,19 @@ def scrape_techcareer_events():
                     )
             except Exception:
                 continue
-        return all_events
+
+        def _enrich_tc(event: dict) -> dict:
+            details = _fetch_event_details(event["url"])
+            if details["description"]:
+                event["description"] = details["description"]
+            event["date"] = details["date"]
+            return event
+
+        return map_concurrent(
+            _enrich_tc,
+            all_events,
+            sequential=is_mocked_getter(requests.get),
+        )
     except Exception as e:
         print(f"TechCareer hatası: {e}")
         raise

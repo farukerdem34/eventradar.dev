@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+from .http_utils import http_get
 
 API_URL = "https://api.ibb.gov.tr/techistanbul-backend/api/events"
 UPLOADS_BASE = "https://api.ibb.gov.tr/techistanbul-backend/uploads"
@@ -33,7 +34,7 @@ def scrape_techistanbul_events():
     doğrudan çekilebilen açık bir JSON API var — Selenium'a gerek yok.
     """
     try:
-        response = requests.get(API_URL, timeout=20, params={"page": 1, "limit": 100})
+        response = http_get(API_URL, getter=requests.get, timeout=20, params={"page": 1, "limit": 100})
         response.raise_for_status()
     except requests.exceptions.RequestException as e:
         print(f"Tech Istanbul: network error: {e}")

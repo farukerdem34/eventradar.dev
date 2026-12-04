@@ -4,13 +4,15 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+from .http_utils import http_get, is_mocked_getter, map_concurrent
+
 LIST_URL = "https://www.patika.dev/bootcamp"
 BASE_URL = "https://www.patika.dev"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TechEventRadar/1.0)"}
 
 
 def _detail_metadata(url: str) -> tuple[str | None, str | None]:
-    response = requests.get(url, timeout=20, headers=HEADERS)
+    response = http_get(url, getter=requests.get, timeout=20, headers=HEADERS)
     response.raise_for_status()
     response.encoding = "utf-8"
     text = " ".join(
@@ -68,18 +70,25 @@ def parse_patika_events(html: str) -> list[dict]:
 
 def scrape_patika_events() -> list[dict]:
     try:
-        response = requests.get(LIST_URL, timeout=20, headers=HEADERS)
+        response = http_get(LIST_URL, getter=requests.get, timeout=20, headers=HEADERS)
         response.raise_for_status()
         # The server sends text/html without a charset; requests would guess
         # ISO-8859-1 and the Turkish markers below would never match.
         response.encoding = "utf-8"
         events = parse_patika_events(response.text)
-        for event in events:
+
+        def _enrich_patika(event: dict) -> dict:
             try:
                 event["date"], event["location"] = _detail_metadata(event["url"])
             except requests.RequestException:
                 pass
-        return events
+            return event
+
+        return map_concurrent(
+            _enrich_patika,
+            events,
+            sequential=is_mocked_getter(requests.get),
+        )
     except requests.RequestException as exc:
         print(f"Patika.dev: network error: {exc}")
         raise

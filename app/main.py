@@ -89,10 +89,13 @@ class _BatchTrafficLogger:
         self._batch_size = batch_size
         self._flush_interval = flush_interval
         self._timer: threading.Timer | None = None
+        self._closed = False
         self._start_timer()
-        atexit.register(self.flush)
+        atexit.register(self.shutdown)
 
     def _start_timer(self) -> None:
+        if self._closed:
+            return
         self._timer = threading.Timer(self._flush_interval, self.flush)
         self._timer.daemon = True
         self._timer.start()
@@ -108,6 +111,13 @@ class _BatchTrafficLogger:
             self._flush_locked()
         self._start_timer()
 
+    def shutdown(self) -> None:
+        self._closed = True
+        if self._timer is not None:
+            self._timer.cancel()
+        with self._lock:
+            self._flush_locked()
+
     def _flush_locked(self) -> None:
         if not self._queue:
             return
@@ -116,9 +126,7 @@ class _BatchTrafficLogger:
         db = None
         try:
             db = SessionLocal()
-            service = AnalyticsService(db)
-            for path, method, ip, user_agent in batch:
-                service.log_request(path=path, method=method, ip=ip, user_agent=user_agent)
+            AnalyticsService(db).log_requests_batch(batch)
         except Exception as e:
             print(f"Error flushing traffic batch: {e}")
         finally:

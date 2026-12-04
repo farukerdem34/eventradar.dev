@@ -4,7 +4,7 @@ from typing import List
 
 import requests
 from fastapi import HTTPException
-from sqlalchemy import desc
+from sqlalchemy import desc, func
 from sqlalchemy.orm import Session
 
 from ..core.config import settings
@@ -39,19 +39,24 @@ class ScraperService:
         )
 
     def get_latest_status(self) -> List[ScraperLog]:
-        # Get distinct sources
-        sources = self.db.query(ScraperLog.source).distinct().all()
-        result = []
-        for (source,) in sources:
-            latest = (
-                self.db.query(ScraperLog)
-                .filter(ScraperLog.source == source)
-                .order_by(desc(ScraperLog.created_at))
-                .first()
+        ranked = (
+            self.db.query(
+                ScraperLog.id.label("log_id"),
+                func.row_number()
+                .over(
+                    partition_by=ScraperLog.source,
+                    order_by=(desc(ScraperLog.created_at), desc(ScraperLog.id)),
+                )
+                .label("rn"),
             )
-            if latest:
-                result.append(latest)
-        return result
+            .subquery()
+        )
+        return (
+            self.db.query(ScraperLog)
+            .join(ranked, ScraperLog.id == ranked.c.log_id)
+            .filter(ranked.c.rn == 1)
+            .all()
+        )
 
     def trigger_scraper(self, source: str):
         """Triggers a scraper run via GitHub Actions (remote) or local thread.

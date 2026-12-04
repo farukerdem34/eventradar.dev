@@ -46,6 +46,24 @@ class AnalyticsService:
         self.db.commit()
         self._purge_if_due()
 
+    def log_requests_batch(
+        self, entries: list[tuple[str, str, str | None, str | None]]
+    ) -> None:
+        if not entries:
+            return
+        logs = [
+            TrafficLog(
+                path=path[:255],
+                method=method,
+                ip_address=anonymize_ip(ip),
+                user_agent=user_agent,
+            )
+            for path, method, ip, user_agent in entries
+        ]
+        self.db.add_all(logs)
+        self.db.commit()
+        self._purge_if_due()
+
     def log_ai_referral(self, source: str, path: str) -> None:
         self.db.add(AiReferral(source=source, path=path[:255]))
         self.db.commit()
