@@ -6,9 +6,6 @@
 
 **Turkey's tech event radar** — bootcamps, hackathons, seminars, and career events in one place.
 
-[![Release](https://img.shields.io/github/v/release/farukerdem34/eventradar.dev?style=flat-square&color=38BDF8&label=release)](https://github.com/farukerdem34/eventradar.dev/releases/latest)
-[![Tests](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/test.yml)
-[![Deploy](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml/badge.svg)](https://github.com/farukerdem34/eventradar.dev/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg?style=flat-square)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
@@ -57,7 +54,7 @@ TechEventRadar was built to reduce that fragmentation.
 | 🗓️ **Calendar & RSS** | Add to calendar (`.ics`), RSS feed, and PWA support |
 | 🛠️ **Admin panel** | Content, announcement, and suggestion/complaint management |
 
-**Live demo:** [eventradar.dev](https://eventradar.dev)
+**Live demo:** [eventradar.dev](https://radar.ofesec.net)
 
 ## Architecture
 
