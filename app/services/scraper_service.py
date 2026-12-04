@@ -1,8 +1,13 @@
-from sqlalchemy.orm import Session
-from sqlalchemy import desc
-from typing import List
+import importlib.util
 import threading
+from typing import List
 
+import requests
+from fastapi import HTTPException
+from sqlalchemy import desc
+from sqlalchemy.orm import Session
+
+from ..core.config import settings
 from ..models.scraper_log import ScraperLog
 from ..schemas.scraper_log import ScraperLogCreate
 from .scrape_run import build_scrape_run_coordinator
@@ -49,16 +54,84 @@ class ScraperService:
         return result
 
     def trigger_scraper(self, source: str):
-        """
-        Triggers a scraper in a separate thread.
-        This is a simplified implementation. in prod usually task queue (celery) is used.
+        """Triggers a scraper run via GitHub Actions (remote) or local thread.
 
-        Refuses to start a second run for the same source (or any source while
-        "all" is running, and vice versa) so double-clicking "Tetikle" or firing
-        overlapping scrapes against the same source can't happen.
+        In Chrome-free web containers (such as Render), local scraping is
+        unavailable; when GITHUB_ACTIONS_TOKEN is configured, this dispatches
+        the GitHub Actions workflow instead of spawning a thread that would fail
+        with ModuleNotFoundError.
         """
         definition = None if source.casefold() == "all" else get_source(source)
         key = definition.key if definition else source.casefold()
+        target = definition.key if definition else source
+
+        mode = settings.scraper_execution_mode.lower()
+        if mode == "disabled":
+            raise HTTPException(
+                status_code=503,
+                detail="Scraper execution is disabled on this service.",
+            )
+
+        use_github = mode == "github_actions" or (
+            mode == "auto" and bool(settings.github_actions_token)
+        )
+        if use_github:
+            return self._trigger_github_actions(target)
+
+        has_local_selenium = importlib.util.find_spec("selenium") is not None
+        if mode == "local" or (mode == "auto" and has_local_selenium):
+            return self._trigger_local_thread(source, key, target)
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Scraper runs outside the web container. "
+                "Set GITHUB_ACTIONS_TOKEN to dispatch the GitHub Actions scraper."
+            ),
+        )
+
+    def _trigger_github_actions(self, target: str) -> dict:
+        if not settings.github_actions_token:
+            raise HTTPException(
+                status_code=503,
+                detail="GITHUB_ACTIONS_TOKEN is not configured.",
+            )
+        url = (
+            f"https://api.github.com/repos/{settings.github_repo}"
+            f"/actions/workflows/{settings.github_scrape_workflow}/dispatches"
+        )
+        try:
+            resp = requests.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {settings.github_actions_token}",
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+                json={
+                    "ref": settings.github_scrape_ref,
+                    "inputs": {"source": target},
+                },
+                timeout=10,
+            )
+        except requests.RequestException as exc:
+            raise HTTPException(
+                status_code=502,
+                detail=f"GitHub Actions dispatch failed: {exc}",
+            ) from exc
+
+        if resp.status_code not in (200, 201, 204):
+            raise HTTPException(
+                status_code=502,
+                detail=f"GitHub Actions returned {resp.status_code}: {resp.text[:200]}",
+            )
+        return {
+            "message": f"Scraper {target} triggered via GitHub Actions",
+            "already_running": False,
+            "mode": "github_actions",
+        }
+
+    def _trigger_local_thread(self, source: str, key: str, target: str) -> dict:
         with ScraperService._lock:
             if key in ScraperService._running_sources or (
                 "all" in ScraperService._running_sources
@@ -74,7 +147,6 @@ class ScraperService:
                 }
             ScraperService._running_sources.add(key)
 
-        target = definition.key if definition else source
         thread = threading.Thread(target=self._run_scraper_task, args=(target,))
         thread.start()
         return {

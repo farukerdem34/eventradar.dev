@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "Source key to scrape (or 'all')"
+        required: false
+        default: "all"
+        type: string
 
 permissions:
   contents: read
@@ -33,6 +39,7 @@ jobs:
 
       - name: Run daily scraper
         env:
+          SCRAPE_SOURCE: ${{ github.event.inputs.source || 'all' }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}

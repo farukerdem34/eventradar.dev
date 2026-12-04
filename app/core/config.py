@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     # Telegram
     telegram_bot_token: str = ""
 
+    # Remote scraper dispatch (GitHub Actions workflow_dispatch)
+    scraper_execution_mode: str = "auto"  # auto | github_actions | local | disabled
+    github_actions_token: str = ""
+    github_repo: str = "farukerdem34/eventradar.dev"
+    github_scrape_workflow: str = "daily_scrape.yml"
+    github_scrape_ref: str = "main"
+
     # Security bypass (dev/testing only)
     allow_insecure_defaults: bool = False
 

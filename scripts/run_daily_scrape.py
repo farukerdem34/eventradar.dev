@@ -14,11 +14,12 @@ logging.basicConfig(
 
 from app.services.event_ingestion import build_event_ingestion
 from app.services.scrape_run import build_scrape_run_coordinator
+from app.services.source_catalog import get_source
 
 
-def run_scraper_and_save_to_db():
-    """Tüm scraper'ları çalıştır ve kaydet"""
-    logging.info(f"=== Scraping Başladı: {datetime.now():%Y-%m-%d %H:%M:%S} ===")
+def run_scraper_and_save_to_db(source: str = "all"):
+    """Scraper'ları çalıştır ve kaydet (varsayılan: all)"""
+    logging.info(f"=== Scraping Başladı ({source}): {datetime.now():%Y-%m-%d %H:%M:%S} ===")
     ingestion = build_event_ingestion()
 
     # Önce geçmiş etkinlikleri deaktive et
@@ -29,7 +30,15 @@ def run_scraper_and_save_to_db():
     else:
         logging.info("✓ Deaktive edilecek geçmiş etkinlik yok")
 
-    results = build_scrape_run_coordinator().run_all()
+    coordinator = build_scrape_run_coordinator()
+    if source.casefold() == "all":
+        results = coordinator.run_all()
+    else:
+        definition = get_source(source)
+        if not definition:
+            raise ValueError(f"Bilinmeyen scraper kaynağı: {source}")
+        results = [coordinator.run(definition)]
+
     for result in results:
         if result.status == "success":
             logging.info(
@@ -56,4 +65,5 @@ def run_scraper_and_save_to_db():
 
 
 if __name__ == "__main__":
-    run_scraper_and_save_to_db()
+    selected_source = sys.argv[1] if len(sys.argv) > 1 else os.getenv("SCRAPE_SOURCE", "all")
+    run_scraper_and_save_to_db(selected_source)
