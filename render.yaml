@@ -1,10 +1,9 @@
 services:
   - type: web
-    name: techeventradar-api
+    name: eventradar-dev
     runtime: docker
-    dockerfilePath: ./Dockerfile.web
+    dockerfilePath: ./Dockerfile
     plan: free
-    preDeployCommand: alembic upgrade head
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL

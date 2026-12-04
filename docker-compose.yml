@@ -57,7 +57,7 @@ services:
     platform: linux/amd64
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.scraper
       platforms:
         - linux/amd64
     container_name: techeventradar_scraper
