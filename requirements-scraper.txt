@@ -1,0 +1,16 @@
+# Scraper runtime dependencies (Chrome/Selenium + ingestion + notifications).
+# Excludes FastAPI/Uvicorn/auth/migration web-only packages.
+#   pip install -r requirements-scraper.txt -c constraints.txt
+
+pydantic>=2
+pydantic-settings
+python-dotenv
+sqlalchemy>=2.0,<2.1
+psycopg2-binary
+requests
+selenium
+beautifulsoup4
+webdriver-manager
+dateparser>=1.2.0
+undetected-chromedriver>=3.5.0
+pywebpush

@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -c constraints.txt
+          pip install -r requirements-scraper.txt -c constraints.txt
 
       - name: Validate required secrets
         env:

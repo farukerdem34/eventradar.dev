@@ -36,10 +36,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# requirements.txt dosyasını kopyala ve bağımlılıkları yükle
-# Bu adım, requirements.txt değiştiğinde yeniden çalışır.
-COPY requirements.txt constraints.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+# requirements-scraper.txt dosyasını kopyala ve bağımlılıkları yükle
+# Bu adım, requirements-scraper.txt değiştiğinde yeniden çalışır.
+COPY requirements-scraper.txt constraints.txt ./
+RUN pip install --no-cache-dir -r requirements-scraper.txt -c constraints.txt
 
 # Run as an unprivileged user (this container drives Chrome against third-party pages).
 # The code stays root-owned/read-only for it; only HOME (webdriver/uc caches) and the
@@ -48,22 +48,18 @@ RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
 RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --create-home --home-dir /home/app --shell /usr/sbin/nologin app
 
-COPY alembic/ alembic/
-COPY alembic.ini .
 COPY app/ app/
 COPY scripts/ scripts/
 
 # COPY keeps the source modes; a checkout made under a restrictive umask (the production
 # server has app/ and scripts/ at 0700) would leave the code unreadable for `app`.
-RUN chmod -R a+rX /app/alembic /app/alembic.ini /app/app /app/scripts
+RUN chmod -R a+rX /app/app /app/scripts
 
 USER app
 ENV HOME=/home/app
-
-EXPOSE 8000
 
 ENV PATH="/usr/bin:/usr/local/bin:$PATH"
 ENV CHROME_BIN=/usr/bin/google-chrome-stable
 ENV CHROMEDRIVER_PATH=/usr/local/bin/chromedriver
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["python", "scripts/run_daily_scrape.py"]

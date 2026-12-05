@@ -1,13 +1,19 @@
-from .event_service import EventService
-from .announcement_service import AnnouncementService
-from .suggestion_service import SuggestionService
-from .event_request_service import EventRequestService
-from .auth_service import AuthService
+from importlib import import_module
 
-__all__ = [
-    "EventService",
-    "AnnouncementService",
-    "SuggestionService",
-    "EventRequestService",
-    "AuthService",
-]
+_EXPORTS = {
+    "EventService": ("event_service", "EventService"),
+    "AnnouncementService": ("announcement_service", "AnnouncementService"),
+    "SuggestionService": ("suggestion_service", "SuggestionService"),
+    "EventRequestService": ("event_request_service", "EventRequestService"),
+    "AuthService": ("auth_service", "AuthService"),
+}
+
+__all__ = list(_EXPORTS)
+
+
+def __getattr__(name: str):
+    try:
+        module_name, attr_name = _EXPORTS[name]
+    except KeyError as exc:
+        raise AttributeError(name) from exc
+    return getattr(import_module(f"{__name__}.{module_name}"), attr_name)

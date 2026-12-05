@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session
 from ..core.config import settings
 from ..models.scraper_log import ScraperLog
 from ..schemas.scraper_log import ScraperLogCreate
-from .scrape_run import build_scrape_run_coordinator
 from .source_catalog import get_source
 
 
@@ -163,6 +162,8 @@ class ScraperService:
         definition = None if source.casefold() == "all" else get_source(source)
         key = definition.key if definition else source.casefold()
         try:
+            from .scrape_run import build_scrape_run_coordinator
+
             coordinator = build_scrape_run_coordinator()
             if key == "all":
                 coordinator.run_all()

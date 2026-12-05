@@ -1,6 +1,7 @@
 # Web/API runtime dependencies for Chrome-free PaaS deployment (e.g. Render).
-# Excludes browser-automation scraper packages (selenium, webdriver-manager,
-# undetected-chromedriver). For full scraper + web environments, use:
+# Excludes scraper packages (selenium, webdriver-manager,
+# undetected-chromedriver, beautifulsoup4, dateparser).
+# For full scraper + web local environments, use:
 #   pip install -r requirements.txt -c constraints.txt
 # For web-only environments, use:
 #   pip install -r requirements-web.txt -c constraints.txt
@@ -18,8 +19,6 @@ passlib[bcrypt]
 email-validator
 python-multipart
 requests
-beautifulsoup4
-dateparser>=1.2.0
 gunicorn
 pywebpush
 Markdown>=3.6

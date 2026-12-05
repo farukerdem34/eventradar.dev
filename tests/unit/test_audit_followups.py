@@ -288,6 +288,6 @@ def test_ci_uses_image_constraints():
         install = next(
             line
             for line in workflow.splitlines()
-            if "pip install -r requirements.txt" in line
+            if "pip install -r requirements-scraper.txt" in line
         )
         assert "-c constraints.txt" in install
